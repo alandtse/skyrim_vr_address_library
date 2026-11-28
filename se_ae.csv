@@ -3585,6 +3585,8 @@ sseid,aeid,confidence,name
 25212,25740,1,
 25213,25741,1,
 25482,26022,3,RE::NiAVObject::GetCollisionObject
+25673,26216,3,bool SkySound::TryResetTimer(uint32_t a_delayMS)
+25674,26217,3,void SkySound::Update(float a_volume)
 25684,26231,3,papyrus_extender::events::game::weatherevent::target_0x416
 25686,26233,3,RE::Sky::GetFog
 25822,26379,3,RE::AIForumulas::ComputePickpocketSuccess
@@ -9324,6 +9326,7 @@ sseid,aeid,confidence,name
 100406,107124,2,
 100421,107139,3,RE::Main::RenderDepth
 100427,107145,2,
+100465,107183,3,"void ImageSpaceEffectHDR::Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param)"
 100526,107252,2,
 100583,107323,3,SetLODBlendOffsetConstant
 100747,107528,1,BSEffectShader::Func7_*
@@ -20956,7 +20959,7 @@ sseid,aeid,confidence,name
 528103,415048,3,RE::NiRTTI_BSTextureSet
 528104,415049,3,RE::NiRTTI_BSShaderTextureSet
 528105,415050,1,
-528109,415054,1,
+528109,415054,3,int32_t gHDRAdaptedLuminanceSwap
 528110,415055,1,
 528111,415056,1,
 528113,415058,1,
