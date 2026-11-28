@@ -11580,6 +11580,10 @@
 52662,0x1409032c0,0x14093da40,3,RE::SkyrimScript::HandlePolicy::ConvertHandleToString
 52666,0x1409037d0,0x14093df50,3,void SkyrimScript::HandlePolicy::ProcessPromotionRequests()
 52667,0x1409039c0,0x14093e140,3,void SkyrimScript::HandlePolicy::Revert()
+52669,0x140903b20,0x14093e2a0,2,"bool SkyrimScript::SaveFileHandleReaderWriter::SaveHandle(SaveStorageWrapper* a_saveWrapper, std::uint64_t a_handle)"
+52670,0x140903bc0,0x14093e340,2,"bool SkyrimScript::SaveFileHandleReaderWriter::LoadHandle(LoadStorageWrapper* a_loadWrapper, std::uint64_t* a_out)"
+52673,0x140903e10,0x14093e590,2,"bool SkyrimScript::SaveFileHandleReaderWriter::SaveRefID(SaveStorageWrapper* a_saveWrapper, std::uint32_t a_handleLow)"
+52674,0x140903e30,0x14093e5b0,2,"bool SkyrimScript::SaveFileHandleReaderWriter::ParseScriptInstance(LoadStorageWrapper* a_loadWrapper, std::uint32_t* a_scriptInstanceValues)"
 52678,0x1409040b0,0x14093e830,3,"bool ScatterTable::EraseKey(void* a_buckets, std::uint32_t a_hash, std::uint64_t* a_key)"
 52679,0x1409041a0,0x14093e920,3,void SkyrimScript::HandlePolicy::ReconcilePromotionRequests(void* a_requests)
 52680,0x140904250,0x14093e9d0,3,"bool SkyrimScript::HandlePolicy::RefCountMapInsert(void* a_table, void* a_buckets, std::uint32_t a_hash, std::uint64_t* a_key, std::uint32_t* a_value)"
@@ -13668,6 +13672,8 @@
 68137,0x140c37360,0x140c7c530,2,std::int32_t BSSystemDir::DoOpen(const char* a_path)
 68138,0x140c373d0,0x140c7c5a0,2,std::int32_t BSSystemDir::DoClose()
 68141,0x140c375e0,0x140c7c7b0,2,"bool SplitFileNameExtension(const char* a_path, char* a_baseName, char* a_extension)"
+68147,0x140c37ac0,0x140c7cc90,2,std::size_t BSMemStorage::GetSize()
+68148,0x140c37ad0,0x140c7cca0,2,std::size_t BSMemStorage::GetPosition()
 68149,0x140c37ae0,0x140c7ccb0,2,"BSStorageDefs::ErrorCode BSMemStorage::Seek(std::size_t a_offset, BSStorageDefs::SeekMode a_seekMode)"
 68150,0x140c37b50,0x140c7cd20,2,"BSStorageDefs::ErrorCode BSMemStorage::Read(std::size_t a_numBytes, std::byte* a_bytes)"
 68151,0x140c37bb0,0x140c7cd80,2,"BSStorageDefs::ErrorCode BSMemStorage::Write(std::size_t a_numBytes, const std::byte* a_bytes)"
