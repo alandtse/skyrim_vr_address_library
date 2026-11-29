@@ -782,6 +782,8 @@ id,sse,vr,status,name
 25645,0x1403afca0,0x1403bfa00,3,Precipitation::OcclusionMapData* Precipitation::OcclusionMapData::ctor()
 25648,0x1403aff60,0x1403bfcd0,4,BSGeometryListCullingProcess* BSGeometryListCullingProcess::dtor_deleting(uint32_t a_flags)
 25671,0x1403b0130,0x1403bfea0,4,"void UpdateShaderGeometry(RE::BSGeometry* a_precipGeometry, RE::NiCamera* a_camera, float a_delta, float a_cubeSize, float a_particleDensity, float a_windSpeed, float a_windAngle)"
+25673,0x1403b03e0,0x1403c0150,3,bool SkySound::TryResetTimer(uint32_t a_delayMS)
+25674,0x1403b0450,0x1403c01c0,3,void SkySound::Update(float a_volume)
 25675,0x1403b0540,0x1403c02b0,4,void Sky::Ctor(Sky *a_this)
 25678,0x1403b0e80,0x1403c0bf0,4,bool Sky::IsDaytime()
 25679,0x1403b0f30,0x1403c0ca0,4,RE::Sky::SetMode_1403B0F30
@@ -4887,6 +4889,7 @@ id,sse,vr,status,name
 100430,0x1412e49a0,0x141324e80,3,void RenderEOFImageSpaceEffects (RENDER_TARGET a_rendertarget)
 100440,0x1412e50a0,0x0,0,void BSLight::QueueLensFlare()
 100458,0x1412e5570,0x141325d10,3,void BSShaderRenderTargets::Create()
+100465,0x1412e6fe0,0x141328090,3,"void ImageSpaceEffectHDR::Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param)"
 100475,0x1412e7db0,0x141328f20,4,"void BSImagespaceShader::SetupVolumetricLights(BSImagespaceShader *param_1,RENDER_TARGET a_renderTarget, RENDER_TARGET a_renderTargetSource)"
 100480,0x1412e82f0,0x141329460,4,"ImageSpaceEffect * BSImageSpace::Init::IBLF (ImageSpaceEffect * param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4, undefined8 param_5, undefined8 param_6, undefined8 param_7)"
 100496,0x1412eabf0,0x14132bd50,3,void BSImagespaceShader::DispatchCopySubRegion()
@@ -13135,6 +13138,7 @@ id,sse,vr,status,name
 528096,0x1432334e2,0x143485b62,4,static bool* GetSelectedFocusShadows()
 528103,0x143233508,0x143485b88,3,RE::NiRTTI_BSTextureSet
 528104,0x143233518,0x143485b98,3,RE::NiRTTI_BSShaderTextureSet
+528109,0x143233530,0x143485bc0,3,int32_t gHDRAdaptedLuminanceSwap
 528120,0x143233560,0x143485c00,4,fDOFCenterWeight
 528121,0x143233564,0x143485c04,4,fDOFmaxDepth
 528124,0x14323356a,0x143485beb,4,bDOFCenterWeightToggle
