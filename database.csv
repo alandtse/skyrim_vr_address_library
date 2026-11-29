@@ -7090,6 +7090,7 @@
 39471,0x1406a9f90,0x1406cbce0,3,"void ActivatePickRef_1406A9F90 (PlayerCharacter * a_this, VRControls::VRDevice a_device)"
 39474,0x1406aa1f0,0x1406CBF90,3,"FUNC_1406AA1F0(void * a1, float a2, longlong a3, longlong a4"
 39475,0x1406aa260,0x1406cc000,3,RE::PlayerCharacter::StartGrabObject
+39476,0x1406aa3f0,0x1406cc2e0,2,void PlayerCharacter::EndGrabObject()
 39479,0x1406abf00,0x1406CDFD0,3,PlayerCharacter::sub_1406ABF00(PlayerCharacter *a1)
 39480,0x1406acaf0,0x1406cf050,3,void PlayerCharacter::DestroyMouseSprings() src\RE\P/PlayerCharacter.cpp:54
 39483,0x1406acf40,0x1406cf7c0,3,PlayerCharacter::ShowCannotGoThatWayMessage
@@ -7568,6 +7569,7 @@
 41277,0x140706070,0x14072ced0,3,RE::PlayerControls::RegisterHandler
 41278,0x1407061F0,0x14072d050,3,RE::PlayerControls::UnregisterHandler
 41289,0x140706c10,0x14072dc70,3,void PlayerControls::DispatchInputEvent(InputEvent* a_event)
+41345,0x140708a80,0x14072fe10,2,void AttackBlockHandler::ProcessDualAttack(ButtonEvent* a_event)
 41346,0x140708bf0,0x14072FF80,3,"void ActivateHandler::ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data)"
 41348,0x140709080,0x140730e60,2,"void AutoMoveHandler::ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data)"
 41349,0x1407090a0,0x140730f60,3,RE::JumpHandler::ProcessButton_1407090A0
@@ -7581,7 +7583,8 @@
 41357,0x1407094c0,0x140731bf0,2,"void SneakHandler::ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data)"
 41358,0x140709580,0x140731e00,2,"void SprintHandler::ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data)"
 41360,0x140709690,0x1407321a0,2,"void ToggleRunHandler::ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data)"
-41361,0x1407096b0,0x140732b00,3,StaminaNPC::apply_PlayerControls__sub_140705530
+41361,0x1407096b0,0x140732b00,3,void AttackBlockHandler::ProcessLeftAttack(ButtonEvent* a_event)
+41364,0x140709af0,0x140732f70,2,void AttackBlockHandler::ProcessRightAttack(ButtonEvent* a_event)
 41367,0x140709cc0,0x140733240,2,void BSTEventSource<SpellAttack::Event>::SendEvent(const SpellAttack::Event* a_event)
 41369,0x14070a000,0x1407335e0,2,BSTEventSource<SpellAttack::Event>* SpellAttack::GetEventSource()
 41372,0x14070a110,0x1407336f0,2,void BSTEventSource<SpellAttack::Event>::AddEventSink(BSTEventSink<SpellAttack::Event>* a_sink)
