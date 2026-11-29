@@ -2917,7 +2917,7 @@
 24227,0x140363de0,0x140373740,4,"void TESNPC::LoadFaceGenHead(NiPointer<BSFaceGenNiNode>* a_outFaceNode, void* a_outHandle)"
 24228,0x140363f20,0x140373880,3,"void TESNPC::UpdateHead(Actor* a_actor, NiPointer<BSFaceGenNiNode>* a_faceNode)"
 24231,0x140364280,0x140373be0,4,"void TESNPC::AttachWornItems(TESObjectREFR* a_ref, BSTSmartPointer<BipedAnim>* a_biped)"
-24232,0x140364350,0x140373cb0,4,"bool TESNPC::InitWornObject(TESObjectREFR* a_ref, BSTSmartPointer<BipedAnim>& a_biped, InventoryEntryData* a_entry)"
+24232,0x140364350,0x140373cb0,4,"bool TESNPC::InitWornObject(TESObjectREFR* a_ref, const BSTSmartPointer<BipedAnim>& a_bipedAnim, InventoryEntryData* a_entry)"
 24233,0x140364680,0x140373FE0,4,"bool TESNPC::AttachWornItem(void* a_unused, BSTSmartPointer<BipedAnim>* a_biped, TESBoundObject* a_item)"
 24234,0x140364710,0x140374070,3,"void EquipAndProcessChanges (TESNPC * a_this, PlayerCharacter * param_2, undefined8 param_3, undefined8 param_4, undefined8 param_5, undefined8 param_6)"
 24235,0x140364f00,0x140374860,4,"void TESNPC::AttachWornItemsOfType(TESObjectREFR* a_ref, BSTSmartPointer<BipedAnim>* a_biped, FormType a_formType)"
@@ -11041,6 +11041,8 @@
 49786,0x140846d00,0x140871fb0,2,void BleedoutCameraState::Begin()
 49787,0x140846de0,0x140872090,2,void BleedoutCameraState::End()
 49788,0x140846e50,0x140872100,2,void BleedoutCameraState::Update(BSTSmartPointer<TESCameraState>& a_nextState)
+49793,0x1408473c0,0x140872670,2,void FirstPersonState::Begin()
+49794,0x140847450,0x140872700,2,void FirstPersonState::End()
 49795,0x140847480,0x140872730,2,void FirstPersonState::Update(BSTSmartPointer<TESCameraState>& a_nextState)
 49796,0x140847ae0,0x140872d90,2,void FirstPersonState::GetRotation(NiQuaternion& a_rotation)
 49797,0x140847c40,0x140872ef0,2,void FirstPersonState::GetTranslation(NiPoint3& a_translation)
@@ -11048,6 +11050,7 @@
 49800,0x140847de0,0x140873090,4,"void ProcessButton_140847DE0 (PlayerInputHandler * a_this, undefined8 param_2)"
 49802,0x140847f10,0x1408731c0,2,void FirstPersonState::SaveGame(BGSSaveFormBuffer* a_buf)
 49803,0x140847fc0,0x140873270,2,void FirstPersonState::LoadGame(BGSLoadFormBuffer* a_buf)
+49804,0x140848060,0x140873310,2,void FirstPersonState::Revert(BGSLoadFormBuffer* a_buf)
 49813,0x140848710,0x1408739e0,2,void FreeCameraState::Update(BSTSmartPointer<TESCameraState>& a_nextState)
 49814,0x140848820,0x140873af0,4,FreeCameraState::GetCurrentRotation_*
 49817,0x1408488c0,0x140873b90,2,bool FreeCameraState::CanProcess(InputEvent* a_event)
