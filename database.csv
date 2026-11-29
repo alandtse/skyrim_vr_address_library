@@ -5791,6 +5791,7 @@
 34555,0x140576620,0x14057cbf0,2,void ClearDynamicPreRenderJobLists()
 34582,0x140577ef0,0x14057f650,4,BGSSaveLoadChangesMap::Find
 34583,0x140577f60,0x14057f6c0,2,"void* BGSSaveLoadChanges::FindEntry(void* a_out, std::uint32_t a_formID)"
+34614,0x140579560,0x140580cc0,2,bool BGSSaveLoadFileEntry::Load()
 34627,0x140579880,0x140580fe0,3,bool BGSSaveLoadFileEntry::PopulateFileEntryData()
 34634,0x140579b90,0x1405812f0,4,"uint BGSSaveLoadFormIDMap::InsertFormID (BGSSaveLoadFormIDMap * a_this, uint a_formID)"
 34645,0x14057a950,0x140582120,3,void BGSSaveLoadGame::InitAndFinishLoadForms(bool a_flushIO)
@@ -5810,7 +5811,10 @@
 34811,0x1405864c0,0x14058d9f0,3,BGSSaveLoadManager::StartSaveLoadThread
 34818,0x140586de0,0x14058e310,3,RE::BGSSaveLoadManager::Save
 34819,0x140587350,0x14058e920,3,RE::BGSSaveLoadManager::Load
+34833,0x140587df0,0x14058f440,2,void BGSSaveLoadManager::BuildSaveList(void* a_filter)
+34836,0x140587f20,0x14058f570,2,void BGSSaveLoadManager::ClearSaveList(BSTArray<BGSSaveLoadFileEntry*>* a_list)
 34847,0x1405888e0,0x14058ff30,3,void BGSSaveLoadManager::GenerateCharacterID()
+34848,0x140588b40,0x140590190,2,void BGSSaveLoadManager::BuildCharacterIDNameMap()
 34850,0x140588cd0,0x140590320,4,bool BGSSaveLoadManager::PopulateSaveList()
 34856,0x140588f90,0x1405905e0,4,bool BGSSaveLoadManager::LoadMostRecentSaveGame()
 34862,0x140589a60,0x1405910d0,4,void BGSSaveLoadManager::ProcessEvents (BGSSaveLoadManager * a_this)
