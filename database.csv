@@ -275,7 +275,7 @@ id,sse,vr,status,name
 13148,0x140152030,0x140162a70,4,"bool TES::UpdateGridForPosition(TES* a_this, NiPoint3* a_position, bool a_flag, float a_unk)"
 13152,0x140152fc0,0x140163a10,2,void TES::UpdateTempNodeManager()
 13159,0x1401535d0,0x140164020,3,void TES::PurgeBufferedCells()
-13164,0x140153920,0x140164370,2,"bool TES::IsLandFadingAtGrid(std::int32_t a_gridX, std::uint16_t a_gridY)"
+13164,0x140153920,0x140164370,2,"bool TES::IsLandFadingAtGrid(std::int32_t a_gridX, std::int32_t a_gridY)"
 13167,0x140153a60,0x1401644b0,2,void TES::GetFadedInGridBounds(std::int32_t* a_bounds)
 13170,0x140153d00,0x140164750,3,void TES::SetWorldSpace(TES* a_tes)
 13171,0x140153f80,0x1401649d0,4,"RE::TES::SetCurrentCell(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_position, float a_unk4)"
@@ -10457,7 +10457,7 @@ id,sse,vr,status,name
 88428,0x1410c0f20,0x14111db50,2,void MovementPathManagerArbiter::RemoveAllAgents()
 88430,0x1410c1140,0x14111dd70,3,void MovementPathManagerArbiter::ClearGoal()
 88431,0x1410c1250,0x14111de80,2,void MovementPathManagerArbiter::RepathFromCurrentLocation()
-88432,0x1410c13f0,0x14111e020,2,"void IMovementSetGoal::SetGoalWithoutSolving(void* a_p1, void* a_request, void* a_p3)"
+88432,0x1410c13f0,0x14111e020,2,"void MovementPathManagerArbiter::SetGoalWithoutSolving(void* a_solution, void* a_request)"
 88441,0x1410c18d0,0x14111e500,2,void MovementPathManagerArbiter::SaveGame(BSPathingStreamWrite&)
 88442,0x1410c1920,0x14111e550,2,void MovementPathManagerArbiter::LoadGame(BSPathingStreamRead& a_stream)
 88448,0x1410c1c30,0x14111e860,2,void MovementPathManagerArbiter::UpdatePathing(void* a_updateData)
@@ -10475,9 +10475,10 @@ id,sse,vr,status,name
 88502,0x1410c3e90,0x141120bf0,2,float ActorState::NormalizedToRotationSpeed(float a_normalized)
 88503,0x1410c3f00,0x141120c60,2,float ActorState::AccelerationToNormalized(float a_acceleration)
 88504,0x1410c3f70,0x141120cd0,2,float ActorState::NormalizedToAcceleration(float a_normalized)
+88505,0x1410c3fe0,0x141120d40,2,float ActorState::MovingTurnRateToNormalized(float a_turnRate)
 88506,0x1410c4050,0x141120db0,2,float ActorState::NormalizedToMovingTurnRate(float a_normalized)
 88507,0x1410c40c0,0x141120e20,2,float ActorState::AngleAccelerationToNormalized(float a_value)
-88508,0x1410c4130,0x141120e90,2,float ActorState::NormalizedToRotateWhileMovingSpeed(float a_normalized)
+88508,0x1410c4130,0x141120e90,2,float ActorState::NormalizedToAngleAcceleration(float a_normalized)
 88513,0x1410c4220,0x141120f80,2,float NullMovementState::DoGetMovementSpeed()
 88514,0x1410c4230,0x141120f90,2,float NullMovementState::DoGetRotationSpeed()
 88530,0x1410c4470,0x1411211d0,2,void BSPathingSolution::Read(PathingStreamLoadGame& a_stream)
