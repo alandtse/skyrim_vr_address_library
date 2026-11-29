@@ -5818,6 +5818,9 @@
 34864,0x14058a3c0,0x140591a30,2,"BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(const RaceSexMenuEvent::NameChangedEvent* a_event, BSTEventSource<RaceSexMenuEvent::NameChangedEvent>* a_eventSource)"
 34871,0x14058ac60,0x1405922d0,3,Win32FileType::ShowOutdatedSaveMessage
 34879,0x14058c270,0x140593860,2,std::uint32_t BGSSaveLoadManager::Thread::ThreadProc()
+34880,0x14058c2e0,0x1405938d0,2,void BGSSaveLoadManager::Thread::QueueRequest(BSTSmartPointer<bgs::saveload::Request>* a_request)
+34881,0x14058c3b0,0x1405939a0,2,void BGSSaveLoadManager::Thread::ProcessQueuedRequests()
+34882,0x14058c470,0x140593a60,2,void BGSSaveLoadManager::Thread::ProcessRequest(BSTSmartPointer<bgs::saveload::Request>* a_request)
 34944,0x14058ee40,0x140596500,2,"bool BSTCommonMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount>>::PopInternal(void* a_obj)"
 34950,0x14058efc0,0x140596680,2,void AppendModdedSuffix(BSFixedString* a_saveName)
 34963,0x14058fce0,0x1405973a0,2,void BSTEventSource<TESLoadGameEvent>::SendEvent(const TESLoadGameEvent* a_event)
