@@ -16126,6 +16126,7 @@
 75668,0x140d78590,0x140dcbf20,2,"static void BSGraphics::Utility::CopyFloatToHalf(std::uint16_t* a_dst, std::uint32_t a_dstStride, const float* a_src, std::uint32_t a_srcStride, std::uint32_t a_count, const std::uint16_t* a_remap)"
 75669,0x140d78900,0x140dcc290,2,"static void BSGraphics::Utility::CopyFloatToByte(std::uint8_t* a_dst, std::uint32_t a_dstStride, const float* a_src, std::uint32_t a_srcStride, std::uint32_t a_count, float a_min, float a_max, const std::uint16_t* a_remap)"
 75672,0x140d78c50,0x140dcc5e0,2,"static void BSGraphics::Utility::CopyFloat(float* a_dst, std::uint32_t a_dstStride, const float* a_src, std::uint32_t a_srcStride, std::uint32_t a_count, const std::uint16_t* a_remap)"
+75676,0x140d78f00,0x140dcc890,2,"void CalculateTangentSpace(std::uint32_t a_numTriangles, const std::uint16_t* a_indices, std::uint32_t a_numVertices, const NiPoint3* a_positions, const NiPoint2* a_uvs, const NiPoint3* a_normals, NiPoint3* a_tangents, NiPoint3* a_bitangents)"
 75681,0x140d7a180,0x140dcdb30,3,std::uint64_t NiTriShape::CreateSkinPartitionBuffers(void* a_extra)
 75682,0x140d7a6d0,0x140dce080,3,void NiTriShape::CreateBSTriShapeFromData(bool a_dynamic)
 75684,0x140d7aec0,0x140dce930,3,"BSTriShape* NiTriShape::ConvertToBSTriShape(void* a_unused1, std::uint32_t a_unused2, void* a_listener, bool a_dynamic)"
