@@ -9200,7 +9200,7 @@
 46039,0x1407bcb40,0x1407e7e90,4,Character::sub_1407BCB40
 46043,0x1407bccd0,0x1407e8020,4,CombatUtilities::CanActorExistInSpace
 46045,0x1407bcd80,0x1407e80d0,2,"void Character::GetAnticipatedLocation(float a_time, NiPoint3* a_outLocation)"
-46050,0x1407bd150,0x1407e84a0,4,"bool CombatUtilities::CheckStraightPath(TESObjectREFR* a_ref, const NiPoint3& a_start, NiPoint3& a_end, float a_arg4, float a_arg5)"
+46050,0x1407bd150,0x1407e84a0,4,"bool CombatUtilities::CheckStraightPath(TESObjectREFR* a_ref, const NiPoint3& a_start, NiPoint3& a_end, float a_speed, float a_distance)"
 46054,0x1407be440,0x1407e9790,2,"bool ArePointsWithinRadiusAndHeight(const NiPoint3* a_a, const NiPoint3* a_b, float a_heightLimit, float a_radius)"
 46062,0x1407be7e0,0x1407e9b30,2,bool Character::IsMovingAwayFromPoint(const NiPoint3& a_point)
 46063,0x1407be890,0x1407e9be0,2,bool Character::IsMovingTowardPoint(const NiPoint3& a_point)
@@ -13578,8 +13578,10 @@
 67254,0x140c120b0,0x140c4ea50,4,void ControlMap::RefreshLinkedMappings()
 67255,0x140C123a0,0x140c4ed40,3,void ControlMap::Clear()
 67299,0x140c14b70,0x140c514e0,4,RE::ButtonEvent::IsDown
+67313,0x140c14ec0,0x140c51830,2,BSInputDeviceManager* BSInputDeviceManager::ctor()
 67315,0x140c150b0,0x140c519e0,3,void BSInputDeviceManager::PollInputDevices(float a_secsSinceLastFrame)
 67316,0x140c15180,0x140c51ac0,4,"bool BSInputDeviceManager::GetButtonNameFromID(INPUT_DEVICE a_device, std::int32_t a_id, BSFixedString& a_buttonName) const"
+67327,0x140c15380,0x140c51e60,2,void BSInputDeviceManager::CreateInputDevices()
 67373,0x140c165e0,0x140c533a0,4,DirectInput8::IDirectInputDevice8A* BSDirectInputManager::CreateDeviceWithGUID(WinAPI::GUID* a_guid)
 67374,0x140c16620,0x140c533e0,4,void BSDirectInputManager::ReleaseDevice(DirectInput8::IDirectInputDevice8A* a_device)
 67375,0x140c16650,0x140c53410,4,"void BSDirectInputManager::GetDeviceState(DirectInput8::IDirectInputDevice8A* a_device, std::uint32_t a_size, void* a_outData)"
@@ -13595,7 +13597,7 @@
 67405,0x140c17410,0x140c5b8b0,2,bool BSGamepadDevice::IsEnabled()
 67407,0x140c17440,0x140c5b8e0,2,bool BSGamepadDevice::IsRemoteController()
 67416,0x140c17710,0x140c5bbb0,2,"BSEventNotifyControl BSGamerProfile::ProcessEvent(const BSSaveDataEvent* a_event, BSTEventSource<BSSaveDataEvent>* a_eventSource)"
-67431,0x140c18800,0x140c5cff0,2,BSIInputDevice* BSInputDeviceFactory::CreateInputDevice(INPUT_DEVICE a_deviceType) src\RE\B/BSInputDeviceFactory.cpp:10
+67431,0x140c18800,0x140c5ce90,2,BSIInputDevice* BSInputDeviceFactory::CreateInputDevice(INPUT_DEVICE a_deviceType)
 67435,0x140c18a80,0x140c5d0e0,2,"bool BSInputDevice::GetButtonNameFromID(std::int32_t a_id, BSFixedString& a_buttonName)"
 67436,0x140c18b10,0x140c5d170,2,std::uint32_t BSInputDevice::GetMappingKey(BSFixedString a_mapping)
 67437,0x140c18ba0,0x140c5d200,2,"bool BSInputDevice::GetKeyCodeFromID(std::int32_t a_id, std::uint32_t& a_keyCode)"
