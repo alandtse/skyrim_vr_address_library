@@ -1709,6 +1709,7 @@
 18305,0x140252f30,0x1402642e0,2,void TESObjectLAND::SetAltered(bool a_set)
 18306,0x140252f70,0x140264320,2,"bool TESObjectLAND::BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly)"
 18307,0x140252fe0,0x140264390,2,"void TESObjectLAND::CreateGroupData(FORM* a_form, FORM_GROUP* a_group)"
+18310,0x1402536a0,0x140264a50,2,TESLandTexture* TESObjectLAND::GetLandTexture(const NiPoint3* a_position)
 18311,0x1402536f0,0x140264aa0,2,"void* TESObjectLAND::GetDominantTexture(std::uint32_t a_quad, std::uint32_t a_vertex)"
 18329,0x140255500,0x1402668b0,2,float TESObjectLAND::GetLandFade()
 18330,0x140255560,0x140266910,2,void TESObjectLAND::SetLandFade(float a_fade)
@@ -17451,6 +17452,9 @@
 89179,0x1410ee240,0x14114af80,2,bool PathingStreamLoadGame::ReadBSPathingLOSGridCellArray(BSTArray<BSPathingLOSGridCell*>& a_cells)
 89180,0x1410ee350,0x14114b090,2,"bool PathingStreamLoadGame::ReadBSPathingLOSGridTable(BSTHashMap<std::uint32_t, BSPathingLOSGrid*>& a_table)"
 89185,0x1410eea30,0x14114b770,2,"bool PathingStreamSaveGame::WriteBSPathingLOSGridTable(const BSTHashMap<std::uint32_t, BSPathingLOSGrid*>& a_table)"
+89188,0x1410eebd0,0x14114b910,2,bool NavmeshSearchRayCache::Init(const BSTArray<NiPointer<BSNavmesh>>& a_navmeshes)
+89189,0x1410eedb0,0x14114baf0,2,"bool NavmeshSearchRayCache::GetTriangleForSlot(std::uint32_t a_slot, BSNavmesh*& a_outNavmesh, std::uint16_t& a_outTriangle)"
+89190,0x1410eeed0,0x14114bc10,2,"bool NavmeshSearchRayCache::FindFirstReachedTriangle(BSNavmesh*& a_outNavmesh, std::uint16_t& a_outTriangle)"
 89191,0x1410ef010,0x14114bd50,2,"uint8_t* GetNavmeshLOSStates(BSPathingLOSMap* a_map, std::int32_t a_navmeshID)"
 89201,0x1410ef6e0,0x14114c420,2,BSVirtualPathingNode* BSVirtualPathingNode::ctor_FromNavmeshInfo(const BSNavmeshInfo* a_info)
 89203,0x1410ef800,0x14114c540,2,"BSVirtualPathingNode* BSVirtualPathingNode::ctor_ActivateDoor(const BSNavmeshInfo* a_info, const NiPoint3* a_position, BSPathingDoor** a_door)"
