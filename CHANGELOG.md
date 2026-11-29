@@ -1,3 +1,14 @@
+# [0.311.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.310.0...v0.311.0) (2026-11-29)
+
+
+### Features
+
+* add NGIO 2.3 addresses ([#381](https://github.com/alandtse/skyrim_vr_address_library/issues/381)) ([6f736d9](https://github.com/alandtse/skyrim_vr_address_library/commit/6f736d9b6114747bb5aad03320fa93c2be1bdf6f))
+* add NiAlphaProperty factory ([#382](https://github.com/alandtse/skyrim_vr_address_library/issues/382)) ([ce0d984](https://github.com/alandtse/skyrim_vr_address_library/commit/ce0d98456187c64e6771e264ec2af8edadffaccd))
+* add shader material database id ([#383](https://github.com/alandtse/skyrim_vr_address_library/issues/383)) ([37333db](https://github.com/alandtse/skyrim_vr_address_library/commit/37333dbfd3d8c3d54dcabe2a6ef1c467c0a87cc1))
+* add sky sound and HDR luminance ids ([#384](https://github.com/alandtse/skyrim_vr_address_library/issues/384)) ([03be1c0](https://github.com/alandtse/skyrim_vr_address_library/commit/03be1c065401c74b788aa671dbae8bd06443f4e8))
+* name navmesh obstacle manager chain ([#380](https://github.com/alandtse/skyrim_vr_address_library/issues/380)) ([305daf0](https://github.com/alandtse/skyrim_vr_address_library/commit/305daf03e064b427931383c6da6997f9e476a486))
+
 # [0.310.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.309.0...v0.310.0) (2026-11-24)
 
 
