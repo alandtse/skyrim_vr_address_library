@@ -5319,7 +5319,7 @@
 32489,0x1404fe300,0x14050e7a0,4,CombatController::UpdateTarget
 32508,0x1404ff740,0x14050fbe0,3,bool CombatController::CheckCombatArea(Actor* atatcker)
 32512,0x1404ffa60,0x14050ff00,4,sub_1404FFA60
-32513,0x1404ffa90,0x14050ff30,3,"bool CombatController::CheckStraightPath(NiPoint3& dst, float dist, float min_dist)"
+32513,0x1404ffa90,0x14050ff30,3,"bool CombatController::CheckStraightPath(NiPoint3& a_dst, float a_speed, float a_minDist)"
 32525,0x140500680,0x140510b20,3,sub_140500680
 32528,0x1405007f0,0x140510c90,4,sub_1405007F0
 32550,0x1405011a0,0x140511640,2,void BSTEventSource<TESCombatEvent>::SendEvent(const TESCombatEvent* a_event)
@@ -11480,8 +11480,8 @@
 51835,0x1408d0de0,0x1408fdf80,2,void TweenMenu::Accept(CallbackProcessor* a_processor)
 51839,0x1408d0fe0,0x1408fe180,4,static void CloseTweenMenu()
 51843,0x1408d11f0,0x1408fe370,3,TweenMenu::
-51859,0x1408d33b0,0x140900d20,3,"void UI3DSceneManager::AttachChild (pointer a_this, NiAVObject * a_obj, INTERFACE_LIGHT_SCHEME a_scheme)"
-51861,0x1408d3480,0x140900dd0,3,void UI3DSceneManager::DetachChild(NiAVObject* a_obj)
+51859,0x1408d33b0,0x140900d20,3,"void UI3DSceneManager::AttachChild(NiAVObject* a_obj, INTERFACE_LIGHT_SCHEME a_scheme)"
+51861,0x1408d3480,0x140900dd0,3,"void UI3DSceneManager::DetachChild(NiAVObject* a_obj, bool a_vrSecondaryList)"
 51867,0x1408d38e0,0x140901370,4,"void UI3DSceneManager::SetCameraPosition_1408d38e0 (longlong a_this, NiPoint3 * a_pos)"
 51869,0x1408d3990,0x140901420,4,"void UI3DSceneManager::SetCameraRotate_1408d3990 (longlong a_this, NiMatrix33 * a_rotate)"
 51870,0x1408d39e0,0x140901470,3,"void UI3DSceneManager::SetCameraFOV_1408d39e0 (longlong a_this, float a_fov)"
