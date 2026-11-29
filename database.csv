@@ -3067,6 +3067,17 @@
 25155,0x140396b00,0x1403a6380,3,bool BGSAcousticSpaceListener::ContactPointAddedCallback(hkpRootCdPoint& a_point)
 25156,0x140396c40,0x1403a64c0,2,bool BGSAcousticSpaceListener::ContactPointRemovedCallback(hkpRootCdPoint& a_point)
 25157,0x140396d10,0x1403a6590,2,void BGSAcousticSpaceListener::Update(float a_delta)
+25180,0x140397b50,0x1403a73d0,2,"TargetEntry* ZoneEntry::AddTarget(const ObjectRefHandle& a_target, hkpCollidable* a_collidable, std::uint32_t a_flags, bool& a_isNew)"
+25181,0x140397c50,0x1403a74d0,2,"TrapTargetEntry* TrapEntry::AddTrapTarget(const ObjectRefHandle& a_target, hkpCollidable* a_collidable, std::uint32_t a_flags, bool& a_isNew)"
+25185,0x140397e90,0x1403a7710,2,void BGSZoneTargetListener::RemoveTarget(const ObjectRefHandle& a_target)
+25187,0x140398000,0x1403a7880,2,"ZoneEntry* TESTrapListener::AddContact(hkpRootCdPoint* a_point, const ObjectRefHandle& a_zone, const ObjectRefHandle& a_target, std::uint32_t a_flags, bool a_isTrapHit)"
+25188,0x1403982b0,0x1403a7b30,2,"ZoneEntry* BGSZoneTargetListener::RemoveTargetByCollidable(hkpCollidable* a_zoneCollidable, const ObjectRefHandle& a_target)"
+25189,0x140398300,0x1403a7b80,2,"void BGSZoneTargetListener::AddZone(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable)"
+25190,0x140398350,0x1403a7bd0,2,void BGSZoneTargetListener::RemoveZoneEntry(ZoneEntry* a_zone)
+25191,0x1403983b0,0x1403a7c30,2,"void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* a_zone, const ObjectRefHandle& a_target)"
+25199,0x140398720,0x1403a7fa0,2,"TargetEntry* BGSZoneTargetListener::CreateTargetEntry(const ObjectRefHandle& a_target, hkpCollidable* a_collidable)"
+25200,0x1403987c0,0x1403a8040,2,"ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable)"
+25202,0x140398860,0x1403a80e0,2,void ZoneEntry::RemoveTarget(const ObjectRefHandle& a_target)
 25205,0x140398900,0x1403a8180,2,NiObject* bhkCartTether::CreateClone(NiCloningProcess& a_cloning)
 25240,0x14039a610,0x1403a9e90,2,const NiRTTI* bhkAction::GetRTTI()
 25241,0x14039a620,0x1403a9ea0,2,const NiRTTI* bhkCartTether::GetRTTI()
@@ -3092,6 +3103,10 @@
 25482,0x1403a6140,0x1403b5cb0,3,bhkCollisionObject* NiAVObject::GetCollisionObject()
 25483,0x1403a6170,0x1403b5ce0,4,"void PushTemporaryMass(bhkRigidBody* a_body, float a_mass)"
 25484,0x1403a61f0,0x1403b5d60,4,void PopTemporaryMass(bhkRigidBody* a_body)
+25491,0x1403a6560,0x1403b60d0,2,void TrapEntry::Update(bool& a_expired)
+25492,0x1403a65b0,0x1403b6120,2,"void TrapTargetEntry::Update(ZoneEntry* a_zone, bool& a_expired)"
+25493,0x1403a67e0,0x1403b6350,2,"void TrapTargetEntry::OnContact(ZoneEntry* a_zone, bool a_isNew)"
+25496,0x1403a6d20,0x1403b6890,2,"void TriggerEntry::Update(float a_delta, bool& a_expired, bool a_unk)"
 25513,0x1403a7ea0,0x1403b7a10,2,void TESTrapListener::Update(float a_delta)
 25517,0x1403a8050,0x1403b7bc0,2,void TESTrapListener::EntityDeletedCallback(hkpEntity* a_entity)
 25518,0x1403a8060,0x1403b7bd0,2,void TESTrapListener::EntityRemovedCallback(hkpEntity* a_entity)
@@ -3101,6 +3116,7 @@
 25522,0x1403a81e0,0x1403b7d50,2,void TESTrapListener::PhantomAddedCallback(hkpPhantom* a_phantom)
 25523,0x1403a82b0,0x1403b7e20,2,bool TESTrapListener::ContactPointAddedCallback(hkpRootCdPoint* a_point)
 25524,0x1403a8390,0x1403b7f00,2,bool TESTrapListener::ContactPointRemovedCallback(hkpRootCdPoint* a_point)
+25558,0x1403a9090,0x1403b8c00,2,"ZoneEntry* TESTrapListener::CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable)"
 25566,0x1403a9250,0x1403b8dc0,2,void BSTEventSource<TESTrapHitEvent>::SendEvent(const TESTrapHitEvent* a_event)
 25567,0x1403a94f0,0x1403b9060,2,void BSTEventSource<TESTriggerEnterEvent>::SendEvent(const TESTriggerEnterEvent* a_event)
 25568,0x1403a9790,0x1403b9300,2,void BSTEventSource<TESTriggerEvent>::SendEvent(const TESTriggerEvent* a_event)
@@ -12338,6 +12354,7 @@
 57321,0x1409da9c0,0x140a15510,2,"void hkArrayStreamWriter::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 57513,0x1409e29c0,0x140a1d510,2,void hkDefaultMemoryTracker::addTypeDefinition(const hkMemoryTracker::TypeDefinition& a_typeDef)
 57514,0x1409e2a30,0x140a1d580,2,const hkMemoryTracker::TypeDefinition* hkDefaultMemoryTracker::findTypeDefinition(const char* a_name)
+57519,0x1409e2c40,0x140a1d790,2,hkDefaultMemoryTracker* hkDefaultMemoryTracker::Ctor()
 57554,0x1409e3b40,0x140a1e690,2,void hkMemorySystem::GarbageCollectThread(hkMemoryRouter& a_router)
 57555,0x1409e3b50,0x140a1e6a0,2,void hkMemorySystem::GarbageCollectShared()
 57556,0x1409e3b60,0x140a1e6b0,2,void hkMemorySystem::GarbageCollect()
@@ -13104,6 +13121,7 @@
 62381,0x140addb20,0x140b17f70,2,void BSTweenerModifier::Activate(const hkbContext& a_context)
 62382,0x140addb60,0x140b17fb0,2,"void BSTweenerModifier::Update(const hkbContext& a_context, float a_timestep)"
 62391,0x140ade070,0x140b18b40,4,undefined8 hkbCharacter::sub_140ADE070 (hkbCharacter * a_this)
+62417,0x140ae2270,0x140b1cd70,2,void BSAnimationGraphManager::UpdatePoses(bool* a_useJobQueue)
 62420,0x140ae24a0,0x140b1cfa0,4,BSAnimationGraphManager::NotifyAnimationGraph
 62429,0x140ae2d90,0x140b1d890,2,"BSEventNotifyControl BSAnimationGraphManager::ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource)"
 62430,0x140ae2db0,0x140b1d8b0,4,BSAnimationGraphManager::sub_140AE2DB0
@@ -16546,8 +16564,16 @@
 78614,0x140e35330,0x140e91580,2,"void hkpCharacterRigidBodyListener::UnweldContactPoints(hkpCharacterRigidBody* characterRB, const hkpLinkedCollidable::CollisionEntry& entry, hkpSimpleConstraintContactMgr* mgr, const hkArray<std::uint16_t>& contactPointIds)"
 78615,0x140e35720,0x140e91970,2,"void hkpCharacterRigidBodyListener::ConsiderCollisionEntryForSlope(const hkpWorld* world, hkpCharacterRigidBody* characterRB, const hkpLinkedCollidable::CollisionEntry& entry, hkpSimpleConstraintContactMgr* mgr, hkArray<std::uint16_t>& contactPointIds)"
 78616,0x140e35ac0,0x140e91d10,2,"void hkpCharacterRigidBodyListener::ConsiderCollisionEntryForMassModification(const hkpWorld* a_world, hkpCharacterRigidBody* a_characterRB, const hkpLinkedCollidable::CollisionEntry& a_entry, hkpSimpleConstraintContactMgr* a_mgr, const hkArray<std::uint16_t>& a_contactPointIds)"
+78618,0x140e35d60,0x140e91fb0,2,"void hkSolverAllocator::SetBuffer(void* a_buffer, std::int32_t a_bufferSize)"
+78619,0x140e35df0,0x140e92040,2,void hkSolverAllocator::Dtor()
 78620,0x140e35e30,0x140e92080,2,void* hkSolverAllocator::BlockAlloc(std::int32_t a_numBytes)
+78621,0x140e35e70,0x140e920c0,2,"void hkSolverAllocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
+78622,0x140e35e90,0x140e920e0,2,void* hkSolverAllocator::BufAlloc(std::int32_t& a_reqNumBytesInOut)
 78623,0x140e35ea0,0x140e920f0,2,"void hkSolverAllocator::BufFree(void* a_ptr, std::int32_t a_numBytes)"
+78624,0x140e360f0,0x140e92340,2,void hkSolverAllocator::GetMemoryStatistics(hkMemoryAllocator::MemoryStatistics& a_usage)
+78625,0x140e36130,0x140e92380,2,void hkSolverAllocator::ResetPeakMemoryStatistics()
+78626,0x140e36150,0x140e923a0,2,"void* hkSolverAllocator::Allocate(std::int32_t& a_numBytesInOut, bool a_exactSize)"
+78628,0x140e36310,0x140e92560,2,"std::int32_t hkSolverAllocator::GetAllocatedSize(const void* a_obj, std::int32_t a_numBytes)"
 78633,0x140e36450,0x140e926a0,2,"void* hkThreadMemory::BufRealloc(void* a_ptrOld, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
 78634,0x140e364d0,0x140e92720,2,"void hkThreadMemory::BlockAllocBatch(void** a_ptrsOut, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
 78635,0x140e36570,0x140e927c0,2,"void hkThreadMemory::BlockFreeBatch(void** a_ptrsIn, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
