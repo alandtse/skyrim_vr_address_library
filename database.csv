@@ -566,6 +566,7 @@
 13135,0x140150a00,0x140161430,3,bool INISettingCollection::WriteAllSettings()
 13137,0x140150b20,0x140161550,4,void TESObjectCELL::QueueAddCellGrassTask()
 13138,0x140150c80,0x1401616b0,3,void AddCellGrassTask::Run()
+13140,0x140151430,0x140161e70,2,void TES::~TES()
 13142,0x140151b60,0x1401625a0,3,TESObjectCELL* TES::GetCurrentCell()
 13147,0x140151e60,0x1401628a0,3,"void TES::SetGridFromPosition(TES* a_this, NiPoint3* a_position)"
 13148,0x140152030,0x140162a70,4,"bool TES::UpdateGridForPosition(TES* a_this, NiPoint3* a_position, bool a_flag, float a_unk)"
@@ -11103,7 +11104,7 @@
 50128,0x140859580,0x140883a00,2,"BSEventNotifyControl BookMenu::ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource)"
 50129,0x1408595c0,0x140883a40,2,bool BookMenu::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& a_animGraph)
 50146,0x140859b20,0x140884220,2,void BSTEventSource<TESBookReadEvent>::SendEvent(const TESBookReadEvent* a_event)
-50155,0x14085a1c0,0x1408848f0,3,UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage* a_message)
+50155,0x14085a1c0,0x1408848f0,3,UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage& a_message)
 50156,0x14085a6a0,0x140885040,2,void Console::Accept(CallbackProcessor* a_processor)
 50157,0x14085a760,0x140885100,3,Console::ExecuteCommand(FxDelegateArgs* args)
 50162,0x14085aad0,0x140885470,2,void Console::PickObjectUnderMouse()
@@ -18258,7 +18259,7 @@
 98289,0x14126ff10,0x1412900a0,2,BSScript::Internal::AttachedScript* BSScript::Internal::AttachedScript::operator=(BSScript::Internal::AttachedScript* a_rhs)
 98290,0x14126ff80,0x141290110,2,BSScript::Internal::FunctionMessage& BSScript::Internal::FunctionMessage::Assign(const BSScript::Internal::FunctionMessage& a_src)
 98293,0x1412704c0,0x141290650,2,"bool BSScript::Internal::VirtualMachine::MatchObjectTypeChain(void* a_state, std::uint64_t* a_script, void* a_arg3, std::uint64_t a_arg4)"
-98295,0x141270710,0x1412908a0,3,RE::SaveFileHandleReaderWriter::SaveHandle
+98295,0x141270710,0x1412908a0,3,bool BSScript::Internal::VirtualMachine::WriteObjectTableEntry(BSTSmartPointer<BSScript::Object>* a_object)
 98296,0x141270960,0x141290af0,3,BSScript::Internal::VirtualMachine::WriteStackTableEntry
 98297,0x141270ab0,0x141290c40,2,BSScript::Internal::VirtualMachine::SaveStack
 98310,0x141270ed0,0x141291060,2,BSScript::Internal::AttachedScript* BSScript::Internal::AttachedScript::DeletingDtor(std::uint32_t a_flags)
