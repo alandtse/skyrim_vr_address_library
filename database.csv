@@ -149,6 +149,7 @@ id,sse,vr,status,name
 11474,0x14010e960,0x14011ef40,3,RE::BSExtraDataList::SetSoul
 11477,0x14010ed20,0x14011f300,3,void ExtraDataList::SetSoundHandle(const BSSoundHandle* a_handle)
 11483,0x14010f5c0,0x14011fba0,3,RE::ExtraDataList::SetInventoryChanges
+11484,0x14010f6e0,0x14011fcc0,2,"void ExtraDataList::SetPackageStartLocation(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_position, float a_rotationZ)"
 11530,0x140112700,0x140122ce0,3,void ExtraDataList::SetHeadingTargetRefHandle(ObjectRefHandle& a_handle)
 11565,0x140113ac0,0x1401240a0,3,void ExtraDataList::GetSoundHandle(BSSoundHandle* a_out)
 11632,0x1401171a0,0x140127780,2,TESObjectREFR* BSExtraDataList::GetLinkedRef(BGSKeyword* a_keyword)
@@ -274,10 +275,13 @@ id,sse,vr,status,name
 13148,0x140152030,0x140162a70,4,"bool TES::UpdateGridForPosition(TES* a_this, NiPoint3* a_position, bool a_flag, float a_unk)"
 13152,0x140152fc0,0x140163a10,2,void TES::UpdateTempNodeManager()
 13159,0x1401535d0,0x140164020,3,void TES::PurgeBufferedCells()
+13164,0x140153920,0x140164370,2,"bool TES::IsLandFadingAtGrid(std::int32_t a_gridX, std::uint16_t a_gridY)"
+13167,0x140153a60,0x1401644b0,2,void TES::GetFadedInGridBounds(std::int32_t* a_bounds)
 13170,0x140153d00,0x140164750,3,void TES::SetWorldSpace(TES* a_tes)
 13171,0x140153f80,0x1401649d0,4,"RE::TES::SetCurrentCell(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_position, float a_unk4)"
 13172,0x1401545f0,0x140165040,3,void TES::ResetCellGrid(TES* a_this)
 13174,0x140154db0,0x140165800,4,"TESObjectCELL* TES::GetLoadedCell(int a_x, int a_y)"
+13176,0x140154f00,0x140165950,2,"std::uint32_t TES::GetCellDetailLevel(TESObjectCELL* a_cell, const NiPoint3* a_pos)"
 13177,0x140155090,0x140165ae0,3,TESObjectCELL* TES::GetCell(const NiPoint3& a_position)
 13183,0x140155570,0x140165fc0,4,FUN_140155570
 13188,0x140155a30,0x140166480,4,void TES::FUN_140155a30 (void)
@@ -296,6 +300,8 @@ id,sse,vr,status,name
 13227,0x1401584c0,0x140168f70,3,void TES::PreloadInterior(TESObjectCELL* a_cell)
 13230,0x140158970,0x140169420,4,void TES::FinishLoad()
 13233,0x140158e70,0x140169920,3,void sub_140158E70 (TES * a_this)
+13236,0x140158f90,0x140169a50,2,void TES::QueueAttachedCellReferenceLoads()
+13238,0x140159130,0x140169bf0,2,void TES::UpdateTerrainForAttachedCells()
 13239,0x1401591f0,0x140169cb0,4,void TES::UpdateGrassFadeInGrid()
 13240,0x140159290,0x140169d50,4,"void TES::ClearGrassFadeAt(int a_x, int a_y)"
 13241,0x1401593b0,0x140169e70,3,void TES::PreloadEssentialAddonNodes()
@@ -338,6 +344,7 @@ id,sse,vr,status,name
 13652,0x1401700e0,0x140180870,4,"bool TESDataHandler::ConstructObjectList(TESDataHandler* a_this, TESFile* a_file, bool a_isFirstPlugin, char* a_param4)"
 13654,0x1401703f0,0x140180b80,3,"bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESForm* a_form, bool a_flag)"
 13657,0x1401713d0,0x140181b80,3,RE::TESDataHandler::LoadScripts
+13664,0x140171ff0,0x1401827a0,2,void TESDataHandler::UnregisterArchive(const BSFixedString& a_name)
 13671,0x1401726a0,0x140182df0,4,void DataHandler::sub_1401726A0 (TESNPC * param_1)
 13755,0x140176c80,0x140186bd0,4,"void FUN_140176c80 (IMemoryHeap__VFTable * param_1, IMemoryHeap__VFTable * * param_2, undefined * param_3, undefined8 param_4)"
 13777,0x1401774e0,0x1401873f0,3,void BSPointerHandleManager::FreeHandle(std::uint32_t* a_handle)
@@ -361,25 +368,31 @@ id,sse,vr,status,name
 13917,0x14017e200,0x14018df60,4,void TESFile::SetChecked(bool a_checked)
 13919,0x14017e280,0x14018dfe0,4,void TESFile::SetActive(bool a_active)
 13923,0x14017e4b0,0x14018e210,3,RE::TESFile::Duplicate
+13934,0x14017eb30,0x14018e890,2,void TESFile::DecompressCurrentForm()
+13936,0x14017ef10,0x14018eca0,2,bool TESFile::ReadChunkHeader()
 13994,0x1401815b0,0x140191330,3,void BSModelDB::InitializeStatics()
 14004,0x1401819b0,0x140191730,2,void BGSAttackDataForm::ClearDataComponent()
 14005,0x1401819e0,0x140191760,2,void BGSAttackDataForm::CopyComponent(BaseFormComponent* a_rhs)
+14008,0x140181bf0,0x140191970,2,void BGSAttackDataForm::AllocateData()
 14013,0x140181e20,0x140191ba0,2,void BGSBipedModelList::InitializeDataComponent()
 14015,0x140181e40,0x140191bc0,2,void BGSBipedModelList::CopyComponent(BaseFormComponent* a_rhs)
 14025,0x140182040,0x140191dc0,2,void BGSBipedObjectForm::CopyComponent(BaseFormComponent* a_rhs)
 14026,0x1401820a0,0x140191e20,3,RE::BGSBipedObjectForm::TestBodyPartByIndex
 14033,0x140182270,0x140191ff0,2,void BGSBlockBashData::CopyComponent(BaseFormComponent* a_rhs)
 14045,0x1401826a0,0x140192420,2,void BGSDestructibleObjectForm::ClearDataComponent()
+14046,0x140182700,0x140192480,2,void BGSDestructibleObjectForm::LoadChunk(TESFile* a_file)
 14047,0x1401829f0,0x140192770,2,void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* a_rhs)
 14055,0x1401832b0,0x140193030,3,BGSDestructibleObjectForm* TESBoundObject::GetDestructibleForm()
 14073,0x1401850a0,0x140194e30,3,void BGSDestructibleObjectForm::QueueStagePreloads()
 14074,0x140185280,0x140194fb0,4,void BGSDestructibleObjectForm::PreloadReplacementModels()
 14082,0x140185990,0x1401956c0,4,void TESObjectREFR::ClearDestruction()
 14108,0x140186790,0x1401964c0,3,ScriptEventSourceHolder* ScriptEventSourceHolder::GetSingleton()
+14121,0x140186c90,0x1401969c0,2,void BGSEquipType::InitComponent(TESForm* a_owner)
 14122,0x140186d00,0x140196a30,2,void BGSEquipType::CopyComponent(BaseFormComponent* a_rhs)
 14127,0x140187040,0x140196d70,3,BGSIdleCollection* BGSIdleCollection::Ctor()
 14130,0x1401870d0,0x140196e00,2,void BGSIdleCollection::ClearDataComponent()
 14131,0x140187180,0x140196eb0,2,void BGSIdleCollection::CopyComponent(BaseFormComponent* a_rhs)
+14132,0x1401872e0,0x140197010,2,void BGSIdleCollection::InitComponent(TESForm* a_owner)
 14146,0x140187f40,0x140197c70,2,void BGSKeywordForm::CopyComponent(BaseFormComponent* a_rhs)
 14147,0x140188040,0x140197d70,4,"void Load (BGSKeywordForm * a_this, TESFile * a_file)"
 14149,0x140188240,0x140197f70,2,bool BGSKeywordForm::HasKeyword(const BGSKeyword* a_keyword)
@@ -394,7 +407,9 @@ id,sse,vr,status,name
 14190,0x140189fc0,0x140199cf0,3,"void ScriptEventSourceHolder::SendOpenCloseEvent(const NiPointer<TESObjectREFR>& a_ref, const NiPointer<TESObjectREFR>& a_activeRef, bool a_isOpened)"
 14197,0x14018a140,0x140199e70,2,void BGSOverridePackCollection::CopyComponent(BaseFormComponent* a_rhs)
 14208,0x14018a7a0,0x14019a4d0,2,void BGSPerkRankArray::CopyComponent(BaseFormComponent* rhs)
+14212,0x14018aaf0,0x14019a820,2,void BGSPerkRankArray::ClearPerks()
 14220,0x14018adc0,0x14019aaf0,2,void BGSPickupPutdownSounds::CopyComponent(BaseFormComponent* a_rhs)
+14221,0x14018ae10,0x14019ab40,2,void BGSPickupPutdownSounds::InitComponent(TESForm* a_owner)
 14228,0x14018af90,0x14019acc0,2,void BGSSkinForm::CopyComponent(BaseFormComponent* a_rhs)
 14245,0x14018bbd0,0x14019b900,2,void TESActorBaseData::ClearDataComponent()
 14246,0x14018bc00,0x14019b930,2,void TESActorBaseData::CopyComponent(BaseFormComponent* a_rhs)
@@ -415,7 +430,9 @@ id,sse,vr,status,name
 14384,0x14018fd20,0x14019fa50,3,bool TESForm::IsInventoryObjectType(std::uint8_t a_formType)
 14390,0x140190070,0x14019fda0,3,void TESContainer::CollectUniqueInventoryObjects(BSScrapArray<ContainerObject*>& a_objects) const
 14397,0x140190360,0x1401a0090,2,void TESDescription::CopyComponent(BaseFormComponent* a_rhs)
+14398,0x1401903f0,0x1401a0120,2,void TESDescription::LoadDescriptionData(TESFile* a_file)
 14399,0x140190480,0x1401a01b0,3,RE::TESDescription::GetDescription
+14409,0x140190c30,0x1401a0960,2,void TESEnchantableForm::InitComponent(TESForm* a_owner)
 14410,0x140190cf0,0x1401a0a20,2,void TESEnchantableForm::CopyComponent(BaseFormComponent* a_rhs)
 14411,0x140190d50,0x1401a0a80,4,RE::EnchantmentItem* RE::TESForm::GetEnchantment(RE::ExtraDataList* extraDataList)
 14412,0x140190dc0,0x1401a0af0,4,std::uint16_t GetMaximumCharge(ExtraDataList* extraDataList) const;
@@ -426,10 +443,12 @@ id,sse,vr,status,name
 14457,0x140194140,0x1401a3e70,2,void TESForm::LoadGame(BGSLoadFormBuffer* a_buf)
 14461,0x140194230,0x1401a3f60,4,static TESForm * TESForm::LookupFormById_140194230 (int a_formid)
 14467,0x140194640,0x1401a4370,3,void TESForm::SetFile(TESFile* a_file)
+14468,0x140194720,0x1401a4450,2,static std::uint32_t TESForm::GetFormTypeFromRecordType(std::uint32_t a_recordType)
 14470,0x1401947a0,0x1401a44d0,2,"void TESForm::GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen)"
 14471,0x1401947f0,0x1401a4520,4,"void TESForm::sub_1401947F0 (TESForm * a_this, bool param_2)"
 14482,0x140194c20,0x1401a4950,4,void TESForm::SetPlayerKnows(bool a_known)
 14485,0x140194d20,0x1401a4a50,4,void TESForm::MakeTemporary_140194D20 (TESForm * a_this)
+14496,0x140195070,0x1401a4da0,2,void TESForm::LoadVMData(TESFile* a_mod)
 14500,0x140195380,0x1401a50b0,2,void TESForm::CopyComponent(BaseFormComponent* a_rhs)
 14502,0x1401954f0,0x1401a5220,2,"bool TESForm::BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly)"
 14506,0x1401955a0,0x1401a52d0,3,"void TESForm::SetInGameFormFlag(std::uint16_t a_flag, bool a_set)"
@@ -444,6 +463,7 @@ id,sse,vr,status,name
 14550,0x140196e90,0x1401a6bc0,2,void TESHealthForm::InitializeDataComponent()
 14551,0x140196ea0,0x1401a6bd0,2,void TESHealthForm::ClearDataComponent()
 14552,0x140196eb0,0x1401a6be0,2,void TESHealthForm::CopyComponent(BaseFormComponent* a_rhs)
+14563,0x140197020,0x1401a6d50,2,void TESImageSpaceModifiableForm::InitComponent(TESForm* a_owner)
 14564,0x1401970b0,0x1401a6de0,2,void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* a_rhs)
 14577,0x1401973c0,0x1401A70F0,3,"TESLeveledList::AddEntry(TESLeveledList *a1, std::uint16_t a2, std::int16_t a3, TESObjectMISC *a4, longlong a5)"
 14579,0x140197a30,0x1401a7760,4,"void TESLeveledList::CalculateCurrentFormList(std::uint16_t a_level, std::int16_t a_count, BSScrapArray<CALCED_OBJECT>& a_calcedObjects, std::uint32_t a_arg5, bool a_usePlayerLevel)"
@@ -458,13 +478,18 @@ id,sse,vr,status,name
 14653,0x14019b290,0x1401aafc0,4,void TESModelTextureSwap::sub_14019B290 (TESModelTextureSwap * a_this)
 14655,0x14019b4e0,0x1401ab210,2,void TESModelTextureSwap::CopyComponent(BaseFormComponent* a_rhs)
 14690,0x14019c8e0,0x1401ac610,2,void TESProduceForm::CopyComponent(BaseFormComponent* rhs)
+14691,0x14019c940,0x1401ac670,2,void TESProduceForm::InitComponent(TESForm* a_owner)
 14704,0x14019d510,0x1401ad250,3,BSTEventSource<TESHarvestedEvent::ItemHarvested>* TESHarvestedEvent::GetEventSource()
 14714,0x14019d9e0,0x1401ad720,2,void TESQualityForm::CopyComponent(BaseFormComponent* a_rhs)
 14719,0x14019dac0,0x1401ad800,2,void TESRaceForm::CopyComponent(BaseFormComponent* a_rhs)
+14720,0x14019db10,0x1401ad850,2,void TESRaceForm::InitComponent(TESForm* a_owner)
 14728,0x14019dd30,0x1401ada70,2,void TESReactionForm::CopyComponent(BaseFormComponent* a_rhs)
+14730,0x14019dfe0,0x1401add20,2,void TESReactionForm::FreeReactionList()
+14737,0x14019e6d0,0x1401ae410,2,"void TESReactionForm::SetFightReaction(TESForm* a_form, std::int32_t a_reaction)"
 14749,0x14019ef00,0x1401aec40,2,void TESSpellList::ClearDataComponent()
 14750,0x14019ef50,0x1401aec90,2,void TESSpellList::CopyComponent(BaseFormComponent* a_rhs)
 14775,0x1401a0bc0,0x1401b0900,4,TESTexture::TESTexture
+14787,0x1401a10a0,0x1401b0de0,2,void TESTexture::LoadTextureChunk(TESFile* a_file)
 14798,0x1401a1460,0x1401b11a0,2,void TESValueForm::CopyComponent(BaseFormComponent* a_rhs)
 14800,0x1401a1590,0x1401b12d0,2,void TESValueForm::SetFormValue(std::int32_t a_value)
 14808,0x1401a16e0,0x1401b1420,2,void TESWeightForm::CopyComponent(BaseFormComponent* a_rhs)
@@ -596,10 +621,13 @@ id,sse,vr,status,name
 16081,0x1401f4f20,0x140205a80,4,"bool RE::BSResource::EntryDB<RE::LipSynchAnimDB::DBTraits>::Func3(RE::BSResource::EntryDBBase* a_dbBase, std::uint64_t* a_taskData, std::uint64_t a_arg3, std::uint64_t* a_arg4, std::uint32_t a_flags)"
 16084,0x1401f5390,0x140205ef0,3,RE::LocalMapCamera::Ctor
 16089,0x1401f5750,0x1402062b0,3,RE::LocalMapCamera::SetNorthRotation
+16169,0x1401f9eb0,0x14020b7f0,2,static void ScreenSplatter::InitStaticName()
+16170,0x1401f9f00,0x14020b840,2,static void ScreenSplatter::ReleaseStaticName()
 16171,0x1401f9f40,0x14020b880,2,ScreenSplatter* ScreenSplatter::ctor()
 16173,0x1401fa360,0x14020bcb0,2,void ScreenSplatter::Update()
 16174,0x1401fa540,0x14020be90,2,"void ScreenSplatter::Trigger(void* a_unk1, float a_unk2)"
 16175,0x1401fa6c0,0x14020c010,3,void NiCamera::ScreenSplatter::Clear()
+16176,0x1401fa6f0,0x14020c040,2,NiNode* ScreenSplatter::CreateSplatterNode(std::uint16_t a_count)
 16188,0x1401fbaf0,0x14020d440,2,void SleepFrameThrottle()
 16190,0x1401fc8c0,0x14020e210,2,bool GameSettingCollection::WriteSetting(void* a_setting)
 16191,0x1401fc8d0,0x14020e220,2,bool GameSettingCollection::ReadSetting(Setting* a_setting)
@@ -610,6 +638,7 @@ id,sse,vr,status,name
 16200,0x1401fd1e0,0x14020eb30,2,void TESRegion::InitItemImpl()
 16202,0x1401fd350,0x14020eca0,4,void TESRegion::SetCurrentWeather(TESWeather* a_weather)
 16203,0x1401fd3d0,0x14020ed20,4,TESWeather* TESRegion::SelectWeather()
+16204,0x1401fd410,0x14020ed60,3,bool TESRegion::UsesWeather(TESWeather* a_weather)
 16216,0x1401fd810,0x14020f160,2,"const char* ConcreteFormFactory<TESRegion,58>::GetFormName()"
 16225,0x1401fd9b0,0x14020f300,2,void TESRegionData::LoadData(TESForm* a_form)
 16233,0x1401fde10,0x14020f760,2,"void TESRegionDataGrass::CopyFrom(TESRegionData* a_src, std::int32_t a_copy)"
@@ -848,6 +877,7 @@ id,sse,vr,status,name
 17516,0x14022c870,0x14023dbc0,2,void TESObjectDOOR::InitItemImpl()
 17521,0x14022cb50,0x14023dea0,3,TESObjectDOOR::Activate
 17522,0x14022d1d0,0x14023e530,2,po3tweaks::LoadDoorPrompt
+17523,0x14022d410,0x14023e770,2,void TESObjectDOOR::CompleteDoorTeleport(std::uint32_t* a_doorHandle)
 17525,0x14022d880,0x14023ebf0,2,"void TESObjectDOOR::HandleOpen(TESObjectREFR* a_target, TESObjectREFR* a_activator)"
 17532,0x14022e180,0x14023f4f0,2,NiAVObject* TESObjectDOOR::Clone3D(TESObjectREFR* a_ref)
 17539,0x14022e8d0,0x14023fc40,4,"void TESObjectDOOR::LinkRandomTeleportDoors (TESObjectREFR * a_door, TESObjectREFR * a_linkedDoor)"
@@ -952,6 +982,7 @@ id,sse,vr,status,name
 18192,0x14024d210,0x14025e900,4,void ImageSpaceModifierInstanceForm::StopCrossFade(float a_seconds)
 18222,0x14024e500,0x14025fbf0,2,bool TESClimate::Load(TESFile* a_mod)
 18223,0x14024e720,0x14025fe10,2,void TESClimate::InitializeData()
+18224,0x14024e740,0x14025fe30,2,void TESClimate::InitDefaults()
 18231,0x14024eb30,0x140260220,2,"const char* ConcreteFormFactory<TESClimate,55>::GetFormName()"
 18233,0x14024eb50,0x140260240,2,"const char* ConcreteObjectFormFactory<TESClimate,55,56,7>::GetObjectName()"
 18238,0x14024ed00,0x1402603f0,2,bool TESImageSpace::Load(TESFile* a_mod)
@@ -967,6 +998,8 @@ id,sse,vr,status,name
 18306,0x140252f70,0x140264320,2,"bool TESObjectLAND::BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly)"
 18307,0x140252fe0,0x140264390,2,"void TESObjectLAND::CreateGroupData(FORM* a_form, FORM_GROUP* a_group)"
 18310,0x1402536a0,0x140264a50,4,TESLandTexture* TESObjectLAND::GetLandTexture(const NiPoint3* a_position)
+18329,0x140255500,0x1402668b0,2,float TESObjectLAND::GetLandFade()
+18330,0x140255560,0x140266910,2,void TESObjectLAND::SetLandFade(float a_fade)
 18331,0x140255660,0x140266a10,4,"void TESObjectLAND::LoadLand(int a_arg1, int a_arg2)"
 18332,0x140255760,0x140266b10,3,void TESObjectLAND::ReadLandDataFromFile()
 18334,0x1402567f0,0x140267ba0,4,void TESObjectLAND::BuildLand3D(TESObjectLAND*)
@@ -978,6 +1011,7 @@ id,sse,vr,status,name
 18355,0x140259bd0,0x14026af80,3,"void TESObjectLAND::ComputeNormalAtPosition(const NiPoint3* a_position, NiPoint3* a_interpolatedNormal, NiPoint3* a_normal)"
 18359,0x14025a7c0,0x14026bb70,4,const std::uint16_t* GetLandIndexList()
 18365,0x14025aa40,0x14026be80,3,std::uint64_t TESObjectLAND::AllocateLoadedData()
+18366,0x14025ac20,0x14026c060,2,void TESObjectLAND::UpdateDistantTextureBlend()
 18368,0x14025b350,0x14026c790,4,SeasonsofSkyrim::TESObjectLAND::create_land_geometry
 18369,0x14025b710,0x14026cb50,4,TESLandTexture* TESObjectLAND::sub_14025B710(TESObjectLAND*)
 18380,0x14025cba0,0x14026e050,4,"BSTriShape* BuildQuadTriShape(TESObjectLAND::LoadedLandData*, std::uint32_t)"
@@ -1012,11 +1046,14 @@ id,sse,vr,status,name
 18521,0x140264e50,0x140276420,3,NiNode* TESObjectCELL::GetCell3D()
 18523,0x140264f10,0x1402764e0,3,void TESObjectCELL::Unload()
 18536,0x1402654c0,0x140276a90,3,bhkWorld* TESObjectCELL::GetbhkWorld()
+18537,0x1402654e0,0x140276ab0,2,void TESObjectCELL::AddCellMoppToWorld()
 18540,0x1402657a0,0x140276d70,4,TESRegionList* TESObjectCELL::GetRegionList(bool a_createIfMissing)
 18543,0x140265990,0x140276f60,3,"bool TESObjectCELL::GetWaterHeight(const NiPoint3& a_pos, float& a_waterHeight)"
 18548,0x140265dd0,0x1402773a0,3,ImageSpaceBaseData* TESObjectCELL::GetTESImageSpace()
 18568,0x1402665a0,0x140277b70,3,void TESObjectCELL::RemoveReference(TESObjectREFR* a_ref)
+18577,0x140266ed0,0x1402784a0,2,"void TESObjectCELL::RefreshActors(bool a_arg1, bool a_arg2)"
 18590,0x1402678c0,0x140278e90,3,void TESObjectCELL::SetReferenceLightsAttached(bool a_attach)
+18592,0x1402679e0,0x140278fb0,2,void TESObjectCELL::QueueReferenceLoads()
 18594,0x140267c80,0x140279250,3,void TESObjectCELL::sub_140267C80(bool a_flag)
 18606,0x140268ef0,0x14027a4c0,4,TESObjectCELL::GetCOCPlacementInfo
 18631,0x14026a3e0,0x14027b9b0,3,bool TESFile::SeekLandscapeForCurrentCell(TESFile* a_file)
@@ -1049,6 +1086,7 @@ id,sse,vr,status,name
 18993,0x14027d150,0x14028e720,2,void hkpEntityListener::EntityShapeSetCallback(hkpEntity* a_entity)
 19002,0x14027ddc0,0x14028f390,3,void TESObjectCELL::AttachReference3D(TESObjectREFR* a_ref)
 19024,0x140280160,0x140291770,3,"BSMultiBoundNode* TESObjectCELL::sub_140280160(const ObjectRefHandle& a_handle, bool a_flag)"
+19036,0x1402811c0,0x140292830,2,"BSFadeNode* TESObjectCELL::InitReferenceFade(TESObjectREFR* a_ref, bool a_arg2)"
 19076,0x1402829a0,0x1402940d0,2,void* GetQueuedAttachMap()
 19078,0x140282bb0,0x1402942e0,2,void QueuedAttachMap_RemoveAll(void* a_map)
 19100,0x140283bd0,0x140295300,2,void TESObjectREFR::Predestroy()
@@ -1070,6 +1108,7 @@ id,sse,vr,status,name
 19142,0x1402896f0,0x14029ae20,4,"ObjectRefHandle TESObjectREFR::CreateReference(ObjectRefHandle& a_handleOut, FormType a_formType, bool a_addActorToProcessList)"
 19152,0x140289c80,0x14029b3b0,2,void TESObjectREFR::SetFullLODRef(bool a_set)
 19168,0x14028a730,0x14029be60,2,bool TESObjectREFR::GetIgnoredBySandbox()
+19172,0x14028a830,0x14029bf60,2,bool TESObjectREFR::IsVisibleWhenDistant() const
 19201,0x14028b940,0x14029d070,3,bool TESObjectREFR::HasQuestObject()
 19204,0x14028ba70,0x14029d1a0,3,std::int32_t Actor::GetShieldObjectSlot()
 19205,0x14028baa0,0x14029d1d0,3,std::int32_t Actor::GetBodyObject()
@@ -1192,6 +1231,7 @@ id,sse,vr,status,name
 19870,0x1402a9a90,0x1402bb200,2,TESWorldSpace* TESObjectREFR::GetPackageStartWorldSpace()
 19871,0x1402a9ac0,0x1402bb230,2,TESObjectCELL* TESObjectREFR::GetPackageStartCell()
 19872,0x1402a9af0,0x1402bb260,2,NiPoint3* TESObjectREFR::GetPackageStartPosition()
+19873,0x1402a9b30,0x1402bb2a0,2,"void TESObjectREFR::SetPackageStartLocation(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_position, float a_rotationZ)"
 19914,0x1402aaf00,0x1402bc670,2,NiObject* TESObjectREFRSync::REFRSyncController::CreateClone(NiCloningProcess& a_cloning)
 19929,0x1402ab940,0x1402bd0b0,2,bool TESObjectREFRSync::REFRSyncController::TargetIsRequiredType()
 19934,0x1402abea0,0x1402bd610,2,void TESWaterForm::InitializeData()
@@ -1220,8 +1260,11 @@ id,sse,vr,status,name
 20028,0x1402b2470,0x1402c3be0,3,"bool TESWorldSpace::GetCellCoordsFromFileByEditorID(const char* a_cellID, std::int32_t& a_outX, std::int32_t& a_outY)"
 20029,0x1402b27a0,0x1402c3f10,3,void TES::DestroySkyCell(TES* a_tes)
 20070,0x1402b4600,0x1402c5d70,3,BSPortalGraph* TESWorldSpace::GetPortalGraph()
+20077,0x1402b4e90,0x1402c6600,3,void TESWorldSpace::AddPersistentRef(TESObjectREFR* a_ref)
+20078,0x1402b50b0,0x1402c6820,3,void TESWorldSpace::RemovePersistentRef(TESObjectREFR* a_ref)
 20089,0x1402B5CF0,0x1402C7460,3,"void TESWorldSpace::CollectMapMarkerHandles(BSTArray<ObjectRefHandle>* a_out, bool a_localOnly)"
 20095,0x1402b63b0,0x1402c7b20,3,TESObjectCELL* TESWorldSpace::GetSkyCell()
+20096,0x1402b64c0,0x1402c7c30,2,void TESDataHandler::InitWorldSpacePersistentCells()
 20103,0x1402b6eb0,0x1402c8620,4,"bool TESWorldSpace::GetMaxHeightAt(const NiPoint3& xy, float& outHeight)"
 20109,0x1402b79b0,0x1402c9120,3,bool TESWorldSpace::IsPositionWithinBorders(const NiPoint3* a_position)
 20110,0x1402b7aa0,0x1402c9210,3,OFFSET_DATA* TESWorldSpace::GetOffsetData(TESFile* a_file)
@@ -1237,6 +1280,7 @@ id,sse,vr,status,name
 20209,0x1402bb670,0x1402ccde0,2,"TESForm* BGSCameraPath::CreateDuplicateForm(bool a_createEditorID, NiTPointerMap<TESForm*, TESForm*>* a_copyMap)"
 20210,0x1402bb830,0x1402ccfa0,2,bool BGSCameraPath::Load(TESFile* a_mod)
 20211,0x1402bbb50,0x1402cd2c0,2,void BGSCameraPath::InitItemImpl()
+20212,0x1402bbd50,0x1402cd4c0,2,bool BGSCameraPath::ResolveParentPath()
 20215,0x1402bc2c0,0x1402cda30,2,NiFormArray* BGSCameraPath::GetOrCreateChildPaths()
 20239,0x1402bd080,0x1402ce7f0,2,"const char* ConcreteFormFactory<BGSCameraPath,97>::GetFormName()"
 20259,0x1402bdbb0,0x1402cf320,2,void BGSCameraShot::InitializeData()
@@ -1592,6 +1636,8 @@ id,sse,vr,status,name
 24013,0x140355980,0x140365240,2,void TESFaction::SaveGame(BGSSaveFormBuffer* a_buf)
 24014,0x140355a50,0x140365310,2,void TESFaction::LoadGame(BGSLoadFormBuffer* a_buf)
 24015,0x140355b00,0x1403653c0,2,void TESFaction::Revert(BGSLoadFormBuffer* a_buf)
+24022,0x140355fa0,0x140365860,2,void TESDataHandler::InitFactionReactions()
+24027,0x140356480,0x140365d40,2,std::int32_t TESFaction::InitReactions()
 24045,0x140356dc0,0x140366680,2,"const char* ConcreteFormFactory<TESFaction,11>::GetFormName()"
 24048,0x140356e40,0x140366700,2,"const char* ConcreteObjectFormFactory<TESFaction,11,53,5>::GetObjectName()"
 24057,0x140357560,0x140366e20,2,void TESIdleForm::InitializeData()
@@ -1599,6 +1645,7 @@ id,sse,vr,status,name
 24059,0x140357680,0x140366f40,2,"TESForm* TESIdleForm::CreateDuplicateForm(bool a_createEditorID, NiTPointerMap<TESForm*, TESForm*>* a_copyMap)"
 24060,0x140357840,0x140367100,2,bool TESIdleForm::Load(TESFile* a_mod)
 24061,0x140357b30,0x1403673f0,2,void TESIdleForm::InitItemImpl()
+24062,0x140357c80,0x140367540,2,bool TESIdleForm::LinkIntoIdleTree()
 24065,0x1403580c0,0x140367980,4,TESIdleForm::sub_1403580C0
 24069,0x140358300,0x140367bc0,4,"bool TESIdleForm::CheckConditions(Actor* a_actor, TESObjectREFR* a_target, bool a_checkParentIdle) bool TESIdleForm::CheckConditions(Actor* a_actor, TESObjectREFR* a_target, bool a_checkParentIdle)"
 24078,0x1403587e0,0x1403680a0,2,bool TESIdleForm::SetFormEditorID(const char* a_str)
@@ -1627,6 +1674,7 @@ id,sse,vr,status,name
 24202,0x1403601f0,0x14036fab0,4,BGSHeadPart* TESNPC::GetHeadPartByType(BGSHeadPart::HeadPartType a_type)
 24206,0x140360480,0x14036fd80,3,RE::TESNPC::SetSkinFromTint
 24207,0x1403606d0,0x14036ffd0,3,RE::TESNPC::UpdateNeck
+24208,0x1403607e0,0x1403700e0,2,void TESNPC::ApplySkinnyMorph(NiAVObject* a_geometry)
 24209,0x140360840,0x140370140,3,"void TESNPC::UpdateMorphs(TESNPC* a_npc, void* a_unk1, BSFaceGenNiNode* a_faceNode)"
 24210,0x140360a30,0x140370330,3,"void TESNPC::UpdateMorph(TESNPC* a_npc, BGSHeadPart* a_headPart, BSFaceGenNiNode* a_faceNode)"
 24211,0x140360c10,0x140370510,2,enhanced_reanimation::TESNPC::Activate
@@ -1637,6 +1685,8 @@ id,sse,vr,status,name
 24220,0x140362e90,0x1403727b0,3,"void TESNPC::UpdateHeadAndHair(Actor* a_actor, NiNode* a_node)"
 24221,0x140363000,0x140372920,3,"void TESNPC::UpdateBiped(Actor* a_actor, BSTSmartPointer<BipedAnim>* a_biped, bool a_force)"
 24222,0x140363210,0x140372b30,3,"bool TESNPC::GenerateFaceGenData(TESNPC * a_this, char * a_buffer)"
+24224,0x140363880,0x1403731e0,2,"bool TESNPC::PreparePreprocessedHeadPart(BSFaceGenNiNode** a_headNode, BGSHeadPart* a_headPart)"
+24225,0x140363a10,0x140373370,2,"void TESNPC::AttachFaceGenModelData(NiAVObject* a_geometry, BGSHeadPart* a_headPart, bool a_arg3)"
 24226,0x140363CD0,0x140373630,3,TESNPC::
 24227,0x140363de0,0x140373740,4,"void TESNPC::LoadFaceGenHead(NiPointer<BSFaceGenNiNode>* a_outFaceNode, void* a_outHandle)"
 24228,0x140363f20,0x140373880,3,"void TESNPC::UpdateHead(Actor* a_actor, NiPointer<BSFaceGenNiNode>* a_faceNode)"
@@ -1661,6 +1711,7 @@ id,sse,vr,status,name
 24330,0x14036b470,0x14037add0,4,"void NiAVObject::SetFMDBoneNames (NiAVObject * a_this, NiAVObject * a_target)"
 24389,0x14036c3a0,0x14037bd00,2,"const char* ConcreteFormFactory<TESNPC,43>::GetFormName()"
 24396,0x14036c500,0x14037be60,2,"const char* ConcreteObjectFormFactory<TESNPC,43,13,0>::GetObjectName()"
+24423,0x14036d2a0,0x14037cc40,2,void BSFaceGenNiNode::SetAnimationData(BSFaceGenAnimationData* a_data)
 24428,0x14036d920,0x14037d2c0,2,void TESActorBase::SetCombatStyle(TESCombatStyle* a_combatStyle)
 24451,0x14036e4a0,0x14037de40,2,void TESQuest::InitializeData()
 24452,0x14036e4e0,0x14037de80,2,void TESQuest::ClearData()
@@ -1708,6 +1759,7 @@ id,sse,vr,status,name
 24710,0x140380610,0x14038fe70,2,"const char* ConcreteObjectFormFactory<TESQuest,77,46,5>::GetObjectName()"
 24717,0x140380bc0,0x140390420,2,void QueuedPromoteQuestTask::PostProcess()
 24719,0x140380be0,0x140390450,3,BSTEventSource<QuestStatus::Event>* QuestStatus::GetEventSource()
+24766,0x140382050,0x1403918c0,3,TESQuestStageItem* TESQuestStage::GetStageItem(std::uint8_t a_index)
 24778,0x140382720,0x140391F90,4,"void JournalMenuQuestDescriptionStrings (int64 a1, TESQuest *a2)"
 24815,0x140383c40,0x1403934b0,4,"RefHandle& TESQuestTarget::GetTargetReference(RefHandle& a_out, bool a_useExtraList, TESQuest* a_quest)"
 24816,0x140383d40,0x1403935b0,4,"ObjectRefHandle& TESQuestTarget::GetTrackingRef(ObjectRefHandle& a_out, const TESQuest* a_quest)"
@@ -1792,6 +1844,7 @@ id,sse,vr,status,name
 25703,0x1403b55e0,0x1403c5400,4,void Sky::UpdateLightingTransition_1403B55E0 (Sky * param_1)
 25704,0x1403b57b0,0x1403c55d0,3,void Sky::UpdateLightLODFadeDistances(Sky* this)
 25706,0x1403b5d20,0x1403c5b40,4,"void Sky::FillColorBlend(COLOR_BLEND& a_colorBlend, TESWeather* a_currentWeather, float a_weatherPct, TESWeather::ColorTime& a_time1, TESWeather::ColorTime& a_time2)"
+25729,0x1403b7ff0,0x1403c7e10,2,void Sky::PopulateWorldMapSkyTextures(void* a_outTextureList)
 25746,0x1403b8d30,0x1403c8b50,4,"void Sky::ResetModelHandle(ModelDBHandle* a_handle, ModelDBHandle::U_Entry* a_entry)"
 25761,0x1403b92d0,0x1403c90f0,3,TESImageSpace* Sky::GetCurrentRoomImageSpace()
 25762,0x1403b9340,0x1403c9160,3,BGSLightingTemplate* Sky::GetCurrentRoomLightingTemplate()
@@ -1819,19 +1872,37 @@ id,sse,vr,status,name
 25933,0x1403c1740,0x1403d0fc0,3,TrueHUD::GetSoulType
 25961,0x1403c26f0,0x1403d1f70,2,bool BSFaceGenAnimationData::UpdateDialoguePhonemes(float a_delta)
 25962,0x1403c27c0,0x1403d2040,2,bool BSFaceGenAnimationData::UpdateDialogueModifiers(float a_delta)
+25963,0x1403c2880,0x1403d2100,2,void BSFaceGenAnimationData::ReleaseFinishedDialogueData()
+25964,0x1403c2930,0x1403d21b0,2,void BSFaceGenAnimationData::UpdateEyeBlinking(float a_delta)
+25965,0x1403c2c20,0x1403d24a0,2,"void BSFaceGenAnimationData::ResetDialogueKeyframes(float a_timer, bool a_resetExpression, bool a_resetModifierAndPhoneme, bool a_resetCustom, bool a_closeEyes)"
+25966,0x1403c2e00,0x1403d2680,2,"void BSFaceGenAnimationData::ResetOverrideKeyframes(float a_timer, bool a_resetExpression, bool a_resetModifierAndPhoneme, bool a_resetCustom)"
 25967,0x1403c2ef0,0x1403d2770,2,BSFaceGenAnimationData* BSFaceGenAnimationData::Ctor()
 25970,0x1403c3330,0x1403d2bb0,2,static void BSFaceGenAnimationData::InitStaticArray()
 25971,0x1403c3390,0x1403d2c10,2,static void BSFaceGenAnimationData::ReleaseStaticArray()
+25972,0x1403c3420,0x1403d2ca0,2,void BSFaceGenAnimationData::SetOverrideEnabled(bool a_enabled)
 25973,0x1403c34c0,0x1403d2d40,2,static float BSFaceGenAnimationData::GetExpressionChangePerSec()
 25974,0x1403c34e0,0x1403d2d60,2,static float BSFaceGenAnimationData::GetExpressionStrengthAdd()
 25976,0x1403c37c0,0x1403d3040,2,bool BSFaceGenAnimationData::GetHeadRotation(NiQuaternion& a_out)
 25977,0x1403c38e0,0x1403d3160,3,"void BSFaceGenAnimationData::Reset(float a_timer, bool a_resetExpression, bool a_resetModifierAndPhoneme, bool a_resetCustom, bool a_closeEyes)"
+25978,0x1403c3b10,0x1403d3390,2,"void BSFaceGenAnimationData::SetEyesClosed(bool a_closed, bool a_immediate)"
 25979,0x1403c3df0,0x1403d3670,2,void BSFaceGenAnimationData::SetExpressionTransitionTarget(float* a_values)
 25980,0x1403c3f00,0x1403d3780,3,"void BSFaceGenAnimationData::SetExpressionOverride(std::int32_t a_idx, float a_value)"
+25981,0x1403c3f80,0x1403d3800,2,"void BSFaceGenAnimationData::SetMoodExpression(std::uint32_t a_mood, float a_value)"
+25983,0x1403c4030,0x1403d38b0,2,"bool BSFaceGenAnimationData::Update(float a_delta, bool a_updateBlinking)"
+25984,0x1403c4580,0x1403d3e00,2,"void BSFaceGenAnimationData::SetEyeLookModifiers(float a_heading, float a_pitch)"
+25985,0x1403c4770,0x1403d3ff0,2,"void BSFaceGenAnimationData::UpdateEyeOffsets(std::int32_t a_expression, float* a_heading, float* a_pitch, float a_delta)"
+25986,0x1403c4a70,0x1403d42f0,2,bool BSFaceGenAnimationData::UpdateEyeDirection(float a_delta)
+25988,0x1403c5030,0x1403d48b0,2,std::int32_t BSFaceGenAnimationData::GetDominantExpression() const
+25989,0x1403c5300,0x1403d4b80,2,"void BSFaceGenAnimationData::UpdateTrackingRotation(NiMatrix3& a_out, float a_delta, NiAVObject* a_head)"
+25991,0x1403c5920,0x1403d51a0,2,BSFaceGenAnimationData* BSFaceGenAnimationData::Clone()
 26009,0x1403c66a0,0x1403d5f20,4,RE::random
+26201,0x1403d0270,0x1403dfbd0,2,bool BSFaceGenKeyframe::SetTimer(float a_timer)
 26206,0x1403d0890,0x1403e01f0,2,void BSFaceGenKeyframeExclusive::Copy(BSFaceGenKeyframe* a_keyframe)
 26217,0x1403d14b0,0x1403e0e10,2,void BSFaceGenKeyframeMultiple::Reset(bool a_initToZero)
 26219,0x1403d15b0,0x1403e0f10,2,void BSFaceGenKeyframeMultiple::Copy(BSFaceGenKeyframe* a_keyframe)
+26246,0x1403d1f10,0x1403e1870,2,"void BSFaceGenManager::GetModel(const char* a_modelPath, const char* a_triPath, NiPointer<BSFaceGenModel>& a_out, bool a_loadIfMissing, bool a_unk)"
+26247,0x1403d2090,0x1403e19f0,2,void BSFaceGenManager::PurgeUnusedModels()
+26250,0x1403d2120,0x1403e1a80,2,void BSFaceGenManager::ResetToBaseMorph(NiAVObject* a_geometry)
 26252,0x1403d2220,0x1403e1b80,3,"void BSFaceGenManager::ApplyMorph(BSFaceGenNiNode* a_faceNode, TESNPC* a_npc, const BSFixedString& a_morphName, float a_relative)"
 26254,0x1403d2380,0x1403e1ce0,3,"void BSFaceGenManager::ApplyMorphByPart(BSFaceGenNiNode* a_faceNode, BGSHeadPart* a_headPart, const BSFixedString& a_morphName, float a_relative)"
 26256,0x1403d24f0,0x1403e1e50,3,
@@ -1839,6 +1910,7 @@ id,sse,vr,status,name
 26259,0x1403d2a60,0x1403e23d0,3,"void BSFaceGenManager::PrepareHeadPartForShaders(BSFaceGenNiNode* a_node, BGSHeadPart* a_headPart, TESNPC* a_npc)"
 26282,0x1403d3e20,0x1403e3790,2,"void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,2>::Run()"
 26291,0x1403d4070,0x1403e39e0,2,BSFaceGenModel* BSFaceGenModel::Ctor()
+26297,0x1403d4400,0x1403e3d70,2,"bool BSFaceGenModel::LoadModel(const char* a_modelPath, const char* a_triPath, bool a_unk)"
 26299,0x1403d45b0,0x1403e3f20,3,
 26300,0x1403d4630,0x1403e3fa0,3,"uint8_t BSFaceGenModel::ApplyRaceMorph(BSFixedString* a_morphName, TESModelTri* a_modelMorph, NiAVObject** a_headNode, float a_relative, uint8_t a_unk1)"
 26303,0x1403d4b70,0x1403e44e0,4,"void BSFaceGenModelExtraData::SetBoneName (BSFaceGenModelExtraData * a_this, uint32_t a_index, BSFixedString * a_name)"
@@ -1847,9 +1919,14 @@ id,sse,vr,status,name
 26356,0x1403d7bb0,0x1403e7520,2,BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::ctor(void* a_triData)
 26360,0x1403d7dc0,0x1403e7730,2,"BSFaceGenBaseMorphExtraData* BSFaceGenBaseMorphExtraData::ctor(NiAVObject* a_geometry, void* a_triData)"
 26400,0x1403d8480,0x1403e7df0,2,NiObject* BSFaceGenNiNode::CreateClone(NiCloningProcess& a_cloning)
+26401,0x1403d8560,0x1403e7ed0,2,"void BSFaceGenNiNode::CopyMembers(BSFaceGenNiNode* a_target, NiCloningProcess& a_cloning)"
 26402,0x1403d8610,0x1403e7f80,2,BSFaceGenNiNode* BSFaceGenNiNode::Ctor()
 26406,0x1403d8840,0x1403e81b0,4,"void BSFaceGenNiNode::LoadAndProcessGeometryData(BSFaceGenNiNode * a_headNode, NiNode * a_skeleton, BSGeometry * a_geometry)"
 26407,0x1403d8980,0x1403e82f0,2,void BSFaceGenNiNode::UpdateMorphing(bool a_flag)
+26412,0x1403d90e0,0x1403e8a50,2,"void BSFaceGenNiNode::ApplyMorph(std::uint32_t a_morphType, std::uint32_t a_index, float a_value)"
+26413,0x1403d9190,0x1403e8b00,2,"bool BSFaceGenNiNode::HasMorph(std::uint32_t a_morphType, std::uint32_t a_index)"
+26414,0x1403d9280,0x1403e8bf0,2,void BSFaceGenNiNode::UpdateBaseMorphs()
+26417,0x1403d9440,0x1403e8dc0,2,void BSFaceGenNiNode::UpdateFaceAnimation(NiUpdateData& a_data)
 26428,0x1403d9ca0,0x1403e9620,4,char* BSFaceGenKeyframeMultiple::GetExpressionName(std::uint32_t a_expression)
 26429,0x1403d9cc0,0x1403e9640,4,char* BSFaceGenKeyframeMultiple::GetModifierName(std::uint32_t a_modifier)
 26430,0x1403d9ce0,0x1403e9660,4,char* BSFaceGenKeyframeMultiple::GetPhonemeName(std::uint32_t a_phoneme)
@@ -1857,6 +1934,7 @@ id,sse,vr,status,name
 26454,0x1403db420,0x1403eada0,2,ApplyMasksToRenderTargets
 26455,0x1403db780,0x1403eb110,3,void BSFaceGenManager::UpdatePendingCustomizationTextures()
 26458,0x1403dbda0,0x1403eb710,3,void BSFaceGenNiNode::UpdateModelFace()
+26463,0x1403dc0e0,0x1403eba50,2,std::int32_t GetDialogueExpressionFromEmotion(std::uint32_t a_emotion)
 26466,0x1403dc1c0,0x1403ebb30,4,"void Character::HandleCharacterFaceMeshUpdate (Character * a_this, BGSHeadPart * a_headpart)"
 26468,0x1403dc3c0,0x1403ebd30,3,"void ChangeActorHeadPart(Actor* a_actor, BGSHeadPart* a_oldPart, BGSHeadPart* a_newPart)"
 26472,0x1403dc720,0x1403ec090,3,"uint32_t UpdateModelSkin(NiAVObject* a_object, NiColorA** a_color)"
@@ -1874,7 +1952,8 @@ id,sse,vr,status,name
 26583,0x1403e3d00,0x1403f36b0,2,bool ActorValueInfo::Load(TESFile* a_mod)
 26592,0x1403e48d0,0x1403f4420,4,"BGSSkillPerkTreeNode * BGSSkillPerkTreeNode::ctor_1403e48d0 (BGSSkillPerkTreeNode * a_this, int32_t a_index, ActorValueInfo * a_avInfo)"
 26616,0x1403e5250,0x1403f4da0,4,RE::ActorValueOwner::GetClampedActorValue
-26620,0x1403e5570,0x1403f50c0,2,"std::int32_t GuardWarnSearch::Visit(std::uint32_t a_handle, void** a_knowledge)"
+26620,0x1403e5570,0x1403f50c0,2,"BSContainer::ForEachResult GuardWarnSearch::Visit(std::uint32_t a_handle, void** a_knowledge)"
+26621,0x1403e5750,0x1403f52a0,2,bool GuardWarnSearch::IsTargetRef(TESObjectREFR* a_ref)
 26674,0x1403e6d90,0x1403f68e0,3,"BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::Create(NiPoint3* a_position, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius, float a_facing)"
 26711,0x1403e7700,0x1403f7250,3,GetPackageDataLocationMap
 26718,0x1403e7c20,0x1403f7770,3,BGSAttackData* BGSAttackData::Ctor()
@@ -2708,9 +2787,11 @@ id,sse,vr,status,name
 28772,0x1404364c0,0x140446010,2,void TESPackage::ClearData()
 28773,0x140436550,0x1404460a0,2,bool TESPackage::Load(TESFile* a_mod)
 28774,0x140437120,0x140446c70,2,void TESPackage::InitItemImpl()
+28780,0x1404375e0,0x140447130,2,TESObjectREFR* TESPackage::GetTargetReference(TESObjectREFR* a_actor)
 28781,0x140437690,0x1404471e0,2,TESWorldSpace* TESPackage::GetLocationWorldSpace(Actor* a_actor)
 28782,0x1404378c0,0x140447410,2,TESObjectCELL* TESPackage::GetLocationCell(Actor* a_actor)
 28783,0x140437ac0,0x140447610,2,"void TESPackage::GetLocationPosition(NiPoint3* a_out, Actor* a_actor, void* a_unk)"
+28784,0x140437d80,0x1404478d0,2,std::uint32_t TESPackage::GetEffectiveLocationRadius(Actor* a_actor)
 28785,0x140437de0,0x140447930,2,std::uint32_t TESPackage::GetLocationRadius(Actor* a_actor)
 28786,0x140437ec0,0x140447a10,2,TESObjectREFR* TESPackage::GetLocationReference(Actor* a_actor)
 28787,0x1404380f0,0x140447c40,2,TESWorldSpace* TESPackage::GetSecondLocationWorldSpace(Actor* a_actor)
@@ -2785,11 +2866,16 @@ id,sse,vr,status,name
 28994,0x140441130,0x140450c80,4,PackageLocation* PackageLocation::PackageLocation()
 28997,0x140441240,0x140450d90,2,std::int32_t PackageLocation::GetLocType()
 28998,0x140441250,0x140450da0,4,void PackageLocation::SetLocationType(std::int32_t a_type)
+28999,0x1404412e0,0x140450e30,3,void PackageLocation::SetRadius(std::uint32_t a_rad)
 29000,0x140441300,0x140450e50,2,TESObjectREFR* PackageLocation::GetNearReference()
 29001,0x140441390,0x140450ee0,2,TESForm* PackageLocation::GetInCell()
 29007,0x140441540,0x140451090,4,"void PackageLocation::Assign(const PackageLocation* a_other, bool a_allowNone)"
+29008,0x1404416f0,0x140451240,3,bool PackageLocation::IsNotEqual(PackageLocation* a_other)
+29009,0x140441850,0x1404513a0,2,void PackageLocation::InitializeAfterAllFormsAreRead(TESPackage* a_package)
 29013,0x1404421d0,0x140451d20,2,"bool PackageLocation::IsRefAtLocation(AIWorldLocationContext* a_context, TESObjectREFR* a_ref)"
 29015,0x140442890,0x1404523e0,2,TESObjectREFR* PackageLocation::ResolveReference(Actor* a_actor)
+29016,0x140442a10,0x140452560,2,"bool PackageLocation::TestActivatorTrigger(Actor* a_actor, TESObjectREFR* a_other, bool* a_outInside)"
+29017,0x140442ac0,0x140452610,2,"bool PackageLocation::IsRefWithinRadius(TESObjectREFR* a_ref, std::uint32_t a_radius)"
 29020,0x140443030,0x140452b80,2,std::uint32_t PackageLocation::GetRadius()
 29036,0x1404434f0,0x140453040,3,PackageTarget::ResolveRefHandle
 29044,0x140443690,0x1404531e0,4,void PackageTarget::SetType(std::uint32_t a_type)
@@ -2916,12 +3002,24 @@ id,sse,vr,status,name
 29809,0x140472c50,0x140482c10,3,"void ObstacleTaskData::ReleaseOperationRange(BSTArray<ObstacleTaskOperation>* a_array, std::uint32_t a_index, std::uint32_t a_count)"
 29810,0x140472ce0,0x140482ca0,3,"void ObstacleTaskData::RemoveOperations(BSTArray<ObstacleTaskOperation>* a_array, std::uint32_t a_index, std::uint32_t a_count)"
 29819,0x140473120,0x140483100,4,"void* Pathing::BuildFollowPath(Pathing* a_this, void* a_pathOut, Character* a_actor, void* a_reserved)"
+29822,0x140473300,0x1404832e0,2,"BSPathingLocation* Pathing::MakeLocationFromRef(BSPathingLocation* a_out, NiPoint3* a_pos, TESObjectREFR* a_ref)"
+29824,0x140473490,0x140483470,2,"BSPathingLocation* Pathing::MakeLocation(BSPathingLocation* a_out, NiPoint3* a_pos, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace)"
 29832,0x1404737a0,0x140483780,4,"bool FindClosestPointOnNavmesh(const BSTSmartPointer<BSPathingCell>& a_cell, const NiPoint3& a_location, FindTriangleForLocationFilter& a_filter, NiPoint3& a_pointOut)"
+29833,0x140473870,0x140483850,2,"bool Pathing::FindRandomNavmeshPoint(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_pos, float a_radius, NiPoint3* a_outPos)"
+29836,0x140473f40,0x140483f20,2,"bool Pathing::RunSafeStraightLineSearch(PathingRequestSafeStraightLine** a_request, NiPoint3* a_outPoint)"
 29837,0x140474420,0x140484400,2,"bool Pathing::HasSafeStraightLine(TESObjectREFR* a_from, TESObjectREFR* a_to, float a_extraRange, NiPoint3* a_outPoint)"
+29838,0x140474750,0x140484730,2,"BSPathingLocation* Pathing::FindClosestReachableLocation(BSPathingLocation* a_out, BSPathingLocation* a_start, BSPathingLocation* a_goal, float a_maxCost)"
 29839,0x1404749e0,0x1404849c0,3,AIProcess::FindAmbushCoverLocation
+29842,0x140475840,0x140485820,2,"bool Pathing::FindDoorsOnPath(BSPathingLocation* a_start, BSPathingLocation* a_goal, PathingDoorPathResult* a_pathOut, BSPathingLockData* a_lockData, std::int32_t a_lockedDoorMode, bool a_allowTeleportFallback)"
+29843,0x140475c10,0x140485bf0,2,"bool Pathing::FindTeleportDoorBetweenLocations(BSPathingLocation* a_from, BSPathingLocation* a_to, BSPathingLockData* a_lockData, std::uint32_t* a_doorHandleOut, std::int32_t a_lockedDoorMode, float* a_lengthOut)"
+29845,0x140476120,0x140486100,2,"bool Pathing::GetPathLengthWithDoors(BSPathingLocation* a_start, BSPathingLocation* a_goal, float* a_lengthOut)"
 29861,0x1404768a0,0x140486880,2,float Pathing::GetExteriorCellWidth()
 29866,0x140476ba0,0x140486b80,4,"bool Pathing::GetPathingCell(const NiPoint3& a_location, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, BSTSmartPointer<BSPathingCell>& a_cellOut)"
 29873,0x140477230,0x1404871f0,2,BSPathingDoor* Pathing::CreatePathingDoor(std::uint32_t a_id)
+29889,0x140478bf0,0x140488b80,2,bool NavMeshArray::AppendNavmeshInfos_Scrap(void** a_out)
+29890,0x140478d40,0x140488cd0,2,bool NavMeshArray::AppendNavmeshInfos_Heap(void** a_out)
+29891,0x140478e90,0x140488e20,2,bool NavMeshArray::AppendNavmeshes_Scrap(void** a_out)
+29892,0x140478fd0,0x140488f60,2,bool NavMeshArray::AppendNavmeshes_Heap(void** a_out)
 29898,0x1404795b0,0x140489540,2,"static bool BSPathingCellManager::CollectNavmeshesInAABB_Scrap(BSNavmeshInfo* a_start, const NiPoint3& a_min, const NiPoint3& a_max, BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_out)"
 29899,0x1404797b0,0x140489740,2,"static bool BSPathingCellManager::CollectNavmeshesInAABB_Heap(BSNavmeshInfo* a_start, const NiPoint3& a_min, const NiPoint3& a_max, BSTArray<BSTSmartPointer<BSNavmesh>>& a_out)"
 29900,0x1404799b0,0x140489940,2,"static bool BSPathingCellManager::CollectNavmeshInfosInAABB_Scrap(BSNavmeshInfo* a_start, const NiPoint3& a_min, const NiPoint3& a_max, BSScrapArray<const BSNavmeshInfo*>& a_out)"
@@ -2940,6 +3038,10 @@ id,sse,vr,status,name
 30285,0x140489570,0x140499510,2,void NavMeshSearchHide::dtor()
 30307,0x14048b000,0x14049afa0,2,void NavMeshSearchMaxCost::dtor()
 30323,0x14048c0b0,0x14049c050,2,void NavMeshSearchSLPoint::dtor()
+30402,0x14048f8d0,0x14049f870,2,"void SetCoverData(void* a_cover, std::uint16_t a_value, std::uint16_t a_lowerBound, std::uint16_t a_upperBound, std::uint8_t a_flag0, std::uint8_t a_flag1, std::uint8_t a_edgeIndex)"
+30404,0x14048f9b0,0x14049f950,2,bool PathingCoverLocation::IsStartPointCloser(NiPoint3* a_point)
+30407,0x14048faf0,0x14049fa90,2,std::uint32_t PathingCoverLocation::GetObstacleUpdateTime()
+30408,0x14048fbc0,0x14049fb60,2,bool PathingCoverLocation::IsObstacleUpdateTime(std::uint32_t a_time)
 30417,0x14048ff00,0x14049fea0,2,PathingRequestFlee* PathingRequestFlee::PathingRequestFlee()
 30433,0x140490360,0x1404a0300,2,PathingRequestFly* PathingRequestFly::PathingRequestFly()
 30436,0x140490480,0x1404a0420,2,void PathingRequestFly::CopyTo(BSPathingRequest& a_dest)
@@ -2959,25 +3061,69 @@ id,sse,vr,status,name
 30739,0x1404a17c0,0x1404b1760,3,void BGSDistantObjectBlock::Detach()
 30741,0x1404a18d0,0x1404b1870,3,void BGSDistantObjectBlock::Attach()
 30746,0x1404a1b90,0x1404b1b30,3,void BGSDistantObjectBlock::Prepare()
+30825,0x1404a6ea0,0x1404b6eb0,2,"static std::int32_t BGSDistantTreeBlock::QueueLoad(void*& a_handle, BGSTerrainNode* a_node, std::uint32_t a_level, std::int16_t a_x, std::int16_t a_y)"
 30826,0x1404a7040,0x1404b7050,3,"BGSDistantTreeBlock* BGSDistantTreeBlock::Ctor(BGSTerrainNode* a_node, std::uint32_t a_LODLevel)"
+30828,0x1404a7140,0x1404b7150,2,"void BGSDistantTreeBlock::AddInstance(std::uint32_t a_treeType, const BGSDistantTreeBlock::InstanceData& a_instance)"
 30830,0x1404a7480,0x1404b7490,3,void BGSDistantTreeBlock::Detach()
+30831,0x1404a7650,0x1404b7660,2,void BGSDistantTreeBlock::MarkLoadedAndQueueUpdate()
 30832,0x1404a76d0,0x1404b76e0,3,void BGSDistantTreeBlock::Attach()
 30836,0x1404a7a80,0x1404b7a90,2,void BGSDistantTreeBlock::Load(NiBinaryStream& a_stream)
+30837,0x1404a7ca0,0x1404b7cb0,2,static void BGSDistantTreeBlock::LoadTreeTypeList(NiBinaryStream* a_stream)
 30839,0x1404a8090,0x1404b80a0,3,void BGSDistantTreeBlock::UpdateBlockVisibility (BGSDistantTreeBlock * a_this)
+30840,0x1404a82e0,0x1404b8340,2,void BGSDistantTreeBlock::SetHidden(bool a_hidden)
+30841,0x1404a8330,0x1404b8390,2,static void BGSDistantTreeBlock::ReleaseTreeTypes()
+30842,0x1404a84a0,0x1404b8500,2,static void BGSDistantTreeBlock::LoadTreeTypes(TESWorldSpace* a_worldSpace)
+30930,0x1404ad1a0,0x1404bd200,2,"static std::int32_t BGSTerrainChunk::QueueLoad(void*& a_handle, BGSTerrainNode* a_node, std::uint32_t a_level, std::int16_t a_x, std::int16_t a_y)"
+30931,0x1404ad390,0x1404bd3f0,2,"static std::int32_t BGSTerrainChunk::Load(void*& a_handle, BGSTerrainNode* a_node, std::uint32_t a_level, std::int16_t a_x, std::int16_t a_y)"
 30932,0x1404ad510,0x1404bd570,3,"BGSTerrainChunk* BGSTerrainChunk::Ctor(BGSTerrainNode* a_node, BSStream& a_stream, std::int32_t a_cellX, std::int32_t a_cellY)"
 30933,0x1404ad820,0x1404bd880,3,void BGSTerrainChunk::Dtor()
 30934,0x1404ad940,0x1404bd9a0,3,void BGSTerrainBlock::Attach(BGSTerrainBlock* a_block)
 30936,0x1404adb60,0x1404bdbc0,3,void BGSTerrainBlock::Detach(BGSTerrainBlock* a_block)
 30939,0x1404add70,0x1404bddd0,3,void BGSTerrainChunk::AttachWater(bool a_attach)
+30940,0x1404addf0,0x1404bde50,2,static void BGSTerrainChunk::SetAllMenuScreenFlag(bool a_set)
+30942,0x1404adec0,0x1404bdf20,2,void BGSTerrainChunk::Hide()
+30943,0x1404adef0,0x1404bdf50,2,void BGSTerrainChunk::Show()
+30944,0x1404adf20,0x1404bdf80,2,static void BGSTerrainChunk::LoadNoiseTexture()
+30945,0x1404adf70,0x1404bdfd0,2,static void BGSTerrainChunk::ReleaseNoiseTexture(bool a_release)
+30946,0x1404adfb0,0x1404be010,2,static NiTexture* BGSTerrainChunk::GetNoiseTexture()
 30947,0x1404ae090,0x1404be0f0,3,void BGSTerrainChunk::Prepare()
 30978,0x1404af910,0x1404bf970,4,"uint32_t AddOrRemoveLODWater(bool* a_add, void* a_object, void** a_objectHolder) src\Features/UnifiedWater.cpp:357"
 31017,0x1404b2960,0x1404c2a30,3,"void BGSTerrainManager::Update(const NiPoint3& a_viewPos, const std::int32_t& a_updateType)"
 31018,0x1404b2da0,0x1404c2e70,3,NiNode* BGSTerrainManager::GetLODLandRootForLevel(std::uint32_t a_level)
+31022,0x1404b2fd0,0x1404c30a0,2,"BGSTerrainChunk* BGSTerrainManager::GetTerrainChunkForPoint(const NiPoint3& a_pos, bool a_mapTerrain)"
+31023,0x1404b3030,0x1404c3100,2,void BGSTerrainManager::QueueReferenceCellNodeUpdate(TESObjectREFR* a_ref)
+31024,0x1404b3040,0x1404c3110,2,void BGSTerrainManager::QueueCellNodeUpdate(TESObjectCELL* a_cell)
+31025,0x1404b3100,0x1404c31d0,2,void BGSTerrainManager::UpdateMultiBoundVisibility(NiCamera* a_camera)
 31026,0x1404b3190,0x1404c3260,3,"void BGSTerrainManager::UnloadAll(bool a_unloadStaticData, bool a_shutdown)"
+31027,0x1404b3330,0x1404c3400,2,static void BGSTerrainManager::ShowLODRoots()
+31028,0x1404b3370,0x1404c3440,2,static void BGSTerrainManager::HideLODRoots()
+31030,0x1404b33f0,0x1404c34c0,2,static bool BGSTerrainManager::IsLODEnabledForCurrentWorldSpace()
+31031,0x1404b3440,0x1404c3510,2,static void BGSTerrainManager::ReleaseLODRoots()
+31032,0x1404b35e0,0x1404c36b0,2,"void BGSTerrainManager::SetMapMode(bool a_mapMode, bool a_flushUpdates)"
+31034,0x1404b3690,0x1404c3760,2,static void BGSTerrainManager::FlushResourceDBs()
 31036,0x1404b38a0,0x1404c3980,3,void BGSTerrainManager::SetCullState(const CullState& a_state)
+31037,0x1404b3980,0x1404c3a60,2,void BGSTerrainManager::ApplyCachedCullState()
+31041,0x1404b3b90,0x1404c3c70,2,"void BGSTerrainManager::UpdateRootNode(BGSTerrainNode* a_node, const NiPoint3& a_viewPos, TESObjectCELL* a_cell, bool a_arg4)"
+31048,0x1404b3f60,0x1404c4040,2,"void BGSTerrainNode::UpdateRecurse(const NiPoint3& a_viewPos, TESObjectCELL* a_cell, std::uint32_t a_flags)"
+31049,0x1404b41a0,0x1404c4280,2,"bool BGSTerrainNode::UpdateTerrainLayer(const NiPoint3& a_viewPos, bool a_arg2, bool a_arg3)"
+31050,0x1404b43a0,0x1404c4480,2,"bool BGSTerrainNode::UpdateObjectLayer(const NiPoint3& a_viewPos, bool a_arg2, bool a_arg3, bool a_arg4, bool a_arg5)"
+31051,0x1404b4650,0x1404c4730,2,"bool BGSTerrainNode::UpdateTreeLayer(const NiPoint3& a_viewPos, bool a_arg2, bool a_arg3)"
+31052,0x1404b49b0,0x1404c4a90,2,void BGSTerrainNode::UnloadLayers(std::uint32_t a_layerMask)
+31054,0x1404b4ca0,0x1404c4d80,2,void BGSTerrainNode::UpdateGridFlags()
+31055,0x1404b4d90,0x1404c4e70,2,bool BGSTerrainNode::ContainsPoint(const NiPoint3& a_pos) const
 31059,0x1404b5090,0x1404c5170,3,"void BGSTerrainNode::UpdateWaterMeshSubVisibility(BGSTerrainNode* a_node, BSMultiBoundNode* a_waterParent)"
 31060,0x1404b5220,0x1404c5300,3,void BGSTerrainNode::UpdateBlockVisibility()
+31062,0x1404b5560,0x1404c5640,2,void BGSTerrainNode::SwitchToMapLayersRecurse()
+31063,0x1404b5750,0x1404c5830,2,void BGSTerrainNode::SwitchFromMapLayersRecurse()
+31064,0x1404b58c0,0x1404c59a0,2,void BGSTerrainNode::LoadMapLayersRecurse()
+31065,0x1404b5a30,0x1404c5b10,2,void BGSTerrainNode::SetVisibleRecurse(bool a_visible)
+31067,0x1404b5cc0,0x1404c5da0,2,static void BGSTerrainManager::CacheSettings()
+31068,0x1404b5d60,0x1404c5e40,2,void BGSTerrainNode::CreateChildren(std::uint32_t a_level)
+31069,0x1404b5e80,0x1404c5f60,2,bool BGSTerrainNode::ShouldSplitForTerrain(const NiPoint3& a_viewPos)
+31070,0x1404b5f60,0x1404c6040,2,bool BGSTerrainNode::ShouldSplitForObjects(const NiPoint3& a_viewPos)
+31073,0x1404b60b0,0x1404c6190,2,"bool BGSTerrainNode::IsVisibleFromCell(TESObjectCELL* a_cell, bool a_centerCellOnly)"
 31079,0x1404b66a0,0x1404c6780,2,std::uint32_t BSSubIndexTriShape::GetNumSegments() const
+31080,0x1404b66c0,0x1404c67a0,2,float BGSTerrainNode::GetSquaredDistanceToPoint(const NiPoint3& a_pos) const
 31091,0x1404b6da0,0x1404c6e80,2,BGSQueuedObjectUpgrade* BGSQueuedObjectUpgrade::ctor(BGSTerrainNode* a_node)
 31140,0x1404b8580,0x1404c8660,3,SeasonsofSkyrim::LODSwap::Terrain::BuildMeshFileName
 31141,0x1404b85c0,0x1404c86a0,3,SeasonsofSkyrim::LODSwap::Terrain::BuildDiffuseTextureFileName
@@ -2988,6 +3134,7 @@ id,sse,vr,status,name
 31150,0x1404b87e0,0x1404c88c0,3,SeasonsofSkyrim::LODSwap::Tree::BuildMeshFileName
 31151,0x1404b8820,0x1404c8900,3,SeasonsofSkyrim::LODSwap::Tree::BuildTextureFileName
 31152,0x1404b8850,0x1404c8930,3,SeasonsofSkyrim::LODSwap::Tree::BuildTypeListFileName
+31162,0x1404b8bf0,0x1404c8cd0,2,bool BGSTerrainVisibilityData::IsNodeVisible(BGSTerrainNode* a_node)
 31230,0x1404bca00,0x1404ccb50,3,"void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* a_cell, bool a_skipFlowMap)"
 31231,0x1404bcc20,0x1404ccd70,3,"void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* a_cell, BSGeometry* a_geometry)"
 31235,0x1404bd330,0x1404cd480,4,void BGSAutoWater::GenerateMultibounds(TESObjectCELL* a_cell)
@@ -3246,7 +3393,7 @@ id,sse,vr,status,name
 33377,0x140543540,0x1405473c0,2,void ActorMagicCaster::DeselectSpellImpl()
 33378,0x1405435b0,0x140547430,2,void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* a_spell)
 33380,0x140543630,0x1405474b0,2,TESForm* ActorMagicCaster::GetCastingSourceDefaultObject()
-33381,0x140543680,0x140547500,2,const BSFixedString* ActorMagicCaster::GetCastingSourceNodeName()
+33381,0x140543680,0x140547500,2,const BSFixedString* ActorMagicCaster::GetSpellFireEventName()
 33393,0x140543d70,0x140547bf0,2,"void ActorMagicCaster::AdjustActiveEffect(ActiveEffect* a_activeEffect, float a_power, bool a_arg3)"
 33397,0x140543f90,0x140547fc0,2,"void ActorMagicCaster::PostChangeAnimationManager(const BSTSmartPointer<BShkbAnimationGraph>& a_arg1, const BSTSmartPointer<BShkbAnimationGraph>& a_arg2)"
 33399,0x140544180,0x1405481b0,2,bool ActorMagicCaster::CreateAnimationChannels(void* animGraphChannels)
@@ -3278,7 +3425,9 @@ id,sse,vr,status,name
 33510,0x140547d40,0x14054be10,2,void DisarmEffect::Start()
 33511,0x140547d90,0x14054be60,2,void DisarmEffect::Update(float a_delta)
 33515,0x140547ee0,0x14054bfb0,2,void DisguiseEffect::FinishLoadGame(BGSLoadFormBuffer* a_buf)
+33516,0x140547f10,0x14054bfe0,2,void DisguiseEffect::StartDetectionCheck()
 33519,0x1405481f0,0x14054c2c0,3,DisguiseEffect::DetectionChecker* DisguiseEffect::DetectionChecker::DetectionChecker(DisguiseEffect* a_effect)
+33521,0x140548370,0x14054c440,2,"static bool RefreshActorKnowledgeOfPlayer(DetectionListener** a_listener, std::uint32_t* a_handle)"
 33522,0x140548410,0x14054c4e0,2,void DisguiseEffect::Start()
 33523,0x140548480,0x14054c550,2,void DisguiseEffect::Finish()
 33531,0x140548770,0x14054c840,2,void DispelEffect::Start()
@@ -3470,13 +3619,16 @@ id,sse,vr,status,name
 34645,0x14057a950,0x140582120,3,void BGSSaveLoadGame::InitAndFinishLoadForms(bool a_flushIO)
 34647,0x14057aea0,0x140582670,3,"bool BGSSaveLoadGame::QueueReferenceLoad(TESObjectREFR* a_ref, BGSLoadGameBuffer* a_buffer)"
 34655,0x14057b920,0x1405830f0,4,"bool BGSSaveLoadGame::GetChange(TESForm* a_form, std::uint32_t a_changes)"
+34657,0x14057b970,0x140583140,2,"void* BGSSaveLoadGame::FindChangesEntryForForm(void* a_outIterator, TESForm* a_form)"
 34670,0x14057cb90,0x140584360,3,bool BGSSaveLoadGame::IsFormIDInUse(FormID a_formID)
 34676,0x14057ccc0,0x140584420,3,"void BGSSaveLoadGame::SaveGame (BGSSaveGameBuffer * a_this, anonymous_namespace__Win32FileType * a_Win32FileType)"
 34677,0x14057d1a0,0x140584910,2,bool BGSSaveLoadGame::LoadGame(Win32FileType* a_file)
+34685,0x14057ebe0,0x1405860f0,2,void BGSSaveLoadGame::MoveLoadedActorsToPackageLocation()
 34732,0x140580920,0x140587e30,4,"int SaveGlobalDataChunks (anonymous_namespace__Win32FileType * a_this, uint32_t a_start, uint32_t a_end, uint64_t a_size)"
 34736,0x140581030,0x140588540,3,"undefined8 LoadGlobalData (uint a_datatype, BGSLoadFormBuffer * a_buffer, float * param_3, undefined8 param_4)"
 34738,0x140581430,0x140588940,3,"void InitGlobalData(std::uint32_t a_firstType, std::uint32_t a_lastType)"
 34740,0x1405816a0,0x140588bb0,3,"void FinishLoadGlobalData(std::uint32_t a_firstType, std::uint32_t a_lastType)"
+34799,0x140585000,0x14058c530,2,std::int32_t Character::GetInitialDataType(std::uint32_t a_changeFlags)
 34808,0x140585a70,0x14058cfa0,4,"ulonglong BGSLoadGameBuffer::sub_140585A70(BGSLoadGameBuffer *param_1,PlayerCharacter *param_2,undefined *param_3,char *param_4)"
 34811,0x1405864c0,0x14058d9f0,3,BGSSaveLoadManager::StartSaveLoadThread
 34818,0x140586de0,0x14058e310,3,RE::BGSSaveLoadManager::Save
@@ -3621,7 +3773,9 @@ id,sse,vr,status,name
 36195,0x1405CDBF0,0x1405D61F0,2,"Actor* Actor::ctor(Actor *a1, uint8 a2)"
 36196,0x1405cdda0,0x1405d63a0,4,Actor::~Actor
 36198,0x1405ce240,0x1405d6840,4,po3tweaks::Spell::ReapplyOnDeath::Load3d
+36215,0x1405cf780,0x1405d7d60,2,void Actor::UpdateLightingProperty(NiAVObject* a_object)
 36218,0x1405cfac0,0x1405d80a0,4,void Actor::AddDeathItems()
+36219,0x1405cfd30,0x1405d8310,2,bool Character::IsTalkingToPC()
 36224,0x1405d0680,0x1405d8c60,4,bool Actor::CanUseIdle(TESIdleForm* a_idle)
 36235,0x1405d0a60,0x1405d9040,2,bool Actor::RaceFlies()
 36236,0x1405d0a80,0x1405d9060,4,bool Actor::FightsInWater()
@@ -3630,17 +3784,22 @@ id,sse,vr,status,name
 36248,0x1405d0fc0,0x1405d95a0,3,void Actor::SetRotationZ(float a_angle)
 36252,0x1405d1190,0x1405d9770,3,RE::Actor::IsRunning
 36259,0x1405d1620,0x1405d9c00,3,bool Actor::IsInMidair()
+36260,0x1405d16b0,0x1405d9c90,2,bool Actor::IsFallingFast()
 36264,0x1405d1a00,0x1405d9fe0,2,void Actor::SetCurrentScene(BGSScene* a_scene)
+36265,0x1405d1be0,0x1405da1c0,2,EmotionType Actor::GetCurrentSceneEmotion(std::uint32_t& a_emotionValue)
 36271,0x1405d1f80,0x1405da540,4,RE::Actor::Jump_1405D1F80
 36272,0x1405d2190,0x1405da750,4,CharacterController* Actor::GetCharController()
 36277,0x1405d2330,0x1405da8f0,2,bool Actor::IsTalking()
 36286,0x1405d2520,0x1405daae0,3,RE::Actor::GetGhost
 36287,0x1405d25e0,0x1405daba0,4,RE::Actor::SetGhost
 36289,0x1405d27a0,0x1405dad60,2,DrawSheatheWeaponActor
+36323,0x1405d4090,0x1405dc650,2,"std::uint64_t TESObjectREFR::MoveToPosition(NiPoint3* a_pos, float a_rotZ, float a_rotX, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool a_unk)"
 36331,0x1405d5290,0x1405dd850,3,Actor::Resurrect
 36332,0x1405d56b0,0x1405ddc70,4,"void Actor::ResetInventory(Actor * a_this, bool a_leveledOnly)"
 36333,0x1405d57b0,0x1405ddd70,4,undefined Character::sub_1405D57B0(Character* a_this)
 36339,0x1405d5f80,0x1405de5b0,3,Character::IsSittingOrSleeping
+36341,0x1405d60d0,0x1405de700,2,void Character::ReleaseOccupiedFurniture()
+36342,0x1405d6190,0x1405de7c0,2,void Character::ResumeOccupiedFurniture()
 36344,0x1405d62e0,0x1405de910,3,RE::Actor::GetLevel
 36345,0x1405d6300,0x1405de930,3,Actor::DamageHealth
 36346,0x1405d6490,0x1405deac0,3,RE::GameEventHandler::FallLongDistance::CalcDoDamage
@@ -3656,18 +3815,28 @@ id,sse,vr,status,name
 36407,0x1405db310,0x1405e3990,3,"void Actor::EvaluatePackage(bool a_immediate, bool a_resetAI)"
 36408,0x1405db7a0,0x1405e3e20,4,void Actor::InitiateDoNothingPackage()
 36410,0x1405dba80,0x1405e4100,3,Character::StartFollowingCommander
+36412,0x1405dbe60,0x1405e44e0,2,"void Character::StartGuardWarnPackage(void* a_targetInfo, BGSAIWorldLocation* a_location, std::uint32_t* a_handle, float a_radiusSlot2, float a_locationRadius, float a_radiusSlot3, PackageTarget* a_packageTarget)"
 36419,0x1405dcc30,0x1405e5280,3,Character::CreateWaitForDialoguePackage
 36420,0x1405dcdb0,0x1405e5400,3,Actor::CreateKeepAnEyeOnPackage_ThreeParams
 36421,0x1405dcef0,0x1405e5540,3,Actor::CreateKeepAnEyeOnPackage_FourParams
 36422,0x1405dd030,0x1405e5680,3,Character::CreateFollowToPackage
+36423,0x1405dd230,0x1405e5880,2,void Character::ObserveCorpse(TESObjectREFR* a_corpse)
 36424,0x1405dd480,0x1405e5ad0,3,void Character::SetTravelPackage(TESObjectREFR* a_destination)
 36427,0x1405dd770,0x1405e5dc0,3,"void Actor::StealAlarm(TESObjectREFR* a_ref, TESForm* a_object, std::int32_t a_num, std::int32_t a_total, TESForm* a_owner, bool a_allowWarning)"
 36432,0x1405df630,0x1405e7c80,4,"void Actor::TrespassAlarm(TESObjectREFR* a_ref, TESForm* a_ownership, std::int32_t a_crime)"
+36437,0x1405e0020,0x1405e8670,3,"void TESObjectREFR::MoveToPositionWithFollowers(NiPoint3* a_pos, float a_rotZ, float a_rotX, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool a_atDoor, bool a_ignoreSleep, bool a_p9)"
+36438,0x1405e00e0,0x1405e8730,3,"void TESObjectREFR::MoveToRefPositionWithFollowers(TESObjectREFR* a_ref, bool a_atDoor, bool a_ignoreSleep, bool a_p4)"
+36439,0x1405e0170,0x1405e87c0,2,"void Character::MoveFollowersToPosition(NiPoint3* a_pos, float a_rotZ, float a_rotX, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool a_atDoor, bool a_ignoreSleep)"
+36440,0x1405e0900,0x1405e8f50,2,bool Character::CollectFollowers(void* a_out)
+36441,0x1405e0af0,0x1405e9140,3,float Character::GetFollowersSpacing()
+36442,0x1405e0bd0,0x1405e9220,2,"float Character::GetFollowersTotalSpacing(void* a_followers, float a_spacing)"
 36444,0x1405e11c0,0x1405e9810,4,float Actor::GetBoundRadius() float Actor::GetBoundRadius()
 36452,0x1405e1510,0x1405e9b60,3,"float TESObjectREFR::GetSubmergeLevel_1405E1510 (TESObjectREFR * a_this, float a_zPos, TESObjectCELL * a_parentCell)"
 36456,0x1405e1860,0x1405e9ee0,3,RE::Actor::GetTotalCarryWeight_1405E1860
 36457,0x1405e18b0,0x1405e9f30,3,bool Actor::IsOverEncumbered()
 36472,0x1405e20c0,0x1405ea760,4,Character::MoveToPackageLocation_1405E20C0
+36473,0x1405e20d0,0x1405ea770,2,"void Character::MoveToPackageLocationEx(bool a_useSavedPackage, PathingRequestClosePoint** a_outRequest)"
+36474,0x1405e2730,0x1405eadd0,2,"void Character::TeleportToPackageLocation(NiPoint3* a_pos, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace)"
 36475,0x1405e27f0,0x1405eae90,4,void Actor::EndInterruptPackage(bool a_skipDialogue)
 36487,0x1405e3250,0x1405eb8f0,3,bool Actor::IsMovementAnimationDriven() const
 36489,0x1405e32d0,0x1405eb970,3,Actor::SetRestrained
@@ -3685,6 +3854,7 @@ id,sse,vr,status,name
 36541,0x1405e8700,0x1405f0e20,3,po3tweaks::VoiceModulation::SetObjectToFollow
 36543,0x1405e9270,0x1405f1980,4,"void Actor::UpdateSoundCallBack_1405E9270 (Actor * param_1, undefined8 param_2, undefined1 param_3)"
 36559,0x1405ebd90,0x1405f44a0,4,uint32_t Actor::GetCollisionFilterInfo(uint32_t& a_outCollisionFilterInfo)
+36566,0x1405ec230,0x1405f4940,2,bool Actor::ShouldUseTorch()
 36568,0x1405ec540,0x1405f4c50,3,Actor::InitiateGetUpPackage
 36575,0x1405ecb70,0x1405f5280,4,Actor::IsFleeing
 36597,0x1405edb70,0x1405f6280,2,NiPoint3 Actor::GetLookingAtLocation()
@@ -3715,21 +3885,33 @@ id,sse,vr,status,name
 36723,0x1405fb640,0x140603e30,3,void Actor::KillImmediate()
 36730,0x1405fc040,0x140604830,4,"void Actor::PlayASound(BSSoundHandle& a_result, FormID a_formID, bool a_arg3, std::uint32_t a_flags)"
 36738,0x1405fc490,0x140604c80,2,void Actor::UpdateVoiceTimer(bool a_forceEnd)
+36739,0x1405fc5c0,0x140604db0,2,void Character::UpdatePackageStartLocationIfCurrentLoc()
+36740,0x1405fc670,0x140604e60,2,void Character::RefreshPackageStartLocation()
 36741,0x1405fc740,0x140604f30,4,Actor::GetDetectionState
+36743,0x1405fc7c0,0x140604fb0,2,"bool Character::RefreshKnowledgeOf(TESObjectREFR* a_target, DetectionListener* a_listener, std::int32_t a_level)"
 36748,0x1405fc9a0,0x140605190,3,RE::Actor::RequestDetectionLevel
+36750,0x1405fcaf0,0x1406052e0,2,bool Character::IsTargetDetected(TESObjectREFR* a_target)
 36752,0x1405fccb0,0x1406054a0,3,"ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* a_target, float a_viewCone)"
 36754,0x1405fd2c0,0x140605b10,4,"NiAVObject* Actor::CalculateLOS(NiPoint3* a_targetPos, NiPoint3* a_hitPosOut, float a_viewCone)"
 36755,0x1405fd5b0,0x140605e00,4,NiPoint3 Actor::CalculateLOSLocation(ACTOR_LOS_LOCATION a_location)
 36759,0x1405fe370,0x140606b80,3,Actor::GetLightLevel
+36760,0x1405fe4b0,0x140606cc0,3,float Character::GetLookAtHeadingMaxAngle()
+36762,0x1405fe650,0x140606e60,2,void Actor::RequestFlyTakeOff()
+36763,0x1405fe7d0,0x140606fe0,2,bool Actor::IsTakeOffPathRequestActive()
 36775,0x1405ff4b0,0x140607cc0,3,void Actor::InitItemImpl()
 36776,0x1405ff590,0x140607da0,2,BSTSmartPointer<MovementControllerNPC>* Actor::GetMovementControllerNPC()
-36785,0x1405ffa90,0x1406082a0,2,bool Character::AppendSpeakerAvoidNodeToRequest(void* a_request)
+36784,0x1405ff9a0,0x1406081b0,2,"void Character::PathToPathingLocation(BSPathingLocation* a_location, float a_distance, void* a_avoid)"
+36785,0x1405ffa90,0x1406082a0,2,bool Character::SetPathingGoalWithAvoidNode(void* a_request)
 36786,0x1405ffb90,0x1406083a0,2,"bool Character::PathToLocation(NiPoint3* a_point, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_distance, void* a_avoid)"
 36794,0x1405fff70,0x140608780,2,bool Actor::GetPathRequest(void** a_out)
+36795,0x1405fffa0,0x1406087b0,2,"bool Character::TurnToFace(NiPoint3* a_target, float a_tolerance)"
 36796,0x140600070,0x140608880,2,"bool Actor::RequestTurnToAngle(float a_angle, float a_tolerance)"
+36797,0x140600110,0x140608920,2,"bool Character::PathToFollowPoint(NiPoint3* a_point, float a_arg2, void* a_arg3)"
 36801,0x140600400,0x140608c10,3,void Actor::StopMoving(float a_delta)
 36802,0x140600590,0x140608da0,4,RE::Actor::StopMovement
-36804,0x1406006d0,0x140608ee0,2,"void Actor::SubmitPathRequestToRefLocation(void* a_request, NiPoint3* a_position, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_unkFloat, void* a_unk)"
+36803,0x1406005f0,0x140608e00,2,"void Actor::InitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)"
+36804,0x1406006d0,0x140608ee0,2,"void Actor::SubmitPathRequestToLocation(void* a_request, NiPoint3* a_position, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_unkFloat, void* a_unk)"
+36806,0x1406008f0,0x140609100,2,void Actor::BuildMovementParametersNormalSpeed(IMovementParameters** a_out)
 36807,0x140600a90,0x1406092a0,2,void Actor::BuildMovementParameters(void** a_out)
 36810,0x140600c80,0x140609490,2,bool Actor::IsPathComplete()
 36811,0x140600ca0,0x1406094b0,2,bool Actor::IsPathRequestPending()
@@ -3738,9 +3920,14 @@ id,sse,vr,status,name
 36817,0x140600d80,0x140609590,3,bool Actor::IsOnWaterTriangle()
 36828,0x140601280,0x140609a90,2,bool Actor::GetPathGoalPosition(NiPoint3* a_out)
 36829,0x1406012b0,0x140609ac0,2,bool Actor::GetPathGoalLocation(BSPathingLocation* a_out)
+36835,0x140601580,0x140609d90,2,"bool Actor::GetPathLookAheadPoint(float a_minDistance, float a_maxDistance, float a_lookAheadTime, NiPoint3* a_outPoint)"
+36841,0x140601b50,0x14060a360,2,float Character::CalculateRadius()
+36850,0x140602040,0x14060a850,2,void Character::RefreshCachedValues()
 36853,0x140602200,0x14060aa10,2,std::int32_t Actor::WarpToRecord(void* a_record)
 36854,0x140602410,0x14060ac20,2,std::int32_t Character::ActivatePathingDoor(void* a_doorInfo)
 36868,0x140603640,0x14060be50,2,std::int32_t Character::DispatchMovementMessage(MovementMessage* a_message)
+36869,0x140603660,0x14060be70,2,"std::int32_t Actor::StartPathToReference(TESObjectREFR* a_target, float a_walkRunPercent)"
+36870,0x140603990,0x14060c1a0,3,"void Actor::KeepOffsetFromActor(std::uint32_t* a_targetHandle, float* a_offset, float* a_angleOffset, float a_catchUpRadius, float a_followRadius)"
 36872,0x140603b30,0x14060c340,2,Actor::Kill
 36877,0x1406057c0,0x14060dfd0,3,RE::Actor::IsOnFlyingMount
 36880,0x140605940,0x14060e130,3,Actor::StartMountInteraction
@@ -3806,20 +3993,27 @@ id,sse,vr,status,name
 37601,0x140624e50,0x14062dcc0,2,CombatGroup* Actor::GetCombatGroup()
 37602,0x140624e70,0x14062dce0,2,void Actor::SetCombatGroup(CombatGroup* a_group)
 37605,0x140624f20,0x14062dd90,4,PlayerCharacter::sub_140624F20
+37606,0x140625000,0x14062de70,2,bool Actor::WouldAttackKill(Actor* a_target)
 37608,0x1406251b0,0x14062e020,3,"bool Actor::StartCombat(Actor* a_target, CombatGroup* a_combatGroup)"
+37614,0x140625c30,0x14062eaa0,2,"void Actor::RefreshCombatOnProcessChange(std::uint32_t a_arg1, std::int32_t a_arg2)"
 37618,0x140625cd0,0x14062eb40,3,bool Actor::IsCombatTarget(Actor* a_other)
 37620,0x140625dd0,0x14062ec40,4,RE::Character::get_weapon_vector_625DD0
 37621,0x140625eb0,0x14062ed20,4,RE::Actor::Actor__GetWeapon_140625EB0
 37628,0x1406260f0,0x14062ef60,4,void Actor::WeaponSwingCallback ()
+37631,0x140626230,0x14062f0a0,2,void Actor::UpdateControllerNotPushableFlag()
+37632,0x1406262a0,0x14062f110,2,void Actor::TriggerBlockAnticipateAction(Actor* a_other)
 37633,0x140626400,0x14062f270,2,papyrus_extender::events::game::weaponhit::actor::target_0x16a
 37637,0x1406274a0,0x140630340,4,bool Actor::IsAttacking()
+37638,0x1406274c0,0x140630360,3,bool Actor::IsAttackStateActive()
 37639,0x140627500,0x1406303a0,4,bool Actor::IsPowerAttacking()
 37650,0x140627930,0x1406307d0,3,StaminaNPC::apply_meleeBash_cost
+37655,0x140627e10,0x140630ce0,2,Actor* Actor::GetAttackTargetRef()
 37659,0x1406280d0,0x140630fa0,3,Actor::EnterKillMove
 37666,0x1406282e0,0x1406311b0,4,RE::Actor::DoCombatSpellApply_1406282E0
 37672,0x1406285a0,0x140631470,3,SimpleOffenceSuppression::IgnoreFriendlyFire::GetFactionRank
 37673,0x140628c20,0x140631af0,4,Character::HitData_140628C20
 37674,0x140629090,0x140631f60,2,papyrus_extender::events::game::weaponhit::static::target_0x6C7
+37677,0x14062a530,0x140633400,2,"bool Character::UpdateBleedoutOrKill(TESObjectREFR* a_attacker, float a_health)"
 37726,0x14062d050,0x140635f20,3,BSTEventSource<CriticalHit::Event>* CriticalHit::GetEventSource()
 37752,0x14062e390,0x140637260,3,void Actor::StopInteractingQuick(bool a_unk02)
 37757,0x14062ebc0,0x140637a90,3,bool Actor::GetMount(NiPointer<Actor>& a_outMount)
@@ -3845,6 +4039,7 @@ id,sse,vr,status,name
 37808,0x140631c80,0x14063ab50,3,void Actor::InterruptCast(bool a_restoreMagicka)
 37810,0x140631d70,0x14063ac40,4,bool Actor::IsCasting(MagicItem* a_spell)
 37814,0x140632000,0x14063aed0,4,"void Actor::SetWantDualCasting(RE::Actor* a_actor, bool a_enable)"
+37816,0x140632080,0x14063af50,2,bool Actor::CanDualCast()
 37819,0x140632270,0x14063b140,4,"void Actor::SetSelectedSpell(RE::MagicSystem::CastingSource castingSource, MagicItem* selectedSpell)"
 37820,0x1406322f0,0x14063b1c0,3,void Actor::DeselectSpell(SpellItem* a_spell)
 37821,0x1406323c0,0x14063b290,4,"void Character::sub_1406323C0 (Character * a_this, undefined8 param_2)"
@@ -3859,6 +4054,7 @@ id,sse,vr,status,name
 37843,0x140633ae0,0x14063c9b0,3,Actor::ReapplyCommanderFollow
 37844,0x140633b70,0x14063ca40,3,Actor::SetCommanderAndFollow
 37845,0x140633c60,0x14063cb30,3,Character::OnCommandEffectStart
+37850,0x140634110,0x14063cfe0,2,"bool Character::CastShoutWord(TESShout* a_shout, std::uint32_t a_wordIndex, TESObjectREFR* a_target)"
 37854,0x1406345f0,0x14063d4c0,4,float Actor::GetVoiceRecoveryTime()
 37858,0x140634680,0x14063d550,4,bool Actor::IsCurrentShout(SpellItem* a_spell)
 37861,0x140634830,0x14063d700,1,RE::Actor::GetSoulLevelValue
@@ -3889,8 +4085,12 @@ id,sse,vr,status,name
 37980,0x14063a900,0x140643910,3,sub_14063A900
 37996,0x14063af10,0x140643f20,4,ActorMediator::PerformAction
 37999,0x14063b0f0,0x140644160,4,ActorMediator::PerformComplexAction
+38003,0x14063b2a0,0x140644310,2,void ActorPackage::Reset(Actor* a_actor)
 38005,0x14063b4a0,0x140644510,3,sub_14063B4A0
 38013,0x14063bc20,0x140644c90,3,LogPackageTypeChange
+38017,0x14063bdf0,0x140644e60,2,"void ActorPackage::ReleasePackage(void* a_handler, void* a_args)"
+38018,0x14063bed0,0x140644f40,3,void ActorPackage::SetData(ActorPackageData* a_data)
+38020,0x14063bf70,0x140644fe0,2,ActorPackageData* TESPackage::CreateActorPackageData()
 38023,0x14063c1d0,0x140645240,4,ActorState::SetWeaponDrawn
 38024,0x14063c220,0x140645290,2,std::uint16_t ActorState::GetMoveFlagsForMode(std::uint8_t a_mode)
 38026,0x14063c2a0,0x140645310,2,"bool ActorState::DoSetMoveMode(std::uint32_t a_moveFlags, std::uint16_t a_unk)"
@@ -3919,13 +4119,16 @@ id,sse,vr,status,name
 38153,0x1406429d0,0x14064bd20,3,AIProcess::RunPackageProcedureTree
 38156,0x140642e20,0x14064c170,4,AIProcess::CheckForNewPackage
 38158,0x140642f50,0x14064c2a0,4,void AIProcess::ComputeLastTimeProcessed()
+38189,0x140644400,0x14064d750,2,"void AIProcess::SetCurrentPackage(TESPackage* a_package, Actor* a_actor)"
 38198,0x140644600,0x14064d950,4,"void AIProcess::AddToProcedureIndexRunning(Actor* a_actor, std::uint32_t a_num)"
+38199,0x140644760,0x14064dab0,2,"void AIProcess::ProcessFollow(Actor* a_actor, bool a_advanceProcedure, std::int32_t a_moveMode, bool a_pursue)"
 38201,0x1406447b0,0x14064db00,3,AIProcess::UpdatePackageFlee
 38203,0x140644a60,0x14064ddb0,3,AIProcess::UpdatePackageTravel
 38206,0x140644ad0,0x14064de20,2,bool AIProcess::IsPackageIdleDone()
 38217,0x140645390,0x14064e6e0,2,std::uint32_t* AIProcess::GetPackageObjectHandle(std::uint32_t* a_out)
 38219,0x140645400,0x14064e750,2,std::uint32_t* AIProcess::GetSecondPackageObjectHandle(std::uint32_t* a_out)
 38227,0x140645680,0x14064e9d0,3,AIProcess::RefreshForcedPackage
+38247,0x1406467d0,0x14064fb20,2,bool AIProcess::ApplyNewPackage(Character* a_actor)
 38249,0x1406469b0,0x14064fd00,3,AIProcess::UpdatePackageMiddleLow
 38250,0x1406473d0,0x140650720,3,AIProcess::UpdatePackageFollowMiddleLow
 38253,0x140647780,0x140650ad0,3,AIProcess::SelectNewPackage
@@ -3942,6 +4145,8 @@ id,sse,vr,status,name
 38291,0x14064b570,0x1406548c0,4,"void AIProcess::StopCurrentIdle(Actor* a_actor, bool a_forceIdleStop)"
 38300,0x14064c420,0x140655770,3,AIProcess::UpdatePackageSandmanHigh
 38302,0x14064c810,0x140655b60,3,AIProcess::UpdatePackageCannibalFeedHigh
+38303,0x14064ca30,0x140655d80,2,void AIProcess::ClearConversationTarget()
+38305,0x14064ca70,0x140655dc0,2,void AIProcess::SetHighUnk028(std::uint64_t a_value)
 38308,0x14064cb30,0x140655e80,4,void AIProcess::RandomlyPlaySpecialIdles(Actor* a_actor)
 38311,0x14064cdf0,0x140656140,4,"void AIProcess::SetActorsDetectionEvent(Actor* a_actor, const NiPoint3& a_location, std::int32_t a_soundLevel, TESObjectREFR* a_ref)"
 38312,0x14064cf30,0x140656280,2,void AIProcess::ClearActorsGeneratedDetectionEvent()
@@ -3957,15 +4162,19 @@ id,sse,vr,status,name
 38349,0x14064ed20,0x140658070,2,void AIProcess::SetActivationHeight(float a_value)
 38352,0x14064ef50,0x1406582a0,2,void AIProcess::SayDeathDialogue(Actor* a_actor)
 38353,0x14064efa0,0x1406582f0,2,void AIProcess::ClearDeathDialogue()
+38354,0x14064efc0,0x140658310,2,"void AIProcess::QueueDialogue(Actor* a_target, int a_type, int a_subtype, TESTopic* a_topic)"
 38357,0x14064f360,0x1406586b0,2,bool AIProcess::HasQueuedGreetings()
 38359,0x14064f4b0,0x140658800,3,AIProcess::UpdatePackageObserveCombatHigh
+38366,0x14064f8f0,0x140658c40,2,std::uint32_t AIProcess::GetEmotionType()
 38368,0x14064f930,0x140658c80,2,void AIProcess::SetBreathTimer(float a_value)
 38369,0x14064f950,0x140658ca0,2,float AIProcess::GetBreathTimer()
 38372,0x14064f9e0,0x140658d30,2,void AIProcess::SetSoundDelay(float a_value)
 38374,0x14064fc30,0x140658f80,2,void AIProcess::SetIdleTimer(float a_value)
+38376,0x14064fe60,0x1406591b0,2,"void AIProcess::StartFleeFrom(Actor* a_actor, TESObjectREFR* a_threat)"
 38378,0x1406500d0,0x140659420,2,"std::uint16_t AIProcess::GetDesiredMoveFlags(Actor* a_actor, float a_distance, float a_stopRunDistance, float a_startRunDistance, bool a_forceRun, bool a_unk)"
 38379,0x140650230,0x140659580,2,"void AIProcess::SetMoveMode(Actor* a_actor, std::int32_t a_moveFlags, bool a_usePackageFlags)"
 38380,0x140650550,0x1406598a0,2,void AIProcess::SetPackageEvaluateTimer(float a_value)
+38390,0x140650890,0x140659be0,2,void AIProcess::ClearSpeech(Actor* a_actor)
 38393,0x140650a50,0x140659da0,2,bool AIProcess::GetPlantedExplosive()
 38394,0x140650a70,0x140659dc0,2,bool AIProcess::GetAggroRadiusStarted()
 38398,0x140650b40,0x140659e90,2,int AIProcess::GetAnimAction()
@@ -3979,6 +4188,8 @@ id,sse,vr,status,name
 38420,0x1406516e0,0x14065aa30,2,float AIProcess::GetExclusiveTimer()
 38421,0x140651700,0x14065aa50,2,void AIProcess::SetExclusiveGreetingTimer(float a_value)
 38422,0x140651740,0x14065aa90,2,void AIProcess::SetDyingTimer(float a_value)
+38427,0x1406518d0,0x14065ac20,2,void AIProcess::SetLightUpdateTime(std::uint32_t a_time)
+38428,0x1406518f0,0x14065ac40,2,void AIProcess::SetPackDuration(float a_value)
 38439,0x140658210,0x140661550,2,float AIProcess::GetSceneHeadTrackTimer()
 38440,0x140658230,0x140661570,2,void AIProcess::SetSceneHeadTrackTimer(float a_value)
 38441,0x140658250,0x140661590,2,std::uint32_t AIProcess::GetNumberGuardsPursuing()
@@ -4010,6 +4221,9 @@ id,sse,vr,status,name
 38503,0x140659d80,0x1406630c0,2,void AIProcess::ClearPathLookAtTarget(const ObjectRefHandle& a_handle)
 38505,0x140659dd0,0x140663110,2,"ActorKnowledge* AIProcess::GetOrCreateActorKnowledge(Actor* a_owner, TESObjectREFR* a_target)"
 38509,0x14065a3b0,0x1406636f0,3,AIProcess::AimWeaponAtTarget
+38510,0x14065a600,0x140663940,2,int AIProcess::GetReplacedItemType(std::uint32_t a_hand)
+38511,0x14065a630,0x140663970,2,"void AIProcess::SetReplacedItemType(std::uint32_t a_hand, std::uint16_t a_type)"
+38512,0x14065a670,0x1406639b0,2,void AIProcess::ClearReplacedItemTypes()
 38520,0x14065a840,0x140663b80,2,float AIProcess::GetVoiceTimeElapsed()
 38521,0x14065a860,0x140663ba0,2,void AIProcess::SetVoiceTimeElapsed(float a_value)
 38529,0x14065aa20,0x140663d60,3,AIProcess::RequestFollowPathing
@@ -4038,6 +4252,7 @@ id,sse,vr,status,name
 38585,0x14065ce00,0x140666150,2,float AIProcess::GetMaxAlpha()
 38594,0x14065d6d0,0x140666a20,2,bool AIProcess::GetApproachingAutoTeleportDoor()
 38606,0x14065f040,0x140668390,3,AIProcess::UpdatePackageHigh
+38608,0x140661be0,0x14066af30,2,"void AIProcess::ProcessFollowHigh(Actor* a_actor, bool a_advanceProcedure, std::int32_t a_moveMode, bool a_pursue)"
 38610,0x140663230,0x14066c580,3,AIProcess::UpdatePackageFleeHigh
 38612,0x140664a00,0x14066dd50,4,sub_140664A00
 38613,0x140664c80,0x14066dfd0,3,AIProcess::UpdatePackageTravelBody
@@ -4072,12 +4287,14 @@ id,sse,vr,status,name
 38659,0x140673eb0,0x14067d380,2,"std::uint32_t BSPathingAvoidNode::AppendNode(BSTArray<BSPathingAvoidNode>* a_array, NiPoint3* a_point, float a_radius, float a_cost, std::uint32_t a_type)"
 38660,0x140673f60,0x14067d430,2,"void BSPathingAvoidNode::AppendSphereNode(BSTArray<BSPathingAvoidNode>* a_array, NiPoint3* a_point, float a_radius, float a_cost)"
 38677,0x1406759E0,0x14067EEB0,4,"bhkBoxShape * bhkBoxShape::bhkBoxShape(bhkBoxShape * a_this, RE::NiPoint3* a_halfExtents)"
+38724,0x1406776a0,0x140680b20,2,void BSPathingSolutionArray::Destruct(char a_free)
 38726,0x1406777c0,0x140680c40,4,"void HighProcessData::ClearHeadtrackTarget(HEAD_TRACK_TYPE a_headtrackType, bool a_defaultHold)"
 38752,0x140679000,0x140682480,3,BSTArray_EraseRange_RefCountedPairs
 38760,0x1406797d0,0x140682c50,3,"void HighProcessData::SetHeadtrackTarget(HEAD_TRACK_TYPE a_headtrackType, TESObjectREFR* a_target)"
 38769,0x140679b70,0x140682ff0,2,MagicItem* AIProcess::GetCurrentPackageSpell()
 38770,0x140679b90,0x140683010,2,void AIProcess::SetCurrentPackageSpell(MagicItem* a_spell)
 38771,0x140679bb0,0x140683030,2,void AIProcess::ClearFaceAnimationData()
+38772,0x140679bd0,0x140683050,2,bool AIProcess::GetIdleDoneOnce()
 38773,0x140679c10,0x140683090,3,void AIProcess::ClearFurniture()
 38775,0x14067a080,0x1406834f0,3,AIProcess::UpdatePackageRemoveWornItems
 38777,0x14067a1b0,0x140683620,2,void AIProcess::SetPickPocketed(bool a_value)
@@ -4094,7 +4311,9 @@ id,sse,vr,status,name
 38799,0x14067b1d0,0x140684650,4,"static NiAVObject * GetTorchNode (ActorProcess * a_this, BSTSmartPointer_BipedAnim_ * a_biped)"
 38818,0x14067bc50,0x1406850d0,2,TESPackage* AIProcess::GetRunOncePackage()
 38819,0x14067bc70,0x1406850f0,4,"void AIProcess::SetRunOncePackage(TESPackage* a_package, Actor* a_actor)"
+38821,0x14067bd50,0x1406851d0,2,void AIProcess::SetRunOnceProcedureIndex(int a_index)
 38822,0x14067bd70,0x1406851f0,2,int AIProcess::GetRunOnceProcedureIndex()
+38823,0x14067bd90,0x140685210,2,void AIProcess::ModRunOnceProcedureIndex(int a_delta)
 38824,0x14067bdb0,0x140685230,2,ActorPackageData* AIProcess::GetRunOncePackageData()
 38831,0x14067bfa0,0x140685420,3,AIProcess::ResumeOccupiedFurniture
 38832,0x14067c7a0,0x140685c20,3,AIProcess::UpdateOccupiedFurniture
@@ -4125,14 +4344,22 @@ id,sse,vr,status,name
 38878,0x14067ef70,0x1406883f0,3,float AIProcess::GetFurnitureFacing()
 38879,0x14067ef90,0x140688410,3,void AIProcess::SetFurnitureFacing(float a_facing)
 38882,0x14067eff0,0x140688470,2,bool AIProcess::SelectFurnitureMarker(Actor* a_actor)
+38885,0x14067f710,0x140688b90,2,bool AIProcess::GetExitingInstant()
+38886,0x14067f730,0x140688bb0,2,void AIProcess::SetExitingInstant(bool a_value)
+38887,0x14067f750,0x140688bd0,2,bool AIProcess::GetMiddleHighFlag32D()
+38888,0x14067f770,0x140688bf0,2,void AIProcess::SetMiddleHighFlag32D(bool a_value)
 38889,0x14067f790,0x140688c10,2,bool AIProcess::GetWeaponDrawnFlag()
 38890,0x14067f7b0,0x140688c30,2,void AIProcess::SetWeaponDrawnFlag(bool a_drawn)
 38894,0x14067fa40,0x140688ec0,2,void AIProcess::SetTorchEvaluationTimer(float a_value)
 38899,0x14067fe10,0x140689290,2,void AIProcess::SetLightingProperty(BSLightingShaderProperty* a_property)
 38900,0x14067fe60,0x1406892e0,4,LLF::AIProcess_CalculateLightValue_GetLuminance
+38907,0x140680c40,0x14068a0c0,2,void AIProcess::SetBoundWeapon(TESObjectWEAP* a_weapon)
+38908,0x140680c60,0x14068a0e0,2,TESObjectWEAP* AIProcess::GetBoundWeapon()
 38909,0x140680c80,0x14068a100,2,"void AIProcess::SetOccupiedFurniture(Actor* a_actor, const ObjectRefHandle& a_handle)"
 38913,0x140680d40,0x14068a1c0,2,float AIProcess::GetAlphaMult()
 38915,0x140680d90,0x14068a210,2,float AIProcess::GetScriptRefractPower()
+38919,0x140680ea0,0x14068a310,2,BSBound* AIProcess::GetBound()
+38920,0x140680ec0,0x14068a330,2,void AIProcess::SetBound(BSBound* a_bound)
 38921,0x140680ee0,0x14068a350,2,void AIProcess::SetForceNextUpdate(bool a_value)
 38922,0x140680f00,0x14068a370,2,bool AIProcess::GetForceNextUpdate()
 38923,0x140680f20,0x14068a390,2,void AIProcess::SetSummonedCreature(bool a_value)
@@ -4145,8 +4372,12 @@ id,sse,vr,status,name
 38946,0x1406819a0,0x14068ae10,2,bool AIProcess::GetPreventCombat()
 38947,0x1406819c0,0x14068ae30,2,void AIProcess::SetPreventCombat(bool a_value)
 38949,0x140681a20,0x14068ae90,2,void AIProcess::SetBleedoutRate(float a_rate)
+38951,0x140681a60,0x14068aed0,2,void AIProcess::SetBleedoutParam2B0(float a_value)
+38953,0x140681aa0,0x14068af10,2,void AIProcess::SetBleedoutParam2B8(float a_value)
 38954,0x140681ac0,0x14068af30,2,void AIProcess::SetBleedoutAttacker(std::uint32_t* a_handle)
 38955,0x140681ae0,0x14068af50,2,std::uint32_t* AIProcess::GetBleedoutAttacker(std::uint32_t* a_outHandle)
+38956,0x140681b10,0x14068af80,2,bool AIProcess::GetBleedingOut()
+38957,0x140681b30,0x14068afa0,2,void AIProcess::SetBleedingOut(bool a_value)
 38958,0x140681b50,0x14068afc0,2,bool AIProcess::GetKillQueued()
 38959,0x140681b70,0x14068afe0,2,void AIProcess::SetKillQueued(bool a_value)
 38960,0x140681b90,0x14068b000,2,void AIProcess::SetWardState(MagicSystem::WardState a_state)
@@ -4161,6 +4392,7 @@ id,sse,vr,status,name
 39007,0x140686780,0x14068fbf0,3,AIProcess::UpdatePackageAccompanyMiddleHigh
 39009,0x140686db0,0x140690220,3,AIProcess::UpdatePackagePursueMiddleLow
 39010,0x140687320,0x140690780,3,AIProcess::UpdatePackageFleeMiddleHigh
+39012,0x140688270,0x1406916d0,2,"bool AIProcess::EnterCombat(Actor* a_actor, Actor* a_target, CombatGroup* a_group)"
 39013,0x140688540,0x1406919a0,3,AIProcess::EvaluatePackageAndReset
 39014,0x140688820,0x140691c80,3,AIProcess::UpdatePackageFleeNonCombatMiddleHigh
 39015,0x140688a70,0x140691ed0,3,AIProcess::UpdatePackageTravelTargetMiddleHigh
@@ -4171,6 +4403,7 @@ id,sse,vr,status,name
 39022,0x14068afb0,0x140694410,3,AIProcess::UpdatePackageEatMiddleHigh
 39025,0x14068b970,0x140694dd0,3,AIProcess::UpdatePackageDialogue
 39026,0x14068bc10,0x140695070,3,AIProcess::UpdatePackageDialogueActivateMiddleHigh
+39029,0x14068c190,0x1406955f0,2,"void AIProcess::StartInterruptPackage(Actor* a_actor, TESPackage* a_package, TESObjectREFR* a_target)"
 39044,0x14068d6f0,0x140696b40,3,std::uint64_t QueuedItem::PreloadModels(Character* a_actor)
 39128,0x140691110,0x14069a710,2,NiObject* BSDoorHavokController::CreateClone(NiCloningProcess& a_cloning)
 39132,0x140691330,0x14069a930,2,void BSDoorHavokController::Update(NiUpdateData& a_data)
@@ -4219,6 +4452,7 @@ id,sse,vr,status,name
 39407,0x1406a1e30,0x1406c28a0,3,YesImSure::NoPoisonPrompt::PoisonPromptLeftHand
 39409,0x1406a2060,0x1406c2ad0,3,"bool PlayerCharacter::CheckCast(MagicItem* a_spell, Effect* a_effect, MagicSystem::CannotCastReason& a_reason)"
 39410,0x1406a20b0,0x1406c2c00,3,po3tweaks::GameTimers::detail::UpdateTimers
+39411,0x1406a22a0,0x1406c2e00,2,bool PlayerCharacter::ActivateFurniture(TESObjectREFR* a_furniture)
 39413,0x1406a2540,0x1406c30b0,3,RE::PlayerCharacter::AddSkillExperience
 39415,0x1406a25a0,0x1406c3110,3,PlayerCharacter::InitActorValues
 39424,0x1406a2fb0,0x1406c3890,4,void PlayerCharacter::SetGodMode(bool a_enable)
@@ -4268,6 +4502,8 @@ id,sse,vr,status,name
 40060,0x1406c8120,0x1406ee740,3,BSTEventSource<ShoutAttack::Event>* ShoutAttack::GetEventSource()
 40230,0x1406ce720,0x1406f5bf0,3,"void Actor::ProcessVATSAttack(MagicCaster* a_caster, bool a_hasTargetAnim, TESObjectREFR* a_target, bool a_leftHand)"
 40232,0x1406cf690,0x1406f6020,2,DrawSheatheWeaponPC
+40281,0x1406d3480,0x1406fa320,2,"void ProcessLists::AddActorHandle(ActorHandle* a_handle, std::int32_t a_level)"
+40282,0x1406d3530,0x1406fa3d0,2,"void ProcessLists::RemoveActorHandle(ActorHandle* a_handle, std::int32_t a_level)"
 40287,0x1406d3ff0,0x1406fae90,3,void ProcessLists::Update()
 40288,0x1406d4530,0x1406fb3d0,3,void ProcessLists::ProcessLowMovementMessages()
 40291,0x1406d46d0,0x1406fb570,3,"void ProcessLists::UpdateNonHighActors(float, std::uint8_t, bool)"
@@ -4276,6 +4512,9 @@ id,sse,vr,status,name
 40294,0x1406d4b80,0x1406fba20,3,"void ProcessLists::UpdateMiddleLowActors(std::int64_t*, bool*, float, bool)"
 40295,0x1406d4e00,0x1406fbca0,3,"void ProcessLists::UpdateMiddleHighActors(std::int64_t*, bool*, float, bool)"
 40297,0x1406d53f0,0x1406fc290,3,void ProcessLists::UpdateHighActorMovement()
+40299,0x1406d5670,0x1406fc510,2,void ProcessLists::FinishHighActorFadeIns()
+40301,0x1406d5780,0x1406fc620,2,void ProcessLists::MoveAllActorsToPackageLocations()
+40303,0x1406d5e50,0x1406fccf0,2,void ProcessLists::ProcessPackageLocationQueue()
 40317,0x1406d71c0,0x1406fe060,4,po3tweaks::ToggleAI
 40327,0x1406d9380,0x140700220,4,float ProcessLists::GetSystemTimeClock()
 40330,0x1406d9490,0x140700330,3,"void ProcessLists::StopCombatAndAlarmOnActor(Actor* a_actor, bool a_notAlarm)"
@@ -4303,8 +4542,16 @@ id,sse,vr,status,name
 40565,0x1406e69a0,0x14070d890,3,PlayerSkills::InitSkills
 40566,0x1406e6ad0,0x14070d9c0,3,PlayerSkills::EvaluateSkillData
 40575,0x1406e7320,0x14070e210,4,RE::ProcessLists::HandlePlayerLevelUpdate(ProcessLists *param_1)
+40578,0x1406e7500,0x14070e3f0,2,bool ActorMover::SetGoal(void* a_request)
+40579,0x1406e75b0,0x14070e4a0,2,"bool ActorMover::PathToLocation(NiPoint3* a_pos, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_unkFloat, void* a_unk)"
+40580,0x1406e7860,0x14070e750,2,"void ActorMover::PathToReference(TESObjectREFR* a_ref, float a_unkFloat, void* a_unk)"
 40583,0x1406e7b20,0x14070ea10,2,"bool ActorMover::SubmitBSPathingRequest(const BSTSmartPointer<BSPathingSolution>& a_solution, BSTSmartPointer<BSPathingRequest>& a_outRequest)"
+40584,0x1406e7c00,0x14070eaf0,3,void ActorMover::StopMoving(float a_arg)
+40585,0x1406e7f90,0x14070ee80,2,void ActorMover::ClearGoal()
+40589,0x1406e8320,0x14070f210,2,void ActorMover::ResetMovementState()
 40590,0x1406e8400,0x14070f2f0,2,"bool ActorMover::RequestTurnToAngle(float a_angle, float a_tolerance)"
+40591,0x1406e86d0,0x14070f5c0,2,"bool ActorMover::TurnToFace(NiPoint3* a_target, float a_tolerance)"
+40593,0x1406e8cb0,0x14070fba0,2,"bool ActorMover::PathToFollowPoint(NiPoint3* a_point, float a_goalRadius, void* a_arg3)"
 40594,0x1406e8f70,0x14070fe60,2,bool ActorMover::IsPathRequestIdle()
 40595,0x1406e9010,0x14070ff00,2,bool ActorMover::IsPathComplete()
 40596,0x1406e90b0,0x14070ffa0,2,"bool ActorMover::QueryPathRequestState(void* a_request, std::uint8_t* a_outNotStarted)"
@@ -4317,6 +4564,13 @@ id,sse,vr,status,name
 40603,0x1406e9720,0x140710610,2,bool ActorMover::GetPathGoalLocation(BSPathingLocation* a_out)
 40604,0x1406e9810,0x140710700,2,bool ActorMover::GetPathRequest(void** a_out)
 40605,0x1406e9930,0x140710820,2,"bool ActorMover::GetClosestPathPoint(NiPoint3* a_pos, void* a_out)"
+40606,0x1406e9a30,0x140710920,2,"bool ActorMover::GetPathingDoor(std::uint32_t* a_outDoorHandle, BSPathingLocation* a_outLocation)"
+40612,0x1406e9fc0,0x140710eb0,2,"void Character::InitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)"
+40708,0x1406ef720,0x140716610,3,bool MovementControllerNPC::RemoveMessagesByType(std::int32_t a_messageType)
+40723,0x1406f0050,0x140716f40,3,void MovementControllerNPC::SetKeepingOffset(bool a_keeping)
+40741,0x1406f0660,0x140717550,3,void MovementControllerNPC::ApplyMovementMode(std::int32_t a_mode)
+40745,0x1406f0940,0x140717830,3,void MovementControllerNPC::PostPendingPlayIdle()
+40812,0x1406f2b80,0x140719a70,3,bool PathingStreamLoadGame::ReadMovementMessage(MovementMessage** a_message)
 40895,0x1406fa570,0x140721460,2,void MovementHandlerAgentDirectControl::RegisterWithController(IMovementControllerRegisterInterface& a_controller)
 40896,0x1406fa580,0x140721470,2,void MovementHandlerAgentDirectControl::UnregisterWithController()
 40897,0x1406fa5a0,0x140721490,2,void MovementHandlerAgentDirectControl::Init(BSPathingStreamRead&)
@@ -4380,8 +4634,12 @@ id,sse,vr,status,name
 41604,0x140717920,0x1407422c0,2,void TrespassPackage::LoadGame(BGSLoadFormBuffer* a_buf)
 41612,0x140717c10,0x1407425b0,2,bool TrespassPackage::IsPackageOwner(Actor* a_actor)
 41622,0x1407184c0,0x140742e60,2,"void ActorKnowledge::AddListener(DetectionListener* a_listener, std::int32_t a_level)"
+41624,0x1407186c0,0x140743060,2,DetectionState* ActorKnowledge::GetFreshDetectionState(std::int32_t a_level)
 41626,0x1407187d0,0x140743170,4,ActorKnowledge::SetDetectionState
+41631,0x140718b40,0x1407434e0,2,void ActorKnowledge::AddListenerNoNotify(DetectionListener* a_listener)
+41632,0x140718b50,0x1407434f0,2,void ActorKnowledge::UpdateListeners()
 41633,0x140718d30,0x1407436d0,2,void ActorKnowledge::QueueDetectionUpdate(AITimeStamp a_time)
+41636,0x140718fb0,0x140743950,2,"static void ActorKnowledge::PushBackListener(void* a_listeners, DetectionListener* a_listener)"
 41659,0x140719990,0x140744330,2,papyrus_extender::detection::calculatedetection_0x526
 41661,0x14071a190,0x140744b30,4,"bool IsLightAffectingActor(void* detectionGlobal, BSShadowLight*, Actor*, NiPoint3*)"
 41694,0x14071B670,0x140746010,2,"unk_14071B670(__m128 *a1, int64 a2, int64 a3, Actor *a4, float *a5)"
@@ -4465,6 +4723,7 @@ id,sse,vr,status,name
 43087,0x1407570f0,0x140782480,3,void VATS::SetMode(std::uint32_t a_mode)
 43090,0x140757960,0x140782cf0,4,void VATS::QueueCommand()
 43094,0x140757dd0,0x140783160,4,"void VATS::AdvanceCommand(bool a_arg1, bool a_last, bool a_arg3)"
+43096,0x140757ff0,0x140783380,2,VATSCommand* VATS::GetFrontCommand()
 43098,0x1407581f0,0x140783580,3,"void VATS::UpdateKillCam(PlayerCharacter* a_player, void* a_arg2, std::uint32_t* a_arg3)"
 43103,0x140759360,0x1407846b0,3,"void VATS::SetMagicTimeSlowdown(float a_magicTimeSlowdown, float a_playerMagicTimeSlowdown)"
 43143,0x14075b5f0,0x140786940,2,void CombatAimController::SaveGame(BGSSaveGameBuffer* a_buf)
@@ -4474,6 +4733,8 @@ id,sse,vr,status,name
 43158,0x14075c320,0x140787670,2,void CombatMeleeAimController::SaveGame(BGSSaveGameBuffer* a_buf)
 43159,0x14075c3a0,0x1407876f0,2,void CombatMeleeAimController::LoadGame(BGSLoadGameBuffer* a_buf)
 43162,0x14075c760,0x140787AB0,3,CombatProjectileAimController::Update
+43163,0x14075c8f0,0x140787c40,2,bool CombatProjectileAimController::IsAimWithinRadius()
+43168,0x14075d1b0,0x140788500,2,void CombatProjectileAimController::OnProjectileCast()
 43170,0x14075d2a0,0x1407885f0,2,void CombatProjectileAimController::SaveGame(BGSSaveGameBuffer* a_buf)
 43171,0x14075d450,0x1407887a0,2,void CombatProjectileAimController::LoadGame(BGSLoadGameBuffer* a_buf)
 43174,0x14075d7b0,0x140788B00,3,void CombatProjectileAimController::UpdateAimSolution(CombatProjectileAimController* a_this)
@@ -4521,6 +4782,8 @@ id,sse,vr,status,name
 43491,0x14076AB60,0x140795EB0,3,bool CombatGroup::IsMember(TESObjectREFR* a_ref)
 43493,0x14076ACA0,0x140795FF0,3,bool CombatGroup::CanActorAttackAllTargets(Character* a_actor)
 43501,0x14076b5d0,0x140796920,2,"std::int32_t CombatGroup::UpdateTargetFromDetection(Actor* a_member, Actor* a_target, DetectionState* a_state)"
+43562,0x140772230,0x14079d580,2,void CombatGroup::RefreshMemberKnowledge(Character* a_member)
+43563,0x140772300,0x14079d650,2,void CombatGroup::RefreshMembersKnowledgeOfTarget(TESObjectREFR* a_target)
 43566,0x140772520,0x14079D870,3,void CombatGroup::RemoveTarget(std::uint32_t a_index)
 43571,0x140772a60,0x14079ddb0,3,po3tweaks::CombatDialogue::SayCombatDialogue
 43628,0x140775550,0x1407a08a0,3,bool CombatBehaviorEquipContext::CanEquipItem()
@@ -4797,6 +5060,7 @@ id,sse,vr,status,name
 44899,0x14079a8e0,0x1407c5c30,2,"CombatInventoryItem* CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterSummon>::Clone()"
 44900,0x14079a990,0x1407c5ce0,2,"CombatInventoryItem* CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>::Clone()"
 44901,0x14079aa40,0x1407c5d90,2,"CombatInventoryItem* CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard>::Clone()"
+44985,0x14079d470,0x1407c87c0,2,"CombatObject* BSTDerivedCreator<CombatMagicCasterReanimate,CombatObject>::CreateImpl() const"
 44992,0x14079d7f0,0x1407c8b40,2,"void* CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterArmor>::CreateCaster()"
 44993,0x14079d860,0x1407c8bb0,2,"void* CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterBoundItem>::CreateCaster()"
 44994,0x14079d8d0,0x1407c8c20,2,"void* CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterCloak>::CreateCaster()"
@@ -4974,9 +5238,13 @@ id,sse,vr,status,name
 45923,0x1407b6770,0x1407e1ac0,4,sub_1407B6770
 45956,0x1407b7590,0x1407e28e0,2,void CombatThreat::SaveGame(BGSSaveGameBuffer* a_buf)
 45957,0x1407b7750,0x1407e2aa0,2,void CombatThreat::LoadGame(BGSLoadGameBuffer* a_buf)
+46011,0x1407ba290,0x1407e55e0,2,"Actor* Actor::FindAttackTargetInReach(float a_reach, BGSAttackData* a_attackData)"
+46012,0x1407ba630,0x1407e5980,2,"float TESObjectREFR::GetDistanceToEdge(TESObjectREFR* a_target, bool a_checkSlope, TESObjectREFR* a_origin)"
+46015,0x1407ba9c0,0x1407e5d10,2,float TESObjectREFR::GetCombinedBoundLength(TESObjectREFR* a_other)
 46022,0x1407baed0,0x1407e6220,4,"static NiPoint3 * GetAngleToProjectedTarget (NiPoint3 * a_origin, TESObjectREFR * a_target, float a_speed, float a_gravity, uint a_location)"
 46039,0x1407bcb40,0x1407e7e90,4,Character::sub_1407BCB40
 46043,0x1407bccd0,0x1407e8020,4,CombatUtilities::CanActorExistInSpace
+46045,0x1407bcd80,0x1407e80d0,2,"void Character::GetAnticipatedLocation(float a_time, NiPoint3* a_outLocation)"
 46050,0x1407bd150,0x1407e84a0,4,"bool Actor::UpdateNavPos(const NiPoint3& a_pos, const NiPoint3& a_new_pos, float a_speed, float a_distance)"
 46068,0x1407beb90,0x1407e9ee0,3,"void TESObjectREFR::GetCombatRange(TESObjectREFR* a_this, TESForm* a_form, float* a_min, float* a_max, TESAmmo* a_ammo)"
 46074,0x1407bf260,0x1407ea5b0,4,float TESObjectREFR::GetCombatReach (TESObjectREFR * a_this)
@@ -5681,8 +5949,19 @@ id,sse,vr,status,name
 48031,0x140808170,0x1408334c0,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>::Validate(CombatBehaviorTreeNode* a_node)
 48032,0x140808180,0x1408334d0,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>::Validate(CombatBehaviorTreeNode* a_node)
 48035,0x140808260,0x1408335b0,3,CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItemMagic* citem)
+48036,0x140808570,0x1408338c0,2,void CombatBehaviorContextMagic::ReleaseMembers()
+48037,0x1408085e0,0x140833930,2,bool CombatBehaviorContextMagic::StartCast(bool a_isDualCast)
+48038,0x140808840,0x140833b90,2,void CombatBehaviorContextMagic::PrepareCastAnimation()
+48040,0x140808a60,0x140833db0,2,void CombatBehaviorContextMagic::InterruptCast()
+48041,0x140808ad0,0x140833e20,2,void* CombatBehaviorContextMagic::GetCastTarget(void* a_out)
+48043,0x140808b40,0x140833e90,2,bool CombatBehaviorContextMagic::CanCastNow()
+48044,0x140808ce0,0x140834030,2,bool CombatBehaviorContextMagic::IsAimWithinRadius()
+48045,0x140808d00,0x140834050,2,bool CombatBehaviorContextMagic::IsCastTargetUsable()
+48046,0x140808e00,0x140834150,2,bool CombatBehaviorContextMagic::IsAimReady(float a_arg)
 48047,0x140808ef0,0x140834240,3,float CombatBehaviorContextMagic::CalcCastMagicChance()
 48048,0x140808f30,0x140834280,3,float CombatBehaviorContextMagic::CalcDualCastMagicChance()
+48049,0x140808ff0,0x140834340,2,bool CombatBehaviorContextMagic::IsMagicItemSelected()
+48050,0x1408090e0,0x140834430,2,bool CombatBehaviorContextMagic::CanAffordCast()
 48065,0x140809de0,0x140835130,2,void CombatBehaviorTreeMagic::Initialize()
 48087,0x14080aed0,0x140836220,2,CombatBehaviorTreeNodeObject<CombatBehaviorCastConcentrationSpell>* CombatBehaviorTreeNodeObject<CombatBehaviorCastConcentrationSpell>::dtor_deleting(std::uint32_t a_flags)
 48088,0x14080af10,0x140836260,2,CombatBehaviorTreeNodeObject<CombatBehaviorCastImmediateSpell>* CombatBehaviorTreeNodeObject<CombatBehaviorCastImmediateSpell>::dtor_deleting(std::uint32_t a_flags)
@@ -5857,6 +6136,7 @@ id,sse,vr,status,name
 48798,0x140824ad0,0x14084fe20,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>::Validate(CombatBehaviorTreeNode* a_node)
 48799,0x140824ae0,0x14084fe30,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchLocation>::Validate(CombatBehaviorTreeNode* a_node)
 48800,0x140824af0,0x14084fe40,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchWander>::Validate(CombatBehaviorTreeNode* a_node)
+48803,0x140824d00,0x140850050,2,bool CombatBehaviorContextShout::TryCastShout()
 48806,0x1408250c0,0x140850410,3,float CombatBehaviorContextShout::CalcCastMagicChance()
 48811,0x140825510,0x140850860,2,void CombatBehaviorTreeShout::Initialize()
 48819,0x140825c30,0x140850f80,2,CombatBehaviorTreeNodeObject<CombatBehaviorCastShout>* CombatBehaviorTreeNodeObject<CombatBehaviorCastShout>::dtor_deleting(std::uint32_t a_flags)
@@ -6092,6 +6372,7 @@ id,sse,vr,status,name
 50569,0x140874a40,0x1408a0190,4,"bool EnchantConstructMenu::CanSelectEnchantmentEntry (EnchantConstructMenu * a_this, uint32_t a_index, bool a_showNotification)"
 50603,0x140875a10,0x1408a1160,2,bool CursorMenu::CanProcess(InputEvent* a_event)
 50610,0x140875bc0,0x1408a1310,3,IMenu * FUN_140875bc0 (IMenu * param_1)
+50611,0x140875ca0,0x1408a13e0,2,void DialogueMenu::Dtor()
 50612,0x140875d30,0x1408a14a0,3,"undefined4 sub_140875D30 (DialogueMenu * a_this, undefined8 param_2)"
 50613,0x140876010,0x1408a1870,2,void DialogueMenu::Accept(CallbackProcessor* a_processor)
 50614,0x1408761b0,0x1408a1a10,3,void DialogueMenu::SkipTextCallback()
@@ -6329,7 +6610,13 @@ id,sse,vr,status,name
 52235,0x1408E78F0,0x14091A060,3,"bool AppendOrdinaryMarkerHandles(BSTArray<ObjectRefHandle>* a_handles, BSTArray<MapMenuMarker>** a_markers)"
 52236,0x1408e7c80,0x14091a4e0,3,anonymous_namespace__FastTravelConfirmCallback::Run_1408E7C80
 52252,0x1408e8270,0x14091af50,3,void LoadWorldMapOverlayTextures_1408E8270()
+52253,0x1408e8650,0x14091b330,2,static void MapMenu::ShutdownMapView(bool a_arg1)
+52254,0x1408e8680,0x14091b360,2,static void MapMenu::InitMapView()
+52255,0x1408e87b0,0x14091ba80,2,static void MapMenu::CloseMapView(bool a_arg1)
+52256,0x1408e8830,0x14091bc10,2,static void MapMenu::EnterMapView()
+52257,0x1408e89e0,0x14091bdc0,2,static void MapMenu::ExitMapView()
 52260,0x1408E8CA0,0x14091C0A0,3,TESWorldSpace* GetMapWorldSpace()
+52262,0x1408e8e10,0x14091c210,2,void MapMenu::EnterMapTerrain()
 52263,0x1408e9140,0x14091c540,2,static void MapMenu::ExitMapTerrain(bool a_flushUpdates)
 52274,0x1408e9aa0,0x14091e710,2,void Journal_QuestsTab::Accept(CallbackProcessor* a_cbReg)
 52276,0x1408EA320,0x14091EF90,3,DynamicStringDistributor::
@@ -6912,6 +7199,7 @@ id,sse,vr,status,name
 56629,0x1409c70c0,0x140a01c10,4,void* hkLifoAllocator::BufAlloc(std::int32_t& a_reqNumBytesInOut)
 56630,0x1409c7100,0x140a01c50,4,"void hkLifoAllocator::BufFree(void* a_ptr, std::int32_t a_numBytes)"
 56631,0x1409c7140,0x140a01c90,4,"void* hkLifoAllocator::BufRealloc(void* a_old, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
+56632,0x1409c7220,0x140a01d70,2,void* hkLifoAllocator::allocateFromNewSlab(std::int32_t a_numBytes)
 56639,0x1409c7750,0x140a022a0,2,void hkLifoAllocator::GetMemoryStatistics(MemoryStatistics& a_usage)
 56653,0x1409c7b10,0x140a02660,2,void* hkContainerTempAllocator::Allocator::BlockAlloc(std::int32_t a_numBytes)
 56654,0x1409c7b40,0x140a02690,2,"void hkContainerTempAllocator::Allocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
@@ -7531,6 +7819,7 @@ id,sse,vr,status,name
 66480,0x140bf4a20,0x140c2f8c0,2,void AudioLoadToCacheTask::Run()
 66481,0x140bf4b10,0x140c2f9b0,2,"void AudioLoadToCacheTask::Cancel(std::uint32_t a_previousState, void* a_unk)"
 66482,0x140bf4b80,0x140c2fa20,2,std::uint32_t BSAudioManagerThread::ThreadProc()
+66606,0x140bf9060,0x140c33f00,2,void BSSoundCategoryHandle::SetFrequency(float a_frequency)
 66608,0x140bf90d0,0x140c33f70,2,void BSAudio::Shutdown()
 66641,0x140bf9bb0,0x140c34a50,2,bool BSGameSound::Update()
 66646,0x140bf9e40,0x140c34ce0,4,void BSGameSound::SetOutputModel(BSISoundOutputModel* a_outputModel)
@@ -7753,6 +8042,7 @@ id,sse,vr,status,name
 69022,0x140c5c200,0x140ca17b0,2,void NiStream::RegisterObjects()
 69023,0x140c5c260,0x140ca1810,2,void NiStream::LoadTopLevelObjects()
 69102,0x140c5ef70,0x140ca4520,2,"void NiTStringTemplateMap<NiTPointerMap<char_const*_,NiObject*__(__cdecl*)(void)>,NiObject*__(__cdecl*)(void)>::clear_value(void* a_value)"
+69105,0x140c5efc0,0x140ca4570,2,"void NiTPointerMap<NiObject_const*_,unsigned_int>::free_value(void* a_value)"
 69134,0x140c5fe80,0x140ca5430,2,"void NiTMapBase<NiTPointerAllocator<unsigned___int64>,char_const*_,unsigned_short>::assign_value(void* a_item, const char* a_key, std::uint16_t a_value)"
 69135,0x140c5fe90,0x140ca5440,2,"void NiTMapBase<NiTPointerAllocator<unsigned___int64>,char_const*_,NiObject*__(__cdecl*)(void)>::assign_value(void* a_item, const char* a_key, void* a_value)"
 69138,0x140c5ff40,0x140ca54f0,2,"void NiTStringTemplateMap<NiTPointerMap<char const* ,NiObject*  (__cdecl*)(void)>,NiObject*  (__cdecl*)(void)>::assign_value(void* a_item, const char* a_key, void* a_value)"
@@ -9299,6 +9589,8 @@ id,sse,vr,status,name
 75039,0x140d596e0,0x140da27f0,2,bool BSDistantObjectLargeRefExtraData::RegisterStreamables(NiStream& a_stream)
 75040,0x140d596f0,0x140da2800,2,void BSDistantObjectLargeRefExtraData::SaveBinary(NiStream& a_stream)
 75041,0x140d59700,0x140da2810,2,bool BSDistantObjectLargeRefExtraData::IsEqual(NiObject* a_object)
+75042,0x140d59710,0x140da2820,2,static BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::Create()
+75046,0x140d59900,0x140da2a10,2,static NiObject* BSDistantObjectLargeRefExtraData::CreateObject()
 75051,0x140d59b60,0x140da2c70,3,BSCompoundFrustum* BSCompoundFrustum::Ctor(BSCompoundFrustum* a_this)
 75052,0x140d59d00,0x140da2e10,3,void BSCompoundFrustum::Dtor(BSCompoundFrustum* a_this)
 75053,0x140d59db0,0x140da2ec0,3,BSCompoundFrustum* BSCompoundFrustum::AllocateFromPool()
@@ -9470,6 +9762,7 @@ id,sse,vr,status,name
 75647,0x140d74d10,0x140dc7b50,4,"void RenderTargetManager::SetCurrentDepthStencilTarget(RENDER_TARGET_DEPTHSTENCIL a_renderTarget, SetRenderTargetMode a_mode, std::uint32_t a_slice)"
 75648,0x140d74d60,0x140dc7ba0,4,"void RenderTargetManager::SetCurrentCubeMapRenderTarget(RENDER_TARGET_CUBEMAP a_renderTarget, SetRenderTargetMode a_mode, std::uint32_t a_faceIndex, bool a_updateViewport)"
 75654,0x140d74ec0,0x140dc7d10,3,"void Renderer::SetRenderTarget(std::uint32_t a_renderTargetSlot, RENDER_TARGET a_renderTarget, SetRenderTargetMode a_mode, bool a_updateViewport)"
+75676,0x140d78f00,0x140dcc890,2,"void CalculateTangentSpace(std::uint32_t a_numTriangles, const std::uint16_t* a_indices, std::uint32_t a_numVertices, const NiPoint3* a_positions, const NiPoint2* a_uvs, const NiPoint3* a_normals, NiPoint3* a_tangents, NiPoint3* a_bitangents)"
 75681,0x140d7a180,0x140dcdb30,3,std::uint64_t NiTriShape::CreateSkinPartitionBuffers(void* a_extra)
 75682,0x140d7a6d0,0x140dce080,3,void NiTriShape::CreateBSTriShapeFromData(bool a_dynamic)
 75684,0x140d7aec0,0x140dce930,3,"BSTriShape* NiTriShape::ConvertToBSTriShape(void* a_unused1, std::uint32_t a_unused2, void* a_listener, bool a_dynamic)"
@@ -10091,16 +10384,27 @@ id,sse,vr,status,name
 87936,0x1410a3790,0x1411003c0,2,void BSMusicManager::Update()
 87965,0x1410a5740,0x141102370,3,"BSPathingLocation* BSPathingLocation::ctor(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell)"
 87970,0x1410a5a20,0x141102650,2,BSPathingLocation* BSPathingLocation::CopyFrom(const BSPathingLocation* a_other)
+87971,0x1410a5ab0,0x1411026e0,2,void BSPathingLocation::SetNavmeshInfo(const BSNavmeshInfo* a_info)
+87972,0x1410a5b20,0x141102750,2,void BSPathingLocation::SetFromPositionResolveCell(const NiPoint3* a_position)
 87978,0x1410a5e50,0x141102a80,3,"bool BSPathingLocation::GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& a_navMeshOut, std::uint16_t& a_triOut) const"
-87980,0x1410a5f90,0x141102bc0,2,BSTSmartPointer<BSPathingCell>& BSPathingLocation::GetPathingCellRef()
+87979,0x1410a5ef0,0x141102b20,2,bool BSPathingLocation::GetNavmeshPosition(void* a_out)
+87980,0x1410a5f90,0x141102bc0,2,BSTSmartPointer<BSPathingCell>* BSPathingLocation::GetPathingCellRef()
 87983,0x1410a5ff0,0x141102c20,2,bool BSPathingLocation::ResolveNavmeshAndTriangle(FindTriangleForLocationFilter& a_filter)
 87985,0x1410a64c0,0x1411030f0,3,bool BSPathingLocation::ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter& a_filter)
-87994,0x1410a7350,0x141103f80,2,"void BSPathingLocation::SetPositionAndCell(const NiPoint3& a_position, const BSTSmartPointer<BSPathingCell>& a_cell)"
+87990,0x1410a6f30,0x141103b60,2,bool BSPathingLocation::CastAxisRays(float a_radius)
+87992,0x1410a7150,0x141103d80,2,void BSPathingLocation::Read(BSPathingStreamRead* a_stream)
+87993,0x1410a7290,0x141103ec0,2,void BSPathingLocation::Write(BSPathingStreamWrite* a_stream)
+87994,0x1410a7350,0x141103f80,2,"void BSPathingLocation::SetPositionAndCell(const NiPoint3* a_pos, const BSTSmartPointer<BSPathingCell>* a_cell)"
 88004,0x1410a7e10,0x141104a40,4,"bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(NiPoint3* a_location, BSNavmesh* a_navMesh, std::uint16_t a_tri, NiPoint3* a_pointOnTri)"
 88014,0x1410a82d0,0x141104f00,2,"std::int32_t Pathing::ResolveOrSnapLocationToNavmesh(BSPathingLocation* a_location, std::uint32_t a_arg2, void* a_arg3)"
 88020,0x1410a8eb0,0x141105ae0,2,"bool Pathing::CanCreatePathImpl(BSPathingLocation* a_start, BSPathingLocation* a_goal, void* a_avoidNodes, float* a_outLength, void* a_outPath)"
+88025,0x1410a9dd0,0x141106a00,2,"bool Pathing::RayCastWithVerification(BSPathingLocation* a_start, const NiPoint3* a_target, float a_arg3, BSPathingLocation* a_outHit, void* a_arg5, void* a_arg6)"
+88029,0x1410aada0,0x1411079d0,2,"bool Pathing::GetTriangleNormalAtLocation(BSPathingLocation* a_location, NiPoint3* a_outNormal)"
+88031,0x1410aaeb0,0x141107ae0,2,"bool Pathing::IsLocationNearEdgeVerified(BSPathingLocation* a_location, float a_radius, const NiPoint3* a_offset)"
 88050,0x1410ada90,0x14110a6c0,2,"bool Pathing::SmoothPathImpl(BSPathingSolution* a_solution, void* a_param2, void* a_param3, void* a_param4, void* a_param5, void* a_param6, void* a_param7, void* a_param8)"
+88130,0x1410b5210,0x141111e40,2,"static bool Pathing::ResolvePathNodeNavInfo(PathFitContext* a_ctx, PathNodeNavInfoArray* a_out)"
 88139,0x1410b5a20,0x141112650,2,static bool Pathing::FitPathTangentsImpl(void* a_ctx)
+88140,0x1410b5d30,0x141112960,2,static bool Pathing::FitPathTangentsByHandleImpl(PathFitContext* a_ctx)
 88193,0x1410b88f0,0x141115520,2,void MovementAgentActorState::RegisterWithController(IMovementControllerRegisterInterface& a_controller)
 88194,0x1410b8940,0x141115570,2,void MovementAgentActorState::UnregisterWithController()
 88196,0x1410b89c0,0x1411155f0,2,void MovementAgentActorState::Init(BSPathingStreamRead&)
@@ -10115,10 +10419,34 @@ id,sse,vr,status,name
 88326,0x1410bcf70,0x141119ba0,2,std::int32_t IMovementSetPathFollowing::SetPathFollowingMode(std::int32_t a_mode)
 88327,0x1410bd2b0,0x141119ee0,2,void MovementAgentPathFollowerStandard::SaveGame(BSPathingStreamWrite&)
 88328,0x1410bd520,0x14111a150,2,void MovementAgentPathFollowerStandard::LoadGame(BSPathingStreamRead&)
+88332,0x1410bd970,0x14111a5a0,2,void MovementAgentPathFollowerStandard::SetStatePlayIdle_6(PathFollowerStateUpdateData* a_updateData)
+88333,0x1410bda70,0x14111a6a0,2,void MovementAgentPathFollowerStandard::SetStateTurnToAngle_7()
+88334,0x1410bdb00,0x14111a730,2,void MovementAgentPathFollowerStandard::SetStateFollowPathToAction_4(PathFollowerStateUpdateData* a_updateData)
+88335,0x1410bdc30,0x14111a860,2,void MovementAgentPathFollowerStandard::SetStateFollowPathToParameter_13(PathFollowerStateUpdateData* a_updateData)
+88336,0x1410bdca0,0x14111a8d0,2,void MovementAgentPathFollowerStandard::SetStateFollowPathToGoal_13(PathFollowerStateUpdateData* a_updateData)
+88337,0x1410bdd10,0x14111a940,2,void MovementAgentPathFollowerStandard::SetStateKeepLastDirection_10(PathFollowerStateUpdateData* a_updateData)
+88338,0x1410bdd90,0x14111a9c0,2,void MovementAgentPathFollowerStandard::SetStateKeepLastDirection_8(PathFollowerStateUpdateData* a_updateData)
+88339,0x1410bddf0,0x14111aa20,2,void MovementAgentPathFollowerStandard::SetStatePlayIdle_2(PathFollowerStateUpdateData* a_updateData)
+88340,0x1410bde90,0x14111aac0,2,void MovementAgentPathFollowerStandard::SetStateTurnToAngle_3(PathFollowerStateUpdateData* a_updateData)
+88341,0x1410bdf70,0x14111aba0,2,void MovementAgentPathFollowerStandard::SetStateKeepLastDirection_9(PathFollowerStateUpdateData* a_updateData)
+88342,0x1410bdfd0,0x14111ac00,2,void MovementAgentPathFollowerStandard::SetStateKeepLastDirection_11(PathFollowerStateUpdateData* a_updateData)
+88343,0x1410be070,0x14111aca0,2,bool MovementAgentPathFollowerStandard::TrySelectPlayIdle()
+88344,0x1410be730,0x14111b360,2,bool MovementAgentPathFollowerStandard::TrySelectPlayIdleStationary()
+88345,0x1410be8c0,0x14111b4f0,2,bool MovementAgentPathFollowerStandard::TrySelectPlayIdleMoving()
+88346,0x1410bebc0,0x14111b7f0,2,bool MovementAgentPathFollowerStandard::ShouldRunPlayIdle()
+88347,0x1410bec10,0x14111b840,2,bool MovementAgentPathFollowerStandard::NeedsTurnBeforeFollowing()
+88348,0x1410bf000,0x14111bc30,2,bool MovementAgentPathFollowerStandard::CanSelectPlayIdle()
 88350,0x1410bf1f0,0x14111be20,2,float MovementAgentPathFollowerStandard::ComputeRemainingDistance(float a_from)
+88352,0x1410bf4e0,0x14111c110,2,float MovementAgentPathFollowerStandard::GetFinalApproachSpeed()
+88353,0x1410bf5c0,0x14111c1f0,2,"void MovementAgentPathFollowerStandard::PrepareActionAtPoint(PathFollowerStateUpdateData* a_updateData, std::int32_t a_pointIndex)"
+88354,0x1410bf6c0,0x14111c2f0,2,"void MovementAgentPathFollowerStandard::SendActionMessageAtPoint(PathFollowerStateUpdateData* a_updateData, std::int32_t a_pointIndex)"
 88356,0x1410bf830,0x14111c460,3,void MovementAgentPathFollowerStandard::AddRef()
 88357,0x1410bf840,0x14111c470,3,std::int32_t MovementAgentPathFollowerStandard::Release()
-88359,0x1410bfa30,0x14111c660,2,"bool MovementAgentPathFollowerStandard::GetNodeFacingMotion(const NiPoint3& a_position, const NiPoint3& a_angles, NiPoint3& a_outAngles)"
+88358,0x1410bf8a0,0x14111c4d0,2,bool MovementAgentPathFollowerStandard::GetEndNodeTurnTarget(PathFollowerTurnTarget* a_out)
+88359,0x1410bfa30,0x14111c660,2,"bool MovementAgentPathFollowerStandard::GetEndNodeFacingAngles(const NiPoint3& a_position, const NiPoint3& a_angles, NiPoint3& a_outAngles)"
+88360,0x1410bfaf0,0x14111c720,2,void MovementAgentPathFollowerStandard::FindNextActionPointIndex()
+88361,0x1410bfbd0,0x14111c800,2,void MovementAgentPathFollowerStandard::ReleasePlayIdle()
+88362,0x1410bfc60,0x14111c890,3,"bool MovementAgentPathFollowerStandard::GetPathDistanceToPosition(float a_position, float* a_out)"
 88414,0x1410c08c0,0x14111d4f0,2,IPipelineStageInterface* MovementPathManagerAgent::GetPipelineStageInterface(const BSFixedString& a_interfaceId)
 88422,0x1410c0c30,0x14111d860,2,void MovementPathManagerArbiter::RegisterWithController(IMovementControllerRegisterInterface& a_controller)
 88423,0x1410c0c80,0x14111d8b0,2,void MovementPathManagerArbiter::UnregisterWithController()
@@ -10128,32 +10456,77 @@ id,sse,vr,status,name
 88427,0x1410c0e30,0x14111da60,2,bool MovementPathManagerArbiter::RemoveAgent(const BSTSmartPointer<MovementAgent>& a_agent)
 88428,0x1410c0f20,0x14111db50,2,void MovementPathManagerArbiter::RemoveAllAgents()
 88430,0x1410c1140,0x14111dd70,3,void MovementPathManagerArbiter::ClearGoal()
-88432,0x1410c13f0,0x14111e020,2,"void IMovementSetGoal::SetGoalWithoutSolving(void* a_solution, void* a_request)"
+88431,0x1410c1250,0x14111de80,2,void MovementPathManagerArbiter::RepathFromCurrentLocation()
+88432,0x1410c13f0,0x14111e020,2,"void IMovementSetGoal::SetGoalWithoutSolving(void* a_p1, void* a_request, void* a_p3)"
 88441,0x1410c18d0,0x14111e500,2,void MovementPathManagerArbiter::SaveGame(BSPathingStreamWrite&)
 88442,0x1410c1920,0x14111e550,2,void MovementPathManagerArbiter::LoadGame(BSPathingStreamRead& a_stream)
+88448,0x1410c1c30,0x14111e860,2,void MovementPathManagerArbiter::UpdatePathing(void* a_updateData)
+88449,0x1410c1d00,0x14111e930,2,void MovementPathManagerArbiter::PollPendingSolution()
+88450,0x1410c1dc0,0x14111e9f0,2,void MovementPathManagerArbiter::ProcessFollowerEvents(MovementUpdateDataSmallDelta* a_updateData)
+88451,0x1410c1fd0,0x14111ec00,2,void MovementPathManagerArbiter::StartPathFollowing(void* a_solution)
+88452,0x1410c2180,0x14111edb0,2,"void MovementPathManagerArbiter::HandlePathFollowerEvent(std::int32_t a_event, char* a_outFlag)"
+88453,0x1410c2390,0x14111efc0,2,void MovementPathManagerArbiter::PostSetStaticPathMessage(bool a_staticPath)
+88454,0x1410c24a0,0x14111f0d0,3,void MovementPathManagerArbiter::CompletePath()
+88455,0x1410c2600,0x14111f230,2,void MovementPathManagerArbiter::ClearPath(bool a_failed)
 88498,0x1410c3ce0,0x141120930,3,bool IMovementState::CanStrafe()
 88499,0x1410c3d40,0x141120aa0,3,RE::ActorState::Sub_1410C3D40
+88500,0x1410c3db0,0x141120b10,2,float ActorState::NormalizedToSpeed(float a_normalized)
+88501,0x1410c3e20,0x141120b80,2,float ActorState::RotationSpeedToNormalized(float a_rotationSpeed)
+88502,0x1410c3e90,0x141120bf0,2,float ActorState::NormalizedToRotationSpeed(float a_normalized)
+88503,0x1410c3f00,0x141120c60,2,float ActorState::AccelerationToNormalized(float a_acceleration)
+88504,0x1410c3f70,0x141120cd0,2,float ActorState::NormalizedToAcceleration(float a_normalized)
+88506,0x1410c4050,0x141120db0,2,float ActorState::NormalizedToMovingTurnRate(float a_normalized)
+88507,0x1410c40c0,0x141120e20,2,float ActorState::AngleAccelerationToNormalized(float a_value)
+88508,0x1410c4130,0x141120e90,2,float ActorState::NormalizedToRotateWhileMovingSpeed(float a_normalized)
 88513,0x1410c4220,0x141120f80,2,float NullMovementState::DoGetMovementSpeed()
 88514,0x1410c4230,0x141120f90,2,float NullMovementState::DoGetRotationSpeed()
 88530,0x1410c4470,0x1411211d0,2,void BSPathingSolution::Read(PathingStreamLoadGame& a_stream)
 88531,0x1410c45e0,0x141121340,2,void BSPathingSolution::Write(PathingStreamSaveGame& a_stream)
 88545,0x1410c5af0,0x141122850,2,"bool BSPathingSolution::GetPointAtDistance(float a_from, float a_distance, bool a_forward, float* a_outPathPosition, NiPoint3* a_outPoint, float a_scale)"
 88546,0x1410c5ba0,0x141122900,2,"bool BSPathingSolution::FindPathPositionNearPoint(float* a_position, float a_startPathPosition, float a_zTolerance, float a_endPathPosition, char a_flag, float* a_outPathPosition, NiPoint3* a_outPoint, float a_scale)"
+88551,0x1410c5f40,0x141122ca0,2,"bool BSPathingSolution::FindClosestPointOnVirtualPath(const BSPathingLocation* a_pos, BSPathingLocation* a_outLocation, float* a_outPathPosition) const"
+88555,0x1410c6810,0x141123570,2,"bool BSPathingSolution::GetVirtualLocationAtPathPosition(float a_pathPosition, BSPathingLocation* a_outLocation) const"
+88556,0x1410c6a20,0x141123780,2,"bool BSPathingSolution::FindVirtualPathPositionAtDistance(float a_pathPosition, float a_distance, bool a_forward, float* a_outPathPosition, BSPathingLocation* a_outLocation) const"
 88558,0x1410c6ea0,0x141123bd0,2,"bool BSPathingSolution::GetClosestPointOnPath(NiPoint3* a_pos, void* a_out)"
+88612,0x1410ca4a0,0x1411271d0,2,"void BSNavmeshGrid::CollectCellsNearPoint(const float* a_point, BSTArray<NavmeshCell*>* a_outCells)"
+88622,0x1410cb3d0,0x141128100,2,"void BSNavmeshGrid::CollectTrianglesInBounds(const float* a_min, const float* a_max, BSTArray<std::uint16_t>* a_outTriangleIndices)"
 88631,0x1410cbe70,0x141128ba0,3,BSNavmeshInfo* BSNavmesh::GetNavmeshInfo()
 88635,0x1410cc230,0x141128f60,2,std::uint16_t BSNavmesh::AddVertex(const BSNavmeshVertex* a_vertex)
 88636,0x1410cc290,0x141128fc0,2,std::uint16_t BSNavmesh::AddTriangle(const BSNavmeshTriangle* a_triangle)
+88642,0x1410cc580,0x1411292b0,2,"bool BSNavmesh::GetEdgeVertexIndices(std::uint16_t a_triangle, std::uint32_t a_edge, std::uint16_t* a_outStart, std::uint16_t* a_outEnd)"
+88645,0x1410cc690,0x1411293c0,2,"bool BSNavmesh::GetEdgePoints(std::uint16_t a_triangle, std::uint32_t a_edge, NiPoint3* a_outStart, NiPoint3* a_outEnd)"
 88651,0x1410ccbc0,0x1411298f0,2,"bool GetEdgeNeighborTriangleForHandle(BSNavmeshTriangleEdgeRef* a_edge, BSNavmeshTriangleEdgeRef* a_outNeighbor)"
 88654,0x1410ccf20,0x141129c50,2,"bool GetEdgeNeighborForNavmeshInfoHandle(NavmeshEdgeRef* a_edge, NavmeshEdgeRef* a_outNeighbor)"
 88655,0x1410cd010,0x141129d40,2,"bool GetEdgeNeighborForHandle(BSNavmeshTriangleEdgeRef* a_edge, BSNavmeshTriangleEdgeRef* a_outNeighbor)"
+88657,0x1410cd0f0,0x141129e20,2,BSNavmeshTriangleDoorPortal* BSNavmesh::GetDoorPortalAt(std::uint16_t a_index)
+88663,0x1410cd4e0,0x14112a210,2,void BSNavmesh::FixupNumericIDs(void* a_context)
+88665,0x1410cd700,0x14112a430,2,bool BSNavmesh::HasLinkToNavmesh(void* a_target)
+88670,0x1410cdcb0,0x14112a9e0,2,"void BSNavmesh::BuildMeshGrid(void* a_arg0, void* a_arg1)"
+88671,0x1410ceb60,0x14112b890,2,"bool BSNavmesh::AddTrianglesToMeshGrid(std::uint16_t a_first, std::uint16_t a_last)"
+88672,0x1410cef40,0x14112bc70,2,"bool BSNavmesh::RemoveTrianglesFromMeshGrid(std::uint16_t a_first, std::uint16_t a_last)"
 88674,0x1410cf350,0x14112c080,3,NiPoint3 BSNavmesh::GetNormal(std::uint16_t a_tri) const
+88683,0x1410d0390,0x14112d0c0,2,"bool BSNavmesh::FindClosestBoundaryEdge(const NiPoint3& a_pos, float a_radius, std::uint16_t& a_outTriangle, std::int32_t& a_outEdge, bool a_flip)"
+88688,0x1410d0980,0x14112d6b0,2,"bool BSNavmesh::GetTriangleHeightAtPoint(std::uint16_t a_triangle, const NiPoint3& a_pos, float& a_outZ)"
+88690,0x1410d0b30,0x14112d860,2,"bool BSNavmesh::FindTriangleAtPointAccepted(const NiPoint3* a_point, ITriangleAcceptor* a_visitor, float* a_outZ)"
+88692,0x1410d1020,0x14112dd50,2,"bool BSNavmesh::FindRandomPointNearRetry(const NiPoint3* a_center, float a_radius, void* a_out)"
+88696,0x1410d1b30,0x14112e860,2,"BSNavmeshEdgeExtraInfo* BSNavmesh::GetOrCreateEdgeExtraInfo(std::uint16_t a_triangle, std::uint32_t a_edge)"
+88701,0x1410d2250,0x14112ef80,2,"void BSNavmesh::FindSegmentCrossingTriangleEdge(EdgeCrossingResult* a_out, std::uint16_t a_triangle, std::int32_t a_skipEdge, const NiPoint3* a_segStart, const NiPoint3* a_segEnd)"
+88705,0x1410d2d40,0x14112fa70,2,"bool BSNavmesh::DoesSegmentCrossTriangleEdge2D(std::uint16_t a_triangle, std::uint32_t a_edge, const NiPoint3* a_segStart, const NiPoint3* a_segEnd)"
 88706,0x1410d2e00,0x14112fb30,2,"bool BSNavmesh::AddObstacle(BSNavmeshObstacleData** a_obstacle, BSTArray<void*>* a_outEdges)"
 88707,0x1410d2eb0,0x14112fbe0,2,"bool BSNavmesh::RemoveObstacle(BSNavmeshObstacleData** a_obstacle, BSTArray<void*>* a_outEdges)"
+88708,0x1410d2f60,0x14112fc90,2,"bool BSNavmesh::RemoveObstacleAt(std::uint32_t a_index, void* a_outEdges)"
 88716,0x1410d3770,0x1411304a0,2,"bool BSNavmesh::CloseDoor(BSPathingDoor** a_door, void* a_operation)"
 88717,0x1410d3a40,0x141130770,2,bool BSNavmesh::OpenDoor(std::uint32_t a_doorID)
+88722,0x1410d4000,0x141130d30,2,"std::uint32_t BSNavmesh::CollectTriangleGridCells(std::uint16_t a_triangle, void* a_outCells)"
 88724,0x1410d42a0,0x141130fd0,2,void BSNavmesh::CompactEdgeExtraInfo()
 88778,0x1410d7cf0,0x141134a20,3,void BSNavmeshInfo::SetNavmesh(BSNavmesh* a_navmesh)
-88877,0x1410dc580,0x1411392b0,2,"void BSNavmeshInfoMap::VisitInfosBreadthFirst(BSNavmeshInfo* a_startInfo, BSNavmeshInfoMap::IRecursiveVisitor* a_visitor)"
+88833,0x1410d8d30,0x141135a60,2,void BSCompressedNavmeshBounds::FreeScrapArrays()
+88877,0x1410dc580,0x1411392b0,2,"void BSNavmeshInfoMap::VisitInfosBreadthFirst(BSNavmeshInfo* a_startInfo, IRecursiveVisitor* a_visitor)"
+88878,0x1410dcc70,0x1411399a0,2,"void BSNavmeshInfoMap::CollectInfosWithinRadius(BSNavmeshInfo* a_startInfo, void* a_arg3, float a_radius, BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>* a_out)"
+88932,0x1410dfa20,0x14113c750,2,bool PathingSolutionQueue::PushBack(PathingSolutionEntry* a_entry)
+88933,0x1410dfab0,0x14113c7e0,2,bool PathingSolutionQueue::TryPushBack(PathingSolutionEntry* a_entry)
+88934,0x1410dfb60,0x14113c890,2,bool PathingSolutionQueue::PopFront(PathingSolutionEntry* a_out)
+88935,0x1410dfc60,0x14113c990,2,bool PathingSolutionQueue::TryPopFront(PathingSolutionEntry* a_out)
 88939,0x1410dff00,0x14113cc30,2,void DestroyTaskletGroup(void** a_group)
 88940,0x1410dfff0,0x14113cd20,2,"char Pathing::SolveRequest(void* a_request, void* a_outSolution, bool a_allowBackground)"
 88946,0x1410e05e0,0x14113d310,3,void TaskletGroup::OpenViaHandle(void** a_handle)
@@ -10166,21 +10539,31 @@ id,sse,vr,status,name
 88981,0x1410e28b0,0x14113f5f0,3,void TaskletGroup::BeginAndWait(void* a_group)
 88982,0x1410e2990,0x14113f6d0,3,bool TaskletGroup::End(void* a_group)
 89124,0x1410eb800,0x141148540,2,void BSNavmeshSearch::dtor()
-89188,0x1410eebd0,0x14114b910,2,bool NavmeshSearchRayCache::Init(const BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_navmeshes)
-89189,0x1410eedb0,0x14114baf0,2,"bool NavmeshSearchRayCache::GetTriangleForSlot(std::uint32_t a_slot, BSTSmartPointer<BSNavmesh>& a_outNavmesh, std::uint16_t& a_outTriangle)"
-89190,0x1410eeed0,0x14114bc10,2,"bool NavmeshSearchRayCache::FindFirstReachedTriangle(BSTSmartPointer<BSNavmesh>& a_outNavmesh, std::uint16_t& a_outTriangle)"
+89188,0x1410eebd0,0x14114b910,2,bool BSPathingLOSMap::Init(const BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_navmeshes)
+89189,0x1410eedb0,0x14114baf0,2,"bool BSPathingLOSMap::GetTriangleForSlot(std::uint32_t a_slot, BSTSmartPointer<BSNavmesh>& a_outNavmesh, std::uint16_t& a_outTriangle)"
+89190,0x1410eeed0,0x14114bc10,2,"bool BSPathingLOSMap::FindFirstReachedTriangle(BSTSmartPointer<BSNavmesh>& a_outNavmesh, std::uint16_t& a_outTriangle)"
 89210,0x1410efb20,0x14114c860,3,bool BSVirtualPathingNode::HasActivateDoorAction()
 89222,0x1410effc0,0x14114cd00,2,bool BSPathingNode::HasActivateDoorAction()
+89223,0x1410f0000,0x14114cd40,2,void BSVirtualPathingNode::SetFromDoor(BSPathingDoor** a_door)
+89224,0x1410f00f0,0x14114ce30,2,bool BSPathingNode::GetActionAtNode(MovementMessage** a_out)
 89237,0x1410f0430,0x14114d170,2,bool BSPathBuilder::Build()
+89256,0x1410f40f0,0x141150e30,2,"bool BSPathBuilder::TryFindEdgeGoalLocation(std::uint32_t a_nodeIndex, void* a_edgeRef, void* a_outLocations)"
+89260,0x1410f52b0,0x141151ff0,2,"bool BSPathBuilder::FindClosestBoundaryEdgeLocation(const BSPathingLocation* a_source, const NiPoint3* a_point, BSPathingLocation* a_outLocation, bool a_flag)"
 89364,0x1410fc9e0,0x141159720,3,void ProcessAvoidBoxChecks()
 89365,0x1410fcbf0,0x141159930,3,std::uint64_t CheckAvoidBox()
 89391,0x1410fe270,0x14115afb0,3,void ObstacleBuildQueue::ctor()
 89392,0x1410fe2d0,0x14115b010,3,void ObstacleBuildQueue::dtor()
 89395,0x1410fe4c0,0x14115b200,3,void ObstacleBuildQueue::Process()
 89413,0x1410ff250,0x14115c160,2,bool MovementControllerNPC::AddAgentsAndArbiters(void* a_set)
+89414,0x1410ffc70,0x14115cb80,3,bool MovementControllerNPC::ApplyAgentConfig(MovementAgentConfig* a_config)
 89417,0x141100be0,0x14115db00,2,"bool MovementControllerNPC::GetDirectControlAgent(void* a_arg1, void* a_arg2)"
 89458,0x1411027d0,0x14115f6f0,2,"static std::int32_t MovementControllerAI::AttachAgent(void* a_context, MovementAgent** a_agent)"
 89507,0x141103b40,0x141160a60,2,"MovementMessageWarpToLocation* MovementMessageWarpToLocation::ctor(const BSPathingLocation& a_location, const NiPoint3& a_position)"
+89559,0x141104ae0,0x141161a00,3,void MovementPlayIdleData::dtor()
+89560,0x141104af0,0x141161a10,3,MovementPlayIdleData* MovementPlayIdleData::CopyFrom(MovementPlayIdleData* a_other)
+89562,0x141104c50,0x141161b70,2,"void MovementPlayIdleData::InitFromSelection(float* a_selection, NiPoint3* a_vecA, NiPoint3* a_vecB, NiPoint3* a_vecC, NiPoint3* a_vecD)"
+89563,0x141104d60,0x141161c80,2,"void MovementPlayIdleData::InitType2(float* a_src, NiPoint3* a_vecA, NiPoint3* a_vecB)"
+89564,0x141104dd0,0x141161cf0,2,"void MovementPlayIdleData::InitType3(void* a_clip, NiPoint3* a_vecA, NiPoint3* a_vecB)"
 89642,0x1411079a0,0x1411648c0,2,void MovementPostUpdateArbiter::RegisterWithController(IMovementControllerRegisterInterface& a_interface)
 89643,0x1411079d0,0x1411648f0,2,void MovementPostUpdateArbiter::UnregisterWithController()
 89644,0x141107a10,0x141164930,2,void MovementPostUpdateArbiter::Init(BSPathingStreamRead&)
@@ -10198,6 +10581,8 @@ id,sse,vr,status,name
 89706,0x141109650,0x141166570,2,void MovementAgentActorAvoider::Init(BSPathingStreamRead&)
 89721,0x14110a120,0x141167040,2,void MovementAgentActorAvoider::SaveGame(BSPathingStreamWrite&)
 89722,0x14110a1b0,0x1411670d0,2,void MovementAgentActorAvoider::LoadGame(BSPathingStreamRead&)
+89723,0x14110a260,0x141167180,2,void MovementAgentActorAvoider::FindActorsToAvoid(float a_delta)
+89724,0x14110a730,0x141167650,2,bool MovementAgentActorAvoider::IsActorNearPath(void* a_actorInfo)
 89766,0x14110b720,0x141168640,2,void MovementAgent::SaveGame(PathingStreamSaveGame* a_stream)
 89767,0x14110b730,0x141168650,2,void MovementAgent::LoadGame(PathingStreamLoadGame* a_stream)
 89790,0x14110c000,0x141168f20,2,void MovementArbiter::SaveGame(PathingStreamSaveGame* a_stream)
@@ -10232,6 +10617,8 @@ id,sse,vr,status,name
 89925,0x14110fdf0,0x14116cd40,3,void MovementPlannerArbiter::SaveGame(PathingStreamSaveGame* a_stream)
 89926,0x14110fe10,0x14116cd60,3,void MovementPlannerArbiter::LoadGame(PathingStreamLoadGame* a_stream)
 89933,0x141111490,0x14116e3e0,2,IPipelineStageInterface* MovementPlannerAgent::GetPipelineStageInterface(const BSFixedString&)
+89961,0x141111cb0,0x14116ec00,2,"void ActorState::CalculateTranslationLimits(IMovementParameters* a_params, IMovementInterface* a_interface, NiPoint3* a_targetDirection, float* a_outAcceleration, float* a_outDeceleration, float* a_outLimit)"
+89962,0x141111e40,0x14116ed90,2,"void ActorState::CalculateRotationLimits(IMovementParameters* a_params, IMovementInterface* a_interface, NiPoint3* a_targetDirection, float* a_outLimitA, float* a_outLimitB)"
 89985,0x141112740,0x14116f690,2,void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(PathingStreamSaveGame* a_stream)
 89986,0x141112760,0x14116f6b0,2,void MovementPathManagerAgentLoadedAreaMonitor::LoadGame(PathingStreamLoadGame* a_stream)
 89997,0x141112bb0,0x14116fb00,2,IPipelineStageInterface* MovementAgentPathFollowerFlight::GetPipelineStageInterface(const BSFixedString& a_arg1)
@@ -10282,7 +10669,26 @@ id,sse,vr,status,name
 90369,0x14111d9f0,0x14117a8c0,2,float MovementStateFollowPath::DoGetMovementSpeed()
 90370,0x14111dbe0,0x14117aab0,2,float MovementStateFollowPath::DoGetRotationSpeed()
 90424,0x14111fc90,0x14117cb60,2,"MovementMessagePathComplete* MovementMessagePathComplete::MovementMessagePathComplete(void* a_request, void* a_solution)"
+90480,0x141121720,0x14117e5f0,2,void BSPathSmootherPOVSearch::ReleaseSearchState()
+90481,0x141121830,0x14117e700,2,void BSPathSmootherPOVSearch::CreateStartNode()
+90482,0x141121930,0x14117e800,2,void BSPathSmootherPOVSearch::BuildPortalVertexNodes()
+90483,0x1411221f0,0x14117f0c0,2,"void BSPathSmootherPOVSearch::AddPortalCornerNode(void* a_portals, std::uint32_t a_index, bool a_isRight)"
+90484,0x1411226d0,0x14117f5a0,2,void BSPathSmootherPOVSearch::AddRequestObstacleCircleNodes()
+90485,0x141122cf0,0x14117fbc0,2,void BSPathSmootherPOVSearch::AddNavmeshObstacleCircleNodes()
+90486,0x141123090,0x14117ff60,2,void BSPathSmootherPOVSearch::CreateGoalNode()
+90487,0x141123190,0x141180060,2,void BSPathSmootherPOVSearch::AddStartGoalEdgeLinkNodes()
+90488,0x141123ed0,0x141180da0,2,"void BSPathSmootherPOVSearch::EmitSmoothedPath(void* a_edgeRefs, void* a_segments)"
+90489,0x141124050,0x141180f20,2,bool BSPathSmootherPOVSearch::CollectEdgesInsideObstacleCircles()
+90490,0x1411243a0,0x141181270,2,"bool BSPathSmootherPOVSearch::TryAddArcLink(const void* a_node, void* a_arg3, void* a_arg4)"
+90492,0x141124b60,0x141181a30,2,"bool BSPathSmootherPOVSearch::EvaluateSegmentObstaclePenalty(const std::int32_t* a_nodeA, const std::int32_t* a_nodeB, const NiPoint3* a_p0, const NiPoint3* a_p1, float* a_outPenalty)"
+90502,0x141125b70,0x141182a40,2,"void BSPathSmootherPOVSearch::ExtractPathFromGoalNode(void* a_goalNode, void* a_outEdges, void* a_outPoints)"
+90558,0x141128460,0x141185330,2,"std::uint32_t BSPathingSearchRayCast::Initialize(const void* a_request, std::uint32_t* a_outValue)"
+90559,0x141128940,0x141185810,2,void BSPathingSearchRayCast::PrepareHavokWorldQuery()
+90561,0x141128ba0,0x141185a70,2,bool BSPathingSearchRayCast::CreateHavokRayQuery()
+90563,0x141128e30,0x141185d00,2,"bool BSPathingSearchRayCast::CastSegmentInSteps(const NiPoint3* a_start, const NiPoint3* a_end)"
+90564,0x141129020,0x141185ef0,2,"bool BSPathingSearchRayCast::CastSegmentStep(const NiPoint3* a_start, const NiPoint3* a_end, NiPoint3* a_outHitPos)"
 90581,0x141129ba0,0x141186a70,2,"bool PushBackEdgeLocationWithHeight(void* a_array, const BSNavmeshEdgeLocation* a_location)"
+90623,0x14112c840,0x141189710,2,"void PathFollowerTurnTarget::GetFacingAngles(NiPoint3* a_position, float* a_current, float a_zOffset, float* a_outFacing)"
 90704,0x14112f3e0,0x14118c2b0,2,"std::int32_t VelocityObstacle::ObstaclePolygon::IntersectSegment(const NiPoint3& a_start, const NiPoint3& a_end, bool a_arg3, float& a_outT)"
 90766,0x141133760,0x141190630,2,"bool RestoreNavmeshFromObstacleUndoData(void* a_context, BSNavmesh* a_navmesh, void* a_undoData, void* a_arg4)"
 90938,0x14113df60,0x1411983b0,2,void EnsureMemoryHeap()
