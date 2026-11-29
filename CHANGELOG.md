@@ -1,3 +1,10 @@
+# [0.312.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.311.0...v0.312.0) (2026-11-29)
+
+
+### Features
+
+* **actor:** add actor and movement ids ([#379](https://github.com/alandtse/skyrim_vr_address_library/issues/379)) ([828fc9e](https://github.com/alandtse/skyrim_vr_address_library/commit/828fc9e9f84d16d84d0e42659ca8bae33905e8a7))
+
 # [0.311.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.310.0...v0.311.0) (2026-11-29)
 
 
