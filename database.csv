@@ -7272,8 +7272,10 @@ id,sse,vr,status,name
 57850,0x1409f6360,0x140a30eb0,2,hkbFootIkDriver::doFootIk
 57879,0x1409fb970,0x140a364c0,2,"void hkbCharacter::GetNearbyCharacters(float maxDistance, hkArray<hkbCharacter*>& characters)"
 57882,0x1409fbb70,0x140a366c0,2,hkbCharacter::deactivate
+57883,0x1409fbc40,0x140a36790,2,hkbCharacter::handleEvent
 57885,0x1409fbd60,0x140a368b0,2,hkbCharacter::getPoseLocal
 57886,0x1409fbda0,0x140a368f0,4,hkbAnimationBindingSet hkbCharacter::GetAnimationBindingSet_1409FBDA0 (hkbCharacter * a_this)
+57889,0x1409fbf40,0x140a36a90,2,hkbCharacter::setPoseLocal
 57892,0x1409fc0c0,0x140a36c10,2,hkbCharacter::allocatePoseLocal
 57893,0x1409fc150,0x140a36ca0,2,hkbCharacter::freePoseLocal
 57938,0x1409ffa90,0x140a3a5e0,4,"void hkbGenerator::activateAndSyncVariableBindings (hkbGenerator * a_this, hkbContext * a_context, bool a_activate)"
@@ -7389,7 +7391,9 @@ id,sse,vr,status,name
 59346,0x140a43300,0x140a7dcb0,4,"void hkbVariableBindingSetUtils::updateBindingInt16 (void * a_evalContext, void * a_binding, unsigned int * a_variableValue, int a_variableIndex, void * a_memberPtr, bool a_isPrimaryBinding, bool a_hasRange, bool a_activate)"
 59347,0x140a43460,0x140a7de10,4,"void hkbVariableBindingSetUtils::updateBindingInt32 (void * a_evalContext, void * a_binding, void * a_variableValue, int a_variableIndex, void * a_memberPtr, bool a_isPrimaryBinding, bool a_hasRange, bool a_activate)"
 59348,0x140a435a0,0x140a7df50,4,"void hkbVariableBindingSetUtils::updateBindingReal (void * a_evalContext, void * a_binding, void * a_variableValue, int a_variableIndex, void * a_memberPtr, bool a_isPrimaryBinding, bool a_hasRange, bool a_activate)"
+59376,0x140a4afe0,0x140a85990,2,hkbAttributeModifier::modify
 59390,0x140a4bc10,0x140a865c0,2,hkLocalFrameCollector* hkLocalFrameCollector::dtor_deleting(std::uint32_t a_flags)
+59395,0x140a4c450,0x140a86e00,2,hkbPoweredRagdollControlsModifier::modify
 59405,0x140a4dfa0,0x140a88950,4,hkbBehaviorGraph::doUpdateActiveNodes
 59582,0x140a58490,0x140a92e90,2,float hkpShape::GetMaximumProjection(const hkVector4& a_direction)
 59587,0x140a58720,0x140a93120,2,"void hkpPhantomCallbackShape::CastRayWithCollectorImpl(const hkpShapeRayCastInput& a_input, const hkpCdBody& a_cdBody, hkpRayHitCollector& a_collector)"
@@ -7569,9 +7573,12 @@ id,sse,vr,status,name
 60558,0x140a7c0a0,0x140ab6aa0,4,"void hkpWorld::getPenetrations(const hkpCollidable* a_collidable, const hkpCollisionInput& a_input, void* a_collector)"
 60561,0x140a7c390,0x140ab6d90,2,hkpWorld::shiftBroadPhase
 60562,0x140a7c7f0,0x140ab71f0,2,hkpWorld::stepDeltaTime
+60563,0x140a7c890,0x140ab7290,2,hkpWorld::integrate
+60564,0x140a7c8e0,0x140ab72e0,2,hkpWorld::collide
 60565,0x140a7c920,0x140ab7320,2,hkpWorld::advanceTime
 60566,0x140a7c960,0x140ab7360,2,hkpWorld::setFrameTimeMarker
 60567,0x140a7c970,0x140ab7370,2,hkpWorld::isSimulationAtMarker
+60568,0x140a7c980,0x140ab7380,2,hkpWorld::isSimulationAtPsi
 60569,0x140a7c990,0x140ab7390,2,"std::int32_t hkpWorld::StepMultithreaded(hkJobQueue* a_jobQueue, hkJobThreadPool* a_threadPool, float a_deltaTime)"
 60570,0x140a7ca00,0x140ab7400,2,"std::int32_t hkpWorld::InitMtStep(hkJobQueue* a_jobQueue, float a_deltaTime)"
 60571,0x140a7ca60,0x140ab7460,2,"std::int32_t hkpWorld::FinishMtStep(hkJobQueue* a_jobQueue, hkJobThreadPool* a_threadPool)"
@@ -7759,6 +7766,7 @@ id,sse,vr,status,name
 61253,0x140a9edc0,0x140ad97c0,2,"std::uint16_t hkpSimpleConstraintContactMgr::AddContactPointImpl(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpProcessCollisionInput& a_input, hkpProcessCollisionOutput& a_output, const hkpGskCache* a_contactCache, hkContactPoint& a_cp)"
 61255,0x140a9f140,0x140ad9b40,2,"void hkpSimpleConstraintContactMgr::RemoveContactPointImpl(std::uint16_t a_cpId, hkpConstraintOwner& a_constraintOwner)"
 61258,0x140a9f560,0x140ad9f60,2,"void hkpSimpleConstraintContactMgr::RemoveToiImpl(hkpConstraintOwner& a_constraintOwner, hkpContactPointProperties& a_properties)"
+61259,0x140a9f5f0,0x140ad9ff0,2,hkpSimpleConstraintContactMgr::FireCallbacksForEarliestToi
 61261,0x140a9f740,0x140ada140,2,void hkpSimpleConstraintContactMgr::GetAllContactPointIds(hkArray<std::uint16_t>& a_contactPointIds)
 61266,0x140a9f7b0,0x140ada1b0,2,"void hkpSimpleConstraintContactMgr::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 61274,0x140a9fba0,0x140ada5a0,2,void hkpSimpleConstraintContactMgr::Cleanup()
@@ -10423,6 +10431,7 @@ id,sse,vr,status,name
 79089,0x140e61470,0x140ebd6c0,2,void hkpDeferredConstraintOwner::AddConstraintToCriticalLockedIsland(hkpConstraintInstance* a_constraint)
 79090,0x140e61480,0x140ebd6d0,2,void hkpDeferredConstraintOwner::RemoveConstraintFromCriticalLockedIsland(hkpConstraintInstance* a_constraint)
 79091,0x140e61490,0x140ebd6e0,2,"static std::int32_t hkpJobQueueUtils::ProcessNarrowPhasePostCollideJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79102,0x140e62960,0x140ebebb0,2,hkGeometryUtils::removeDuplicateTriangles
 79339,0x140e7b7f0,0x140ed7a40,2,"float hkCpuWorldRayCastCollector::AddBroadPhaseHandle(const hkpBroadPhaseHandle* a_broadphaseHandle, std::int32_t a_castIndex)"
 79359,0x140e7d290,0x140ed94e0,2,"const hkpShape* hkpSimpleMeshShape::GetChildShape(hkpShapeKey a_key, hkpShapeBuffer& a_buffer)"
 79361,0x140e7d380,0x140ed95d0,2,void hkpSimpleMeshShape::InitWeldingInfo(hkpWeldingUtility::WeldingType a_weldingType)
@@ -20285,6 +20294,7 @@ id,sse,vr,status,name
 530108,0x14082c3a0,0x1408576f0,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorDrinkPotion>::Validate(CombatBehaviorTreeNode* a_node)
 530407,0x140a8eb70,0x140ac9570,2,hkpSimulation::setFrameTimeMarker
 530408,0x140a8eb90,0x140ac9590,2,hkpSimulation::isSimulationAtMarker
+530409,0x140a8ebb0,0x140ac95b0,2,hkpSimulation::isSimulationAtPsi
 530542,0x140c032c0,0x140c3e140,2,"void* ScrapHeap::AllocateAlignImpl(std::size_t a_size, std::uint32_t a_alignment)"
 530549,0x140c0f680,0x140c4a4b0,2,"void* AbstractHeap::AllocateAlignImpl(std::size_t a_size, std::uint32_t a_alignment)"
 530687,0x140d40600,0x140d89590,3,"void CopyPlanesRebased(NiFrustumPlanes* a_src, NiFrustumPlanes* a_dest, NiPoint3* a_origin)"
