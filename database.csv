@@ -7224,6 +7224,9 @@ id,sse,vr,status,name
 56763,0x1409ca770,0x140a052c0,4,sub_1409CA770
 56801,0x1409cb860,0x140a063b0,4,"hkStringPtr * ctor_1409cb860 (undefined8 a_this, char * a_data)"
 56806,0x1409cba10,0x140a06560,4,"hkStringPtr::hkStringPtr(std::string_view a_data, const std::uint32_t a_mask, const bool a_mark)"
+56927,0x1409ce7b0,0x140a09300,2,"void* hkMemoryAllocator::BufRealloc(void* a_ptrOld, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
+56928,0x1409ce830,0x140a09380,2,"void hkMemoryAllocator::BlockAllocBatch(void** a_ptrsOut, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
+56929,0x1409ce8a0,0x140a093f0,2,"void hkMemoryAllocator::BlockFreeBatch(void** a_ptrsIn, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
 56989,0x1409d0cf0,0x140a0b840,2,"void hkBufferedStreamWriter::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 57085,0x1409d3490,0x140a0dfe0,2,"void hkOstream::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 57321,0x1409da9c0,0x140a15510,2,"void hkArrayStreamWriter::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
@@ -7267,7 +7270,9 @@ id,sse,vr,status,name
 58855,0x140a25910,0x140a602c0,2,void hkbBlenderGenerator::Activate(hkbContext* a_context)
 58856,0x140a259f0,0x140a603a0,2,"void hkbBlenderGenerator::Update(const hkbContext& a_context, float a_timestep)"
 58857,0x140a25b60,0x140a60510,2,void hkbBlenderGenerator::Deactivate(hkbContext* a_context)
+58864,0x140a25eb0,0x140a60860,2,"void hkbBlenderGenerator::UpdateSync(const hkbContext& a_context, void* a_nodeInfo)"
 58879,0x140a27540,0x140a61ef0,2,void hkbManualSelectorGenerator::Activate(hkbContext* a_context)
+58900,0x140a27da0,0x140a62750,2,"void hkbModifierGenerator::Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset)"
 58909,0x140a28390,0x140a62d40,2,void hkbPoseMatchingGenerator::Activate(hkbContext* a_context)
 58910,0x140a28900,0x140a632b0,2,"void hkbPoseMatchingGenerator::Update(hkbContext* a_context, float a_timestep)"
 58911,0x140a28940,0x140a632f0,2,"void hkbPoseMatchingGenerator::handleEvent(const hkbContext& a_context, const hkbEvent a_e)"
@@ -7358,6 +7363,7 @@ id,sse,vr,status,name
 59609,0x140a58d50,0x140a93750,2,const hkpSphere* hkpBoxShape::GetCollisionSpheresImpl(hkSphere* a_sphereBuffer)
 59611,0x140a58e20,0x140a93820,2,"hkBool hkpBoxShape::CastRayImpl(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output)"
 59613,0x140a590f0,0x140a93af0,2,"void hkpBoxShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
+59620,0x140a592e0,0x140a93ce0,2,float hkpConvexShape::GetMaximumProjection(const hkVector4& a_direction)
 59653,0x140a5be20,0x140a96820,4,"void hkpClosestRayHitCollector::AddRayHit(const hkpCdBody& a_body, const hkpShapeRayCastCollectorOutput& a_hitInfo)"
 59656,0x140a5c030,0x140a96a30,2,"void hkpPlaneShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 59657,0x140a5c050,0x140a96a50,2,"hkBool hkpPlaneShape::CastRayImpl(hkpShapeRayCastInput* a_input, hkpShapeRayCastOutput* a_output)"
@@ -7664,6 +7670,7 @@ id,sse,vr,status,name
 61836,0x140ac7d80,0x140b02780,2,"hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const hkpCollidable& a_collidableA, const hkpCollidable& a_collidableB)"
 61840,0x140ac7ef0,0x140b028f0,2,"hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const hkpWorldRayCastInput& a_input, const hkpCollidable& a_collidable)"
 61874,0x140ac93f0,0x140b03df0,3,void hkpGravityGun::FindTargetBody()
+61995,0x140ad0f00,0x140b0b900,2,"void BGSGamebryoSequenceGenerator::Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset)"
 61996,0x140ad1040,0x140b0ba40,2,void BGSGamebryoSequenceGenerator::Activate(const hkbContext& a_context)
 61997,0x140ad1060,0x140b0ba60,2,"void BGSGamebryoSequenceGenerator::Update(const hkbContext& a_context, float a_timestep)"
 61998,0x140ad1340,0x140b0bd40,2,void BGSGamebryoSequenceGenerator::Deactivate(hkbContext* a_context)
@@ -7681,6 +7688,8 @@ id,sse,vr,status,name
 62209,0x140ad62b0,0x140b106d0,2,void BSOffsetAnimationGenerator::Activate(hkbContext* a_context)
 62210,0x140ad6350,0x140b10770,2,void BSOffsetAnimationGenerator::Deactivate(hkbContext* a_context)
 62215,0x140ad6580,0x140b109a0,2,"void BSOffsetAnimationGenerator::Update(const hkbContext& a_context, float a_timestep)"
+62216,0x140ad6690,0x140b10ab0,2,"void BSOffsetAnimationGenerator::Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset)"
+62232,0x140ad7180,0x140b115b0,2,"void BSiStateTaggingGenerator::Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset)"
 62247,0x140ad7e60,0x140b12290,2,"void BSDecomposeVectorModifier::Update(const hkbContext& a_context, float a_timestep)"
 62252,0x140ad8100,0x140b12530,2,void BSDirectAtModifier::Activate(const hkbContext& a_context)
 62253,0x140ad8120,0x140b12550,2,void BSDirectAtModifier::Deactivate(const hkbContext& a_context)
@@ -7825,6 +7834,7 @@ id,sse,vr,status,name
 65383,0x140b9b560,0x140bd6410,2,"void hkTempDetectAllocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
 65384,0x140b9b5d0,0x140bd6480,2,void* hkTempDetectAllocator::BufAlloc(std::int32_t& a_reqNumBytesInOut)
 65385,0x140b9b630,0x140bd64e0,2,"void hkTempDetectAllocator::BufFree(void* a_ptr, std::int32_t a_numBytes)"
+65386,0x140b9b6a0,0x140bd6550,2,"void* hkTempDetectAllocator::BufRealloc(void* a_ptrOld, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
 65443,0x140b9d2a0,0x140bd8140,2,"const hkpShape* hkpFastMeshShape::GetChildShape(hkpShapeKey a_key, hkpShapeBuffer& a_buffer)"
 65508,0x140ba18c0,0x140bdc760,2,"void hkpBvTreeAgent::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 65539,0x140ba35a0,0x140bde440,2,"void hkpBvTreeStreamAgent::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
@@ -7832,6 +7842,8 @@ id,sse,vr,status,name
 65765,0x140baf2c0,0x140bea160,2,"void hkpListAgent::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 65792,0x140bb0720,0x140beb5c0,2,"void hkpConvexListAgent::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 66206,0x140be3ea0,0x140c1ed40,2,"void hkPackfileData::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
+66288,0x140be7890,0x140c22740,2,void hkpSymmetricAgentFlipCollector::AddCdPoint(const hkpCdPoint& a_point)
+66289,0x140be7900,0x140c227b0,2,void hkpSymmetricAgentFlipCastCollector::AddCdPoint(const hkpCdPoint& a_point)
 66355,0x140bed530,0x140c283e0,4,RE::BSSoundHandle::Play
 66356,0x140bed570,0x140c28420,3,RE::BSSoundHandle::Play3d
 66357,0x140bed5c0,0x140c28470,3,RE::BSSoundHandle::Pause
@@ -9988,6 +10000,8 @@ id,sse,vr,status,name
 77423,0x140df72e0,0x140e4c2e0,2,NiObject* bhkHingeConstraint::CreateClone(NiCloningProcess& a_cloning)
 77446,0x140df8690,0x140e4d690,4,"void hkpAllRayHitCollector::AddRayHit(const hkpCdBody& a_body, const hkpShapeRayCastCollectorOutput& a_hitInfo)"
 77470,0x140df9140,0x140e4e140,4,"bhkMemorySystem * ctor_140df9140 (bhkMemorySystem * param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4)"
+77474,0x140df93b0,0x140e4e3b0,2,"void bhkMemorySystem::ThreadInit(hkMemoryRouter& a_router, const char* a_name, Flags a_flags)"
+77475,0x140df9450,0x140e4e450,2,"void bhkMemorySystem::ThreadQuit(hkMemoryRouter& a_router, Flags a_flags)"
 77489,0x140df96a0,0x140e4e6a0,2,void* bhkLifoAllocator::BlockAlloc(std::int32_t a_numBytes)
 77490,0x140df96f0,0x140e4e6f0,2,"void bhkLifoAllocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
 77542,0x140dfdcc0,0x140e52cc0,2,void bhkCompressedMeshShapeData::LoadBinary(NiStream& a_stream)
@@ -10117,15 +10131,20 @@ id,sse,vr,status,name
 78620,0x140e35e30,0x140e92080,2,void* hkSolverAllocator::BlockAlloc(std::int32_t a_numBytes)
 78621,0x140e35e70,0x140e920c0,2,"void hkSolverAllocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
 78622,0x140e35e90,0x140e920e0,2,void* hkSolverAllocator::BufAlloc(std::int32_t& a_reqNumBytesInOut)
+78623,0x140e35ea0,0x140e920f0,2,"void hkSolverAllocator::BufFree(void* a_ptr, std::int32_t a_numBytes)"
 78624,0x140e360f0,0x140e92340,2,void hkSolverAllocator::GetMemoryStatistics(hkMemoryAllocator::MemoryStatistics& a_usage)
 78625,0x140e36130,0x140e92380,2,void hkSolverAllocator::ResetPeakMemoryStatistics()
 78626,0x140e36150,0x140e923a0,2,"void* hkSolverAllocator::Allocate(std::int32_t& a_numBytesInOut, bool a_exactSize)"
 78628,0x140e36310,0x140e92560,2,"std::int32_t hkSolverAllocator::GetAllocatedSize(const void* a_obj, std::int32_t a_numBytes)"
+78633,0x140e36450,0x140e926a0,2,"void* hkThreadMemory::BufRealloc(void* a_ptrOld, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
+78634,0x140e364d0,0x140e92720,2,"void hkThreadMemory::BlockAllocBatch(void** a_ptrsOut, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
+78635,0x140e36570,0x140e927c0,2,"void hkThreadMemory::BlockFreeBatch(void** a_ptrsIn, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
 78636,0x140e36610,0x140e92860,2,hkThreadMemory* hkThreadMemory::Ctor()
 78641,0x140e367c0,0x140e92a10,2,void hkThreadMemory::GetMemoryStatistics(MemoryStatistics& a_usage)
 78651,0x140e370b0,0x140e93300,2,void* bhkThreadMemorySource::BufAlloc(std::int32_t& a_reqNumBytesInOut)
 78653,0x140e37260,0x140e934b0,2,"void* bhkThreadMemorySource::BufRealloc(void* a_ptrOld, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
 78655,0x140e375c0,0x140e93810,2,"void bhkThreadMemorySource::BlockFreeBatch(void** a_ptrsIn, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
+78657,0x140e37700,0x140e93950,2,"std::int32_t bhkThreadMemorySource::GetAllocatedSize(const void* a_obj, std::int32_t a_numBytes)"
 78659,0x140e37830,0x140e93a80,2,const char* bhkThreadMemorySource::GetName()
 78660,0x140e37840,0x140e93a90,2,std::uint32_t bhkThreadMemorySource::GetPageSize()
 78665,0x140e37a30,0x140e93c80,2,bool bhkThreadMemorySource::PointerInHeap(const void* a_pointer)
