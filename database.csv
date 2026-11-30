@@ -1789,12 +1789,24 @@ id,sse,vr,status,name
 25083,0x140393780,0x1403a3000,4,TESTopicInfo::TESResponseList* TESTopicInfo::GetResponseList(TESResponseList* a_list)
 25116,0x140394da0,0x1403a4620,2,"const char* ConcreteFormFactory<TESTopicInfo,76>::GetFormName()"
 25154,0x140396a80,0x1403a6300,4,void BGSAcousticSpaceListener::EntityRemovedCallback(hkpEntity* a_entity)
-25155,0x140396b00,0x1403a6380,3,BGSAcousticSpaceListener::Unk_07
+25155,0x140396b00,0x1403a6380,3,bool BGSAcousticSpaceListener::ContactPointAddedCallback(hkpRootCdPoint& a_point)
+25180,0x140397b50,0x1403a73d0,2,"TargetEntry* ZoneEntry::AddTarget(const ObjectRefHandle& a_target, hkpCollidable* a_collidable, std::uint32_t a_flags, bool& a_isNew)"
+25181,0x140397c50,0x1403a74d0,2,"TrapTargetEntry* TrapEntry::AddTrapTarget(const ObjectRefHandle& a_target, hkpCollidable* a_collidable, std::uint32_t a_flags, bool& a_isNew)"
+25185,0x140397e90,0x1403a7710,2,void BGSZoneTargetListener::RemoveTarget(const ObjectRefHandle& a_target)
+25187,0x140398000,0x1403a7880,2,"ZoneEntry* TESTrapListener::AddContact(hkpRootCdPoint* a_point, const ObjectRefHandle& a_zone, const ObjectRefHandle& a_target, std::uint32_t a_flags, bool a_isTrapHit)"
+25188,0x1403982b0,0x1403a7b30,2,"ZoneEntry* BGSZoneTargetListener::RemoveTargetByCollidable(hkpCollidable* a_zoneCollidable, const ObjectRefHandle& a_target)"
+25189,0x140398300,0x1403a7b80,2,"void BGSZoneTargetListener::AddZone(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable)"
+25190,0x140398350,0x1403a7bd0,2,void BGSZoneTargetListener::RemoveZoneEntry(ZoneEntry* a_zone)
+25191,0x1403983b0,0x1403a7c30,2,"void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* a_zone, const ObjectRefHandle& a_target)"
+25199,0x140398720,0x1403a7fa0,2,"TargetEntry* BGSZoneTargetListener::CreateTargetEntry(const ObjectRefHandle& a_target, hkpCollidable* a_collidable)"
+25200,0x1403987c0,0x1403a8040,2,"ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable)"
+25202,0x140398860,0x1403a80e0,2,void ZoneEntry::RemoveTarget(const ObjectRefHandle& a_target)
 25205,0x140398900,0x1403a8180,2,NiObject* bhkCartTether::CreateClone(NiCloningProcess& a_cloning)
 25262,0x14039b080,0x1403aa900,4,"bool CellMopp::BuildLandCollision(CellMopp* a_mopp, const LandCollisionDesc* a_desc)"
 25270,0x14039bb90,0x1403ab410,2,void CellMopp::HeightFieldWeldingTasklet::Process()
 25296,0x14039c690,0x1403abf10,2,void FOCollisionListener::ContactPointCallback(const hkpContactPointEvent&)
 25328,0x14039dbd0,0x1403ad450,2,void FOIslandActivationListener::EntityAddedCallback(hkpEntity* a_entity)
+25336,0x14039e180,0x1403ada00,2,void ApplyHavokStartupSettings()
 25415,0x1403a0830,0x1403b03a0,4,void LoadedAreaBound::SetCurrentCell(RE::TESObjectCELL* a_cell)
 25416,0x1403a13d0,0x1403b0f40,4,void LoadedAreaBound::Clear()
 25449,0x1403a4180,0x1403b3cf0,2,void RagdollFurnitureListener::ContactPointCallback(hkpContactPointEvent* a_arg1)
@@ -1807,6 +1819,10 @@ id,sse,vr,status,name
 25482,0x1403a6140,0x1403b5cb0,3,bhkCollisionObject* NiAVObject::GetCollisionObject()
 25483,0x1403a6170,0x1403b5ce0,4,"void PushTemporaryMass(bhkRigidBody* a_body, float a_mass)"
 25484,0x1403a61f0,0x1403b5d60,4,void PopTemporaryMass(bhkRigidBody* a_body)
+25491,0x1403a6560,0x1403b60d0,2,void TrapEntry::Update(bool& a_expired)
+25492,0x1403a65b0,0x1403b6120,2,"void TrapTargetEntry::Update(ZoneEntry* a_zone, bool& a_expired)"
+25493,0x1403a67e0,0x1403b6350,2,"void TrapTargetEntry::OnContact(ZoneEntry* a_zone, bool a_isNew)"
+25496,0x1403a6d20,0x1403b6890,2,"void TriggerEntry::Update(float a_delta, bool& a_expired, bool a_unk)"
 25513,0x1403a7ea0,0x1403b7a10,2,void TESTrapListener::Update(float a_delta)
 25517,0x1403a8050,0x1403b7bc0,2,void TESTrapListener::EntityDeletedCallback(hkpEntity* a_entity)
 25518,0x1403a8060,0x1403b7bd0,2,void TESTrapListener::EntityRemovedCallback(hkpEntity* a_entity)
@@ -1814,6 +1830,7 @@ id,sse,vr,status,name
 25521,0x1403a8130,0x1403b7ca0,2,void TESTrapListener::PhantomRemovedCallback(hkpPhantom* a_phantom)
 25523,0x1403a82b0,0x1403b7e20,2,bool TESTrapListener::ContactPointAddedCallback(hkpRootCdPoint* a_point)
 25524,0x1403a8390,0x1403b7f00,2,bool TESTrapListener::ContactPointRemovedCallback(hkpRootCdPoint* a_point)
+25558,0x1403a9090,0x1403b8c00,2,"ZoneEntry* TESTrapListener::CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable)"
 25584,0x1403aa020,0x1403b9b90,2,void hkpPhantomListener::PhantomShapeSetCallback(hkpPhantom* a_phantom)
 25591,0x1403aa4b0,0x1403BA0C0,3,"CrossHairPickData::Pick(CrossHairPickData *a1, bhkWorld *hkWorld, NiPoint3 *sourcePoint, NiPoint3 *sourceRotation)"
 25610,0x1403ac2d0,0x1403bbfa0,2,"void Clouds::Update(Sky* a_sky, float a_arg2)"
@@ -7201,6 +7218,7 @@ id,sse,vr,status,name
 56631,0x1409c7140,0x140a01c90,4,"void* hkLifoAllocator::BufRealloc(void* a_old, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
 56632,0x1409c7220,0x140a01d70,2,void* hkLifoAllocator::allocateFromNewSlab(std::int32_t a_numBytes)
 56639,0x1409c7750,0x140a022a0,2,void hkLifoAllocator::GetMemoryStatistics(MemoryStatistics& a_usage)
+56645,0x1409c7970,0x140a024c0,2,hkMemoryRouter* hkMemoryRouter::Ctor()
 56653,0x1409c7b10,0x140a02660,2,void* hkContainerTempAllocator::Allocator::BlockAlloc(std::int32_t a_numBytes)
 56654,0x1409c7b40,0x140a02690,2,"void hkContainerTempAllocator::Allocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
 56763,0x1409ca770,0x140a052c0,4,sub_1409CA770
@@ -7473,6 +7491,9 @@ id,sse,vr,status,name
 60552,0x140a7b120,0x140ab5b20,4,"void hkpWorld::castRay(const hkpWorldRayCastInput& a_input, hkpRayHitCollector& a_collector)"
 60554,0x140a7b4c0,0x140ab5ec0,4,"inline void hkpWorld::LinearCast(const hkpCollidable* a_colA, const hkpLinearCastInput& a_input, hkpCdPointCollector& a_castCollector, hkpCdPointCollector* a_startCollector = nullptr)"
 60558,0x140a7c0a0,0x140ab6aa0,4,"void hkpWorld::getPenetrations(const hkpCollidable* a_collidable, const hkpCollisionInput& a_input, void* a_collector)"
+60569,0x140a7c990,0x140ab7390,2,"std::int32_t hkpWorld::StepMultithreaded(hkJobQueue* a_jobQueue, hkJobThreadPool* a_threadPool, float a_deltaTime)"
+60570,0x140a7ca00,0x140ab7400,2,"std::int32_t hkpWorld::InitMtStep(hkJobQueue* a_jobQueue, float a_deltaTime)"
+60571,0x140a7ca60,0x140ab7460,2,"std::int32_t hkpWorld::FinishMtStep(hkJobQueue* a_jobQueue, hkJobThreadPool* a_threadPool)"
 60609,0x140a7e8c0,0x140ab92c0,2,"std::uint16_t hkpNullContactMgr::AddContactPointImpl(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpProcessCollisionInput& a_input, hkpProcessCollisionOutput& a_output, const hkpGskCache* a_contactCache, hkContactPoint& a_cp)"
 60611,0x140a7e8e0,0x140ab92e0,2,"void hkpContactMgrFactory::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 60612,0x140a7e910,0x140ab9310,2,void hkpContactMgr::Cleanup()
@@ -7609,6 +7630,7 @@ id,sse,vr,status,name
 61300,0x140aa0710,0x140adb110,2,void hkpReportContactMgr::Cleanup()
 61336,0x140aa2c90,0x140add690,2,void hkpEndOfStepCallbackUtil::PostSimulationCallback(hkpWorld* a_world)
 61388,0x140aa8740,0x140ae3140,3,"void hkpResponseModifier::SetInvMassScalingForContact(hkpDynamicsContactMgr* a_mgr, hkpRigidBody* a_body, hkpConstraintOwner& a_constraintOwner, const hkVector4& a_factor)"
+61420,0x140aaa3d0,0x140ae4dd0,2,"static std::int32_t hkpConstraintSolverSetup::Solve(hkStepInfo* a_stepInfo, hkpSolverInfo* a_solverInfo, hkpConstraintQueryIn* a_in, hkpSimulationIsland* a_island, void* a_buffer, std::int32_t a_bufferSize, hkpEntity** a_entities, std::int32_t a_numEntities)"
 61470,0x140aae900,0x140ae9300,2,"void hkpSimpleContactConstraintData::GetRuntimeInfo(bool a_wantRuntime, hkpConstraintData::RuntimeInfo& a_infoOut)"
 61474,0x140aaea40,0x140ae9440,2,"void hkpSimpleContactConstraintData::CollisionResponseEndCallback(const hkContactPoint& a_cp, hkReal a_impulseApplied, hkpSimpleConstraintInfoInitInput& a_inA, hkpBodyVelocity& a_velA, hkpSimpleConstraintInfoInitInput& a_inB, hkpBodyVelocity& a_velB)"
 61559,0x140abb120,0x140af5b20,3,"void hkpCharacterRigidBody::SetLinearVelocity(const hkVector4& a_newVel, float a_timestep)"
@@ -7688,6 +7710,7 @@ id,sse,vr,status,name
 62381,0x140addb20,0x140b17f70,2,void BSTweenerModifier::Activate(const hkbContext& a_context)
 62382,0x140addb60,0x140b17fb0,2,"void BSTweenerModifier::Update(const hkbContext& a_context, float a_timestep)"
 62391,0x140ade070,0x140b18b40,4,undefined8 hkbCharacter::sub_140ADE070 (hkbCharacter * a_this)
+62417,0x140ae2270,0x140b1cd70,2,void BSAnimationGraphManager::UpdatePoses(bool* a_useJobQueue)
 62420,0x140ae24a0,0x140b1cfa0,4,BSAnimationGraphManager::NotifyAnimationGraph
 62430,0x140ae2db0,0x140b1d8b0,4,BSAnimationGraphManager::sub_140AE2DB0
 62431,0x140ae2e80,0x140b1d980,3,"bool QueryAnimations(float a_fromTime, BSFixedString& a_projectName, BSScrapArray<ClipData>& a_clips, std::int32_t a_activeGraphIndex)"
@@ -7695,7 +7718,12 @@ id,sse,vr,status,name
 62584,0x140ae9a70,0x140b245d0,4,"BSResource__EntryDB_BShkbHkxDB__DBTraits_::Func3_140AE9A70 (longlong param_1, undefined8 param_2)"
 62618,0x140aeb360,0x140b25ec0,4,ulonglong BShkbAnimationGraph::sub_140AEB360 (BShkbAnimationGraph * a_this)
 62621,0x140aeb8f0,0x140b26450,2,"void BShkbAnimationGraph::PrePhysicsStep(float a_arg1, float a_arg2, void* a_scratch)"
+62622,0x140aebbf0,0x140b26750,2,void BShkbAnimationGraph::PostPhysicsStep(void* a_scratch)
+62627,0x140aec380,0x140b26ee0,2,void BShkbAnimationGraph::GeneratePose(bool a_useJobQueue)
+62628,0x140aec6e0,0x140b27240,2,void BShkbAnimationGraph::SendTransformDeltaEvent(const hkQsTransform* a_rootTransform)
+62636,0x140aed1b0,0x140b27d10,2,void BShkbAnimationGraph::ApplyGeneratorOutput(std::uint16_t a_numAnimBones)
 62640,0x140aedd10,0x140b28870,4,"BShkbAnimationGraph::sub_140AEDD10 (ulonglong param_1, undefined8 param_2, char param_3)"
+62644,0x140aefc50,0x140b2a9e0,2,void BShkbAnimationGraph::UpdatePose(bool* a_useJobQueue)
 62649,0x140af0360,0x140b2b0f0,4,"bool BShkbAnimationGraph::QueryAnimations_fromTime(float a_fromTime, BSScrapArray<ClipData>& a_clips)"
 62650,0x140af03a0,0x140b2b130,4,"bool BShkbAnimationGraph::QueryAnimations_fromEvents(const BSScrapArray<BSFixedString>& a_events, BSScrapArray<ClipData>& a_clips)"
 62655,0x140af0d10,0x140b2baa0,4,"longlong GetHashedAnimFromAnimIndex_140AF0D10 (BShkbAnimationGraph * a_this, undefined param_2)"
@@ -7710,9 +7738,15 @@ id,sse,vr,status,name
 62708,0x140af7190,0x140b31f70,3,"bool BShkbAnimationGraph::SetGraphVariableInt(const BSFixedString& a_variableName, const int a_in)"
 62709,0x140af7250,0x140b32030,3,"bool BShkbAnimationGraph::SetGraphVariableFloat(const BSFixedString& a_variableName, const float a_in)"
 62710,0x140af7310,0x140b320f0,3,"bool BShkbAnimationGraph::SetGraphVariableBool(const BSFixedString& a_variableName, const bool a_in)"
+62799,0x140afa0a0,0x140b34e80,2,void* GraphPhysicsStepListener::dtor_deleting(std::uint32_t a_flags)
 62805,0x140afa330,0x140b35110,3,"std::uint32_t ScrapArrayBSFixedString_Push(void* a_array, BSFixedString* a_string)"
+62806,0x140afa3d0,0x140b351b0,2,void GraphPhysicsStepListener::AddGraph(BShkbAnimationGraph* a_graph)
+62829,0x140afae40,0x140b35c20,2,void GraphPhysicsStepListener::AfterWorldStep()
+62847,0x140afb4f0,0x140b362d0,2,void BSTEventSource<BSTransformDeltaEvent>::SendEvent(BSTransformDeltaEvent* a_event)
+62848,0x140afb790,0x140b36570,2,"void GraphPhysicsStepListener::BeforeWorldStep(float a_stepFraction, float a_substepDelta)"
 62923,0x140b00650,0x140b3b430,4,"undefined4 bshkbAnimationGraphHook2_140b00650 (undefined8 param_1, hkbCharacter * param_2, char param_3, undefined8 param_4, undefined8 param_5)"
 62927,0x140b00ce0,0x140b3bac0,4,"void FUN_140b00ce0 (undefined8 param_1, longlong param_2, longlong * param_3, undefined8 param_4)"
+62933,0x140b01480,0x140b3c260,2,"static void BShkbAnimationGraph::ApplyPoseToBoneNodes(const hkQsTransform* a_pose, BSTArray<BShkbAnimationGraph::BoneNodeEntry>* a_boneNodes, std::int32_t a_count)"
 62935,0x140b01670,0x140b3c450,4,"bool hkbCharacter::QueryClips_fromTime(float a_fromTime, BSScrapArray<ClipData>& a_clips)"
 62936,0x140b016d0,0x140b3c4b0,4,"bool hkbCharacter::QueryClips_fromEvents(const BSScrapArray<BSFixedString>& a_events, BSScrapArray<ClipData>& a_clips)"
 62952,0x140b03140,0x140b3df80,4,"bool ClipAddingFunctor::AddClip(void* a_unk, float a_deltaTime, hkbClipGenerator* a_clip, const float* a_weights)"
@@ -7727,6 +7761,15 @@ id,sse,vr,status,name
 63192,0x140b12fa0,0x140b4dd80,4,"hkVector4 * hkbBlendPoses_140b12fa0 (uint32_t numData, hkQsTransform * src, hkQsTransform * dst, float amount, hkQsTransform * out)"
 63231,0x140b16fb0,0x140b51d90,4,"hkaDefaultAnimationControl * hkaDefaultAnimationControl::ctor (hkaDefaultAnimationControl * a_this, hkaDefaultAnimationControl * a_other)"
 63241,0x140b17690,0x140b52470,2,"void hkaDefaultAnimationControl::SampleTracks(hkQsTransform* a_transformTracksOut, float* a_floatTracksOut, hkaChunkCache* a_cache)"
+63272,0x140b19710,0x140b544f0,2,hkJobQueueHwSetup* hkJobQueueHwSetup::Ctor()
+63273,0x140b19760,0x140b54540,2,hkJobQueue* hkJobQueue::Ctor(const hkJobQueueCinfo* a_cinfo)
+63274,0x140b19920,0x140b54700,2,void hkJobQueue::Dtor()
+63275,0x140b19a60,0x140b54840,2,"void hkJobQueue::AddCustomJobTypeSetup(std::int32_t a_jobType, char a_jobSubType, std::int32_t a_value)"
+63277,0x140b19e10,0x140b54bf0,2,void hkJobQueue::Setup()
+63282,0x140b1a560,0x140b55340,2,std::int32_t hkJobQueue::ProcessAllJobs()
+63283,0x140b1a8b0,0x140b55690,2,"void hkJobQueue::RegisterJobHandler(std::int32_t a_jobType, void* a_handlerFuncs)"
+63304,0x140b1b2b0,0x140b56090,2,void hkJobQueueHwSetup::Dtor()
+63305,0x140b1b380,0x140b56160,2,hkJobQueueHwSetup* hkJobQueueHwSetup::Assign(const hkJobQueueHwSetup* a_rhs)
 63374,0x140b1cd40,0x140b57b20,2,std::int32_t hkaAnimation::GetMaxSizeOfCombinedDataChunks()
 63423,0x140b1e7c0,0x140b595a0,4,"void hkaDefaultAnimationControl::SetAnimationBinding_140B1E7C0 (hkaDefaultAnimationControl * a_this, hkaAnimationBinding * a_binding)"
 63591,0x140b24bc0,0x140b5f9a0,4,sub_140B24BC0
@@ -7740,7 +7783,8 @@ id,sse,vr,status,name
 63700,0x140b31c60,0x140b6ca40,2,"void hkp3AxisSweep::CalcAabbCache2(const hkAabb& a_aabb, hkpBroadPhaseAabbCache* a_aabbCacheOut)"
 63701,0x140b32270,0x140b6d050,2,"void hkp3AxisSweep::CalcAabbCache1(const hkArrayBase<hkpCollidable*>& a_overlappingCollidables, hkpBroadPhaseAabbCache* a_aabbCacheOut)"
 63703,0x140b326b0,0x140b6d490,2,"void hkp3AxisSweep::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
-63764,0x140b425c0,0x140b7d3a0,3,hkpContinuousSimulation::sub_140B425C0
+63764,0x140b425c0,0x140b7d3a0,3,"void hkSolverBuildJacobianFromAtoms(const hkpConstraintAtom* a_atoms, std::int32_t a_sizeOfAllAtoms, const hkpConstraintQueryIn* a_in, hkpConstraintQueryOut* a_out)"
+63800,0x140b49900,0x140b846e0,2,"void hkExportImpulsesAndRhs(const hkpSolverInfo* a_info, const float* a_elemTemp, void* a_schemas, const void* a_accumulators)"
 63987,0x140b551b0,0x140b90000,2,"std::uint16_t hkpMapPointsToSubShapeContactMgr::AddContactPointImpl(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpProcessCollisionInput& a_input, hkpProcessCollisionOutput& a_output, const hkpGskCache* a_contactCache, hkContactPoint& a_cp)"
 63989,0x140b554b0,0x140b90300,2,void hkpMapPointsToSubShapeContactMgr::Cleanup()
 63991,0x140b554d0,0x140b90320,2,"void hkpMapPointsToSubShapeContactMgr::RemoveContactPointImpl(std::uint16_t a_cpId, hkpConstraintOwner& a_constraintOwner)"
@@ -9780,7 +9824,9 @@ id,sse,vr,status,name
 75972,0x140da3ac0,0x140df8a30,2,bool bhkWorldObject::MoveToWorld(bhkWorld* a_world)
 75976,0x140da3ca0,0x140df8c10,4,void hkpWorldObject::RemoveProperty(std::uint32_t a_key)
 75984,0x140da4010,0x140df8f80,2,void bhkWorldObject::AdjustRefCount(bool a_increment)
+75996,0x140da4470,0x140df93e0,2,static void bhkWorldCinfo::SetDefaultSimulationType(std::int32_t a_simType)
 76017,0x140da6440,0x140dfb3c0,3,"void ComputePhysicsStepTimes(float a_frameDelta, bool a_complex)"
+76018,0x140da64e0,0x140dfb460,2,bool bhkWorld::StepSimulation(std::uint32_t a_flags)
 76023,0x140da6e60,0x140dfbde0,4,HavokWorld::Init_*
 76027,0x140da7580,0x140dfc500,3,bool bhkWorld::PickObject(bhkPickData& a_pickData)
 76030,0x140da7af0,0x140dfca70,2,"bool bhkWorldM::InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root)"
@@ -10052,6 +10098,7 @@ id,sse,vr,status,name
 78163,0x140e19170,0x140e6e170,2,NiObject* bhkGenericConstraint::CreateClone(NiCloningProcess& a_cloning)
 78466,0x140e28f60,0x140e7df60,2,"void hkHeightFieldRayForwardingCollector::AddRayHit(const hkpCdBody& a_body, const hkpShapeRayCastCollectorOutput& a_hitInfo)"
 78500,0x140e2c3e0,0x140e813e0,2,"void hkpContinuousSimulation::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
+78524,0x140e2f9b0,0x140e849b0,2,static hkpMultiThreadedSimulation* hkpMultiThreadedSimulation::Create(hkpWorld* a_world)
 78573,0x140e33a10,0x140e8fc60,2,void bhkCharacterProxy::LoadBinary(NiStream& a_stream)
 78574,0x140e33a70,0x140e8fcc0,2,void bhkCharacterProxy::LinkObject(NiStream& a_stream)
 78575,0x140e33ae0,0x140e8fd30,2,bool bhkCharacterProxy::RegisterStreamables(NiStream& a_stream)
@@ -10065,10 +10112,16 @@ id,sse,vr,status,name
 78599,0x140e34670,0x140e908c0,2,NiObject* bhkCharacterRigidBody::CreateClone(NiCloningProcess& a_cloning)
 78605,0x140e34ae0,0x140e90d30,2,void bhkCharacterRigidBody::AdjustRefCount(bool a_increment)
 78610,0x140e34c10,0x140e90e60,2,"void hkpCharacterRigidBodyListener::CharacterCallback(hkpWorld* a_world, hkpCharacterRigidBody* a_characterRB)"
+78618,0x140e35d60,0x140e91fb0,2,"void hkSolverAllocator::SetBuffer(void* a_buffer, std::int32_t a_bufferSize)"
+78619,0x140e35df0,0x140e92040,2,void hkSolverAllocator::Dtor()
 78620,0x140e35e30,0x140e92080,2,void* hkSolverAllocator::BlockAlloc(std::int32_t a_numBytes)
 78621,0x140e35e70,0x140e920c0,2,"void hkSolverAllocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
 78622,0x140e35e90,0x140e920e0,2,void* hkSolverAllocator::BufAlloc(std::int32_t& a_reqNumBytesInOut)
 78624,0x140e360f0,0x140e92340,2,void hkSolverAllocator::GetMemoryStatistics(hkMemoryAllocator::MemoryStatistics& a_usage)
+78625,0x140e36130,0x140e92380,2,void hkSolverAllocator::ResetPeakMemoryStatistics()
+78626,0x140e36150,0x140e923a0,2,"void* hkSolverAllocator::Allocate(std::int32_t& a_numBytesInOut, bool a_exactSize)"
+78628,0x140e36310,0x140e92560,2,"std::int32_t hkSolverAllocator::GetAllocatedSize(const void* a_obj, std::int32_t a_numBytes)"
+78636,0x140e36610,0x140e92860,2,hkThreadMemory* hkThreadMemory::Ctor()
 78641,0x140e367c0,0x140e92a10,2,void hkThreadMemory::GetMemoryStatistics(MemoryStatistics& a_usage)
 78651,0x140e370b0,0x140e93300,2,void* bhkThreadMemorySource::BufAlloc(std::int32_t& a_reqNumBytesInOut)
 78653,0x140e37260,0x140e934b0,2,"void* bhkThreadMemorySource::BufRealloc(void* a_ptrOld, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
@@ -10077,6 +10130,16 @@ id,sse,vr,status,name
 78660,0x140e37840,0x140e93a90,2,std::uint32_t bhkThreadMemorySource::GetPageSize()
 78665,0x140e37a30,0x140e93c80,2,bool bhkThreadMemorySource::PointerInHeap(const void* a_pointer)
 78666,0x140e37a50,0x140e93ca0,2,std::size_t bhkThreadMemorySource::TotalSize(const void* a_pointer)
+78699,0x140e39dc0,0x140e96010,2,hkCpuJobThreadPoolCinfo* hkCpuJobThreadPoolCinfo::Ctor()
+78702,0x140e3a040,0x140e96290,2,void hkCpuJobThreadPool::ProcessAllJobs(hkJobQueue* a_jobQueue)
+78703,0x140e3a0a0,0x140e962f0,2,void hkCpuJobThreadPool::WaitForCompletion()
+78704,0x140e3a110,0x140e96360,2,bool hkCpuJobThreadPool::IsProcessing()
+78705,0x140e3a130,0x140e96380,2,"void hkCpuJobThreadPool::AppendTimerData(void* a_timerData, void* a_allocator)"
+78706,0x140e3a1d0,0x140e96420,2,void hkCpuJobThreadPool::ClearTimerData()
+78707,0x140e3a210,0x140e96460,2,std::int32_t hkCpuJobThreadPool::GetNumThreads()
+78708,0x140e3a220,0x140e96470,2,void hkCpuJobThreadPool::SetNumThreads(std::int32_t a_numThreads)
+78709,0x140e3a290,0x140e964e0,2,void hkCpuJobThreadPool::StartWorkerThreads()
+78713,0x140e3a410,0x140e96660,2,static std::uint32_t hkCpuJobThreadPool::WorkerMain(void* a_params)
 78807,0x140e41c80,0x140e9ded0,2,void bhkConstraintChain::LoadBinary(NiStream& a_stream)
 78808,0x140e41c90,0x140e9dee0,2,void bhkConstraintChain::LinkObject(NiStream& a_stream)
 78809,0x140e41d90,0x140e9dfe0,2,bool bhkConstraintChain::RegisterStreamables(NiStream& a_stream)
@@ -10094,9 +10157,24 @@ id,sse,vr,status,name
 78843,0x140e43640,0x140e9f890,4,"undefined8 *hkpConvexVerticesShape::sub_140E43640(undefined8 *param_1,undefined8 param_2,char *param_3)"
 78995,0x140e58bc0,0x140eb4e10,2,NiObject* bhkPointToPathConstraint::CreateClone(NiCloningProcess& a_cloning)
 79056,0x140e5c6f0,0x140eb8940,2,"void hkpDefaultToiResourceMgr::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
+79064,0x140e5c890,0x140eb8ae0,2,"void* AllocatePostCollideBuffers(std::int32_t a_numBuffers, std::int32_t a_bufferCapacity)"
+79065,0x140e5c950,0x140eb8ba0,2,void FreePostCollideBuffers(void* a_buffers)
+79073,0x140e5f1b0,0x140ebb400,2,"static std::int32_t hkpJobQueueUtils::ProcessBroadPhaseJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79074,0x140e5fc40,0x140ebbe90,2,"static std::int32_t hkpJobQueueUtils::ProcessConstraintCallbacksJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79075,0x140e5fee0,0x140ebc130,2,"static std::int32_t hkpJobQueueUtils::ProcessBuildAccumulatorsJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79076,0x140e5ffd0,0x140ebc220,2,"static std::int32_t hkpJobQueueUtils::ProcessBuildJacobiansJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79077,0x140e60230,0x140ebc480,2,"static std::int32_t hkpJobQueueUtils::ProcessSolveAndExportJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79078,0x140e60450,0x140ebc6a0,2,"static std::int32_t hkpJobQueueUtils::ProcessApplyGravityJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79079,0x140e60520,0x140ebc770,2,"static std::int32_t hkpJobQueueUtils::ProcessSolveJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79080,0x140e60650,0x140ebc8a0,2,"static std::int32_t hkpJobQueueUtils::ProcessIntegrateVelocitiesJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79081,0x140e60740,0x140ebc990,2,"static std::int32_t hkpJobQueueUtils::ProcessSolverExportJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79082,0x140e60820,0x140ebca70,2,"static std::int32_t hkpJobQueueUtils::ProcessIntegrateMotionsJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79084,0x140e609d0,0x140ebcc20,2,"static std::int32_t hkpJobQueueUtils::ProcessSplitIslandJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
+79085,0x140e60a80,0x140ebccd0,2,"static std::int32_t hkpJobQueueUtils::ProcessNarrowPhaseJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
 79088,0x140e61450,0x140ebd6a0,2,"void hkpDeferredConstraintOwner::AddCallbackRequest(hkpConstraintInstance* a_constraint, std::int32_t a_request)"
 79089,0x140e61470,0x140ebd6c0,2,void hkpDeferredConstraintOwner::AddConstraintToCriticalLockedIsland(hkpConstraintInstance* a_constraint)
 79090,0x140e61480,0x140ebd6d0,2,void hkpDeferredConstraintOwner::RemoveConstraintFromCriticalLockedIsland(hkpConstraintInstance* a_constraint)
+79091,0x140e61490,0x140ebd6e0,2,"static std::int32_t hkpJobQueueUtils::ProcessNarrowPhasePostCollideJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
 79339,0x140e7b7f0,0x140ed7a40,2,"float hkCpuWorldRayCastCollector::AddBroadPhaseHandle(const hkpBroadPhaseHandle* a_broadphaseHandle, std::int32_t a_castIndex)"
 79359,0x140e7d290,0x140ed94e0,2,"const hkpShape* hkpSimpleMeshShape::GetChildShape(hkpShapeKey a_key, hkpShapeBuffer& a_buffer)"
 79361,0x140e7d380,0x140ed95d0,2,void hkpSimpleMeshShape::InitWeldingInfo(hkpWeldingUtility::WeldingType a_weldingType)
@@ -18990,6 +19068,7 @@ id,sse,vr,status,name
 510579,0x141df58f8,0x141eb5360,3,TrueHUD::g_fHUDOpacity
 510713,0x141df5e70,0x141eb59c8,2,Allocator* GetSingleton()
 511265,0x141dfb8ec,0x141EBB44C,4,hkpCylinderShapeType
+511580,0x141dfeba0,0x141ebe700,2,GraphPhysicsStepListener gGraphPhysicsStepListener
 511882,0x141e05b28,0x141ec5698,4,float BSTimer::QGlobalTimeMultiplier()
 511883,0x141e05b2c,0x141ec569c,3,float GetCurrentGlobalTimeMult()
 511901,0x141e05da0,0x141ec59a8,4,bgGamepadEnable
@@ -18997,7 +19076,10 @@ id,sse,vr,status,name
 511916,0x141e05e50,0x141ec5b38,4,char** BSKeyboardDevice::BSKeyboardDevice::path()
 511918,0x141e05e68,0x141ec5b60,4,char** BSGamepadDevice::MouseFile()
 512203,0x141e073d8,0x141ec72b8,4,fDRClampOffset:Display
+512241,0x141e08304,0x141ec829c,2,std::int32_t gBhkSimulationType
 512261,0x141e083a8,0x141ec8278,4,unk_141E083A8
+512296,0x141e08578,0x141ec82a4,2,std::uint32_t gHavokSolverBufferSize
+512445,0x141e09160,0x141ec9030,2,bhkLifoAllocator gBhkLifoAllocator
 512509,0x141e09bd0,0x141ecfaf8,3,RE::BSScaleformManager::CollectDisplayInfo::fSafeZoneXWide
 512511,0x141e09be8,0x141ecfb10,3,RE::BSScaleformManager::CollectDisplayInfo::fSafeZoneYWide
 512513,0x141e09c00,0x141ecfb28,3,RE::BSScaleformManager::CollectDisplayInfo::fSafeZoneX
@@ -19414,6 +19496,7 @@ id,sse,vr,status,name
 520856,0x142f50b28,0x1430a8bb8,4,BSInputEventQueue* GetSingleton()
 520865,0x142f50b74,0x1430a8c04,4,tlsSlot
 520994,0x142f51ec0,0x1430a9f50,4,g_animationFileManager**
+523027,0x142f65ed4,0x1430bdfb4,2,std::uint32_t gHavokThreadNumberTlsIndex
 523579,0x142f69c90,0x1430c1d60,4,BSAudioManager::CacheLock
 523613,0x142f69e58,0x1430c1f28,4,BSXAudio2GameSound::audioImplementation
 523657,0x142f6b930,0x1430c39f0,4,BSTimer* GetSingleton()
@@ -19715,6 +19798,8 @@ id,sse,vr,status,name
 525013,0x14302c8e5,0x143186c65,3,bUseEarlyZ
 525039,0x14302cc68,0x143186dd8,3,RE::NiRTTI_bhkWorldObject
 525051,0x14302cca8,0x143186e18,3,RE::NiRTTI_bhkWorld
+525058,0x14302ce00,0x143186f70,2,bhkMemorySystem* gBhkMemorySystem
+525059,0x14302ce10,0x143186f80,2,bhkMemorySystem gBhkMemorySystemStorage
 525068,0x14302dde8,0x143187f58,3,RE::NiRTTI_bhkRigidBody
 525071,0x14302de00,0x143187f70,3,RE::NiRTTI_bhkCollisionObject
 525089,0x14302deb0,0x143188010,3,RE::NiRTTI_bhkNiCollisionObject
@@ -19750,6 +19835,7 @@ id,sse,vr,status,name
 525160,0x14302e208,0x143188368,3,RE::NiRTTI_bhkAction
 525162,0x14302e220,0x143188380,3,RE::NiRTTI_bhkUnaryAction
 525164,0x14302e238,0x143188398,3,RE::NiRTTI_bhkTriSampledHeightFieldBvTreeShape
+525166,0x14302e250,0x1431883b0,2,BSFixedString gBSThreadName
 525177,0x14302eea8,0x143189008,3,RE::NiRTTI_bhkCachingShapePhantom
 525181,0x14302eed0,0x143189030,3,RE::NiRTTI_bhkRagdollTemplateData
 525182,0x14302eee0,0x143189040,3,RE::NiRTTI_bhkRagdollTemplate
@@ -19797,6 +19883,7 @@ id,sse,vr,status,name
 525269,0x14302f350,0x1431894b0,3,RE::NiRTTI_bhkSpringDamperConstraintMotor
 525445,0x143030108,0x14318a2b8,3,RE::NiRTTI_bhkCharacterProxy
 525447,0x143030120,0x14318a2d0,3,RE::NiRTTI_bhkCharacterRigidBody
+525454,0x143030220,0x14318a3d0,2,float gHavokTriangleScratch[1152]
 525456,0x143031428,0x14318b5d8,3,RE::NiRTTI_bhkHeightFieldShape
 525458,0x143031440,0x14318b5f0,3,RE::NiRTTI_bhkConstraintChain
 525460,0x143031458,0x14318b608,3,RE::NiRTTI_bhkBinaryAction
