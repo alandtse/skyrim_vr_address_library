@@ -1790,6 +1790,7 @@ id,sse,vr,status,name
 25116,0x140394da0,0x1403a4620,2,"const char* ConcreteFormFactory<TESTopicInfo,76>::GetFormName()"
 25154,0x140396a80,0x1403a6300,4,void BGSAcousticSpaceListener::EntityRemovedCallback(hkpEntity* a_entity)
 25155,0x140396b00,0x1403a6380,3,bool BGSAcousticSpaceListener::ContactPointAddedCallback(hkpRootCdPoint& a_point)
+25156,0x140396c40,0x1403a64c0,2,BGSAcousticSpaceListener::ContactPointRemovedCallback
 25180,0x140397b50,0x1403a73d0,2,"TargetEntry* ZoneEntry::AddTarget(const ObjectRefHandle& a_target, hkpCollidable* a_collidable, std::uint32_t a_flags, bool& a_isNew)"
 25181,0x140397c50,0x1403a74d0,2,"TrapTargetEntry* TrapEntry::AddTrapTarget(const ObjectRefHandle& a_target, hkpCollidable* a_collidable, std::uint32_t a_flags, bool& a_isNew)"
 25185,0x140397e90,0x1403a7710,2,void BGSZoneTargetListener::RemoveTarget(const ObjectRefHandle& a_target)
@@ -1806,6 +1807,7 @@ id,sse,vr,status,name
 25270,0x14039bb90,0x1403ab410,2,void CellMopp::HeightFieldWeldingTasklet::Process()
 25296,0x14039c690,0x1403abf10,2,void FOCollisionListener::ContactPointCallback(const hkpContactPointEvent&)
 25328,0x14039dbd0,0x1403ad450,2,void FOIslandActivationListener::EntityAddedCallback(hkpEntity* a_entity)
+25334,0x14039dfe0,0x1403ad860,2,InitHavok
 25336,0x14039e180,0x1403ada00,2,void ApplyHavokStartupSettings()
 25415,0x1403a0830,0x1403b03a0,4,void LoadedAreaBound::SetCurrentCell(RE::TESObjectCELL* a_cell)
 25416,0x1403a13d0,0x1403b0f40,4,void LoadedAreaBound::Clear()
@@ -1828,6 +1830,7 @@ id,sse,vr,status,name
 25518,0x1403a8060,0x1403b7bd0,2,void TESTrapListener::EntityRemovedCallback(hkpEntity* a_entity)
 25519,0x1403a8110,0x1403b7c80,2,void TESTrapListener::EntityAddedCallback(hkpEntity* a_entity)
 25521,0x1403a8130,0x1403b7ca0,2,void TESTrapListener::PhantomRemovedCallback(hkpPhantom* a_phantom)
+25522,0x1403a81e0,0x1403b7d50,2,TESTrapListener::PhantomAddedCallback
 25523,0x1403a82b0,0x1403b7e20,2,bool TESTrapListener::ContactPointAddedCallback(hkpRootCdPoint* a_point)
 25524,0x1403a8390,0x1403b7f00,2,bool TESTrapListener::ContactPointRemovedCallback(hkpRootCdPoint* a_point)
 25558,0x1403a9090,0x1403b8c00,2,"ZoneEntry* TESTrapListener::CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable)"
@@ -4667,6 +4670,8 @@ id,sse,vr,status,name
 42544,0x140732240,0x14075cca0,2,void ArrowProjectile::SaveGame(BGSSaveFormBuffer* a_buf)
 42545,0x1407322b0,0x14075cd10,2,void ArrowProjectile::LoadGame(BGSLoadFormBuffer* a_buf)
 42547,0x140732400,0x14075ce60,4,ArrowProjectile::GetImpactData
+42553,0x1407327b0,0x14075d210,2,BarrierPhantomCallbackShape::NotifyCollidableEntered
+42554,0x1407327f0,0x14075d250,2,BarrierPhantomCallbackShape::NotifyCollidableExited
 42558,0x140732a20,0x14075d480,2,NiAVObject* BarrierProjectile::Load3D(bool a_backgroundLoading)
 42560,0x140733350,0x14075ddb0,2,bool BarrierProjectile::ProcessImpacts()
 42562,0x1407333b0,0x14075de10,2,void BarrierProjectile::SaveGame(BGSSaveFormBuffer* a_buf)
@@ -7231,6 +7236,8 @@ id,sse,vr,status,name
 56763,0x1409ca770,0x140a052c0,4,sub_1409CA770
 56801,0x1409cb860,0x140a063b0,4,"hkStringPtr * ctor_1409cb860 (undefined8 a_this, char * a_data)"
 56806,0x1409cba10,0x140a06560,4,"hkStringPtr::hkStringPtr(std::string_view a_data, const std::uint32_t a_mask, const bool a_mark)"
+56925,0x1409ce790,0x140a092e0,2,hkMemoryAllocator::bufAlloc
+56926,0x1409ce7a0,0x140a092f0,2,hkMemoryAllocator::bufFree
 56927,0x1409ce7b0,0x140a09300,2,"void* hkMemoryAllocator::BufRealloc(void* a_ptrOld, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
 56928,0x1409ce830,0x140a09380,2,"void hkMemoryAllocator::BlockAllocBatch(void** a_ptrsOut, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
 56929,0x1409ce8a0,0x140a093f0,2,"void hkMemoryAllocator::BlockFreeBatch(void** a_ptrsIn, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
@@ -7498,6 +7505,7 @@ id,sse,vr,status,name
 60111,0x140a6d200,0x140aa7c00,2,void hkpEntity::DeallocateInternalArrays()
 60131,0x140a6dfb0,0x140aa89b0,2,hkMotionState* hkpEntity::GetMotionState()
 60163,0x140a6f540,0x140aa9f40,2,hkMotionState* hkpRigidBody::GetMotionState()
+60167,0x140a6f6e0,0x140aaa0e0,2,hkpWorldCinfo::Ctor
 60170,0x140a6fac0,0x140AAA4C0,4,"hkpAabbPhantom * hkpAabbPhantom::hkpAabbPhantom(hkpAabbPhantom* a_this, hkAabb* a_aabb, RE::CFilter a_filter)"
 60173,0x140a6fc10,0x140AAA610,4,"void hkpAabbPhantom::RayCast_140A6FC10(hkpAabbPhantom * a_phantom, hkpWorldRayCastInput * a_rayInput, hkpAllRayHitCollector *a_collector)"
 60174,0x140a6fe00,0x140AAA800,4,"void hkpAabbPhantom::castRay(hkpAabbPhantom*, hkpWorldRayCastInput*, hkpWorldRayCastOutput*)"
@@ -7782,6 +7790,7 @@ id,sse,vr,status,name
 61777,0x140ac4d90,0x140aff790,2,"hkpAction* hkpReorientAction::Clone(const hkArray<hkpEntity*>& a_newEntities, const hkArray<hkpPhantom*>& a_newPhantoms)"
 61781,0x140ac4fd0,0x140aff9d0,2,void hkpSpringAction::ApplyAction(const hkStepInfo& a_stepInfo)
 61782,0x140ac5230,0x140affc30,2,"hkpAction* hkpSpringAction::Clone(const hkArray<hkpEntity*>& a_newEntities, const hkArray<hkpPhantom*>& a_newPhantoms)"
+61787,0x140ac5840,0x140b00240,2,hkpTriggerVolume::contactPointCallback
 61788,0x140ac5890,0x140b00290,2,void hkpTriggerVolume::CollisionAddedCallback(const hkpCollisionEvent&)
 61789,0x140ac58f0,0x140b002f0,2,void hkpTriggerVolume::CollisionRemovedCallback(const hkpCollisionEvent&)
 61790,0x140ac5920,0x140b00320,2,void hkpTriggerVolume::PostSimulationCallback(hkpWorld* a_world)
@@ -7796,6 +7805,7 @@ id,sse,vr,status,name
 61836,0x140ac7d80,0x140b02780,2,"hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const hkpCollidable& a_collidableA, const hkpCollidable& a_collidableB)"
 61840,0x140ac7ef0,0x140b028f0,2,"hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const hkpWorldRayCastInput& a_input, const hkpCollidable& a_collidable)"
 61874,0x140ac93f0,0x140b03df0,3,void hkpGravityGun::FindTargetBody()
+61912,0x140acab70,0x140b05570,2,hkpGunProjectile::contactPointCallback
 61995,0x140ad0f00,0x140b0b900,2,"void BGSGamebryoSequenceGenerator::Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset)"
 61996,0x140ad1040,0x140b0ba40,2,void BGSGamebryoSequenceGenerator::Activate(const hkbContext& a_context)
 61997,0x140ad1060,0x140b0ba60,2,"void BGSGamebryoSequenceGenerator::Update(const hkbContext& a_context, float a_timestep)"
@@ -7808,6 +7818,7 @@ id,sse,vr,status,name
 62151,0x140ad39d0,0x140b0e4b0,2,void BSRagdollContactListenerModifier::Deactivate(hkbContext* a_context)
 62152,0x140ad39f0,0x140b0e4d0,2,BSRagdollContactListenerModifier::isValid
 62153,0x140ad3d80,0x140b0e860,2,"void BSRagdollContactListenerModifier::Update(hkbContext* a_context, float a_timestep)"
+62154,0x140ad3e80,0x140b0e960,2,BSRagdollContactListenerModifier::contactPointCallback
 62191,0x140ad5570,0x140b0f9d0,2,void BSCyclicBlendTransitionGenerator::Activate(const hkbContext& a_context)
 62192,0x140ad5630,0x140b0fa90,2,void BSCyclicBlendTransitionGenerator::Deactivate(const hkbContext& a_context)
 62193,0x140ad5690,0x140b0faf0,2,"void BSCyclicBlendTransitionGenerator::Update(const hkbContext& a_context, float a_timestep)"
@@ -9999,6 +10010,7 @@ id,sse,vr,status,name
 75976,0x140da3ca0,0x140df8c10,4,void hkpWorldObject::RemoveProperty(std::uint32_t a_key)
 75981,0x140da3ec0,0x140df8e30,2,bhkWorldObject::SetSystemGroupAndUpdateFilter
 75984,0x140da4010,0x140df8f80,2,void bhkWorldObject::AdjustRefCount(bool a_increment)
+75995,0x140da43f0,0x140df9360,2,bhkWorldCinfo::Ctor
 75996,0x140da4470,0x140df93e0,2,static void bhkWorldCinfo::SetDefaultSimulationType(std::int32_t a_simType)
 76007,0x140da5890,0x140dfa810,2,bhkWorld::AddConstraint
 76008,0x140da59e0,0x140dfa960,2,bhkWorld::AddAction
@@ -10020,6 +10032,7 @@ id,sse,vr,status,name
 76086,0x140daa520,0x140dff4a0,2,bhkWorld::ProcessPendingConstraintAdds
 76090,0x140daadd0,0x140dffd50,2,void bhkWorld::AddStepListener(bhkIWorldStepListener* a_listener)
 76091,0x140daaed0,0x140dffe50,2,bhkWorld::UpdateCollisionFilterOnWorldObject
+76092,0x140dab010,0x140dfff90,2,bhkWorld::HavokWorld_EnterReadLock
 76094,0x140dab050,0x140dfffd0,3,void bhkWorld::HavokWorldEnterWrite()
 76095,0x140dab070,0x140dffff0,3,void bhkWorld::HavokWorldExitWrite()
 76096,0x140dab090,0x140e00010,2,bhkWorld::AddPendingEntities
@@ -10086,6 +10099,8 @@ id,sse,vr,status,name
 76812,0x140ddcef0,0x140e313b0,2,NiObject* bhkAabbPhantom::CreateClone(NiCloningProcess& a_cloning)
 76813,0x140ddcfe0,0x140e314a0,2,void bhkAabbPhantom::LoadBinary(NiStream& a_stream)
 76814,0x140ddd070,0x140e31530,2,void bhkAabbPhantom::SaveBinary(NiStream& a_stream)
+76821,0x140ddd570,0x140e31a30,2,bhkAcousticSpacePhantomCallbackShape::NotifyCollidableEntered
+76822,0x140ddd5c0,0x140e31a80,2,bhkAcousticSpacePhantomCallbackShape::NotifyCollidableExited
 76825,0x140ddd680,0x140e31b40,2,void bhkConvexShape::LoadBinary(NiStream& a_stream)
 76826,0x140ddd700,0x140e31bc0,2,void bhkConvexShape::SaveBinary(NiStream& a_stream)
 76835,0x140ddde10,0x140e322d0,2,"const hkpShape* hkNiTriStripsShape::GetChildShape(hkpShapeKey a_key, hkpShapeBuffer& a_buffer)"
@@ -10176,11 +10191,16 @@ id,sse,vr,status,name
 77412,0x140df6b40,0x140e4bb40,2,void bhkMouseSpringAction::SaveBinary(NiStream& a_stream)
 77423,0x140df72e0,0x140e4c2e0,2,NiObject* bhkHingeConstraint::CreateClone(NiCloningProcess& a_cloning)
 77446,0x140df8690,0x140e4d690,4,"void hkpAllRayHitCollector::AddRayHit(const hkpCdBody& a_body, const hkpShapeRayCastCollectorOutput& a_hitInfo)"
+77459,0x140df8bf0,0x140e4dbf0,2,bhkThreadMemoryRecord::Ctor
 77470,0x140df9140,0x140e4e140,4,"bhkMemorySystem * ctor_140df9140 (bhkMemorySystem * param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4)"
+77472,0x140df9250,0x140e4e250,2,bhkMemorySystem::mainInit
 77474,0x140df93b0,0x140e4e3b0,2,"void bhkMemorySystem::ThreadInit(hkMemoryRouter& a_router, const char* a_name, Flags a_flags)"
 77475,0x140df9450,0x140e4e450,2,"void bhkMemorySystem::ThreadQuit(hkMemoryRouter& a_router, Flags a_flags)"
 77489,0x140df96a0,0x140e4e6a0,2,void* bhkLifoAllocator::BlockAlloc(std::int32_t a_numBytes)
 77490,0x140df96f0,0x140e4e6f0,2,"void bhkLifoAllocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
+77491,0x140df9740,0x140e4e740,2,bhkLifoAllocator::getAllocatedSize
+77495,0x140df98b0,0x140e4e8b0,2,bhkThreadPool::InitIfNeeded
+77496,0x140df9900,0x140e4e900,2,bhkThreadPool::Init
 77542,0x140dfdcc0,0x140e52cc0,2,void bhkCompressedMeshShapeData::LoadBinary(NiStream& a_stream)
 77544,0x140dfeaf0,0x140e53af0,2,bool bhkCompressedMeshShapeData::RegisterStreamables(NiStream& a_stream)
 77545,0x140dfeb00,0x140e53b00,2,void bhkCompressedMeshShapeData::SaveBinary(NiStream& a_stream)
@@ -10305,6 +10325,7 @@ id,sse,vr,status,name
 78524,0x140e2f9b0,0x140e849b0,2,static hkpMultiThreadedSimulation* hkpMultiThreadedSimulation::Create(hkpWorld* a_world)
 78527,0x140e2fa20,0x140e84a20,2,hkpMultiThreadedSimulation::initMtStep
 78528,0x140e2ffe0,0x140e84fe0,2,hkpMultiThreadedSimulation::finishMtStep
+78531,0x140e30800,0x140e85800,2,hkpJobQueueUtils::ProcessPhysicsJob
 78532,0x140e309b0,0x140e859b0,2,hkpMultiThreadedSimulation::runToiNarrowPhaseForAgents
 78533,0x140e30d70,0x140e85d70,2,hkpMultiThreadedSimulation::runToiNarrowPhaseForBatches
 78535,0x140e313f0,0x140e863f0,2,hkpMultiThreadedSimulation::addToiEvent
@@ -10337,7 +10358,10 @@ id,sse,vr,status,name
 78634,0x140e364d0,0x140e92720,2,"void hkThreadMemory::BlockAllocBatch(void** a_ptrsOut, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
 78635,0x140e36570,0x140e927c0,2,"void hkThreadMemory::BlockFreeBatch(void** a_ptrsIn, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
 78636,0x140e36610,0x140e92860,2,hkThreadMemory* hkThreadMemory::Ctor()
+78638,0x140e366e0,0x140e92930,2,hkThreadMemory::setMemory
 78641,0x140e367c0,0x140e92a10,2,void hkThreadMemory::GetMemoryStatistics(MemoryStatistics& a_usage)
+78646,0x140e36b30,0x140e92d80,2,hkThreadMemory::buildRowTable
+78649,0x140e37030,0x140e93280,2,bhkThreadMemorySource::blockAlloc
 78651,0x140e370b0,0x140e93300,2,void* bhkThreadMemorySource::BufAlloc(std::int32_t& a_reqNumBytesInOut)
 78653,0x140e37260,0x140e934b0,2,"void* bhkThreadMemorySource::BufRealloc(void* a_ptrOld, std::int32_t a_oldNumBytes, std::int32_t& a_reqNumBytesInOut)"
 78655,0x140e375c0,0x140e93810,2,"void bhkThreadMemorySource::BlockFreeBatch(void** a_ptrsIn, std::int32_t a_numPtrs, std::int32_t a_blockSize)"
@@ -10346,7 +10370,10 @@ id,sse,vr,status,name
 78660,0x140e37840,0x140e93a90,2,std::uint32_t bhkThreadMemorySource::GetPageSize()
 78665,0x140e37a30,0x140e93c80,2,bool bhkThreadMemorySource::PointerInHeap(const void* a_pointer)
 78666,0x140e37a50,0x140e93ca0,2,std::size_t bhkThreadMemorySource::TotalSize(const void* a_pointer)
+78670,0x140e37eb0,0x140e94100,2,bhkThreadMemorySource::buildRowTable
+78676,0x140e387c0,0x140e94a10,2,bhkThreadMemorySource::allocate
 78699,0x140e39dc0,0x140e96010,2,hkCpuJobThreadPoolCinfo* hkCpuJobThreadPoolCinfo::Ctor()
+78700,0x140e39df0,0x140e96040,2,hkCpuJobThreadPool::Ctor
 78702,0x140e3a040,0x140e96290,2,void hkCpuJobThreadPool::ProcessAllJobs(hkJobQueue* a_jobQueue)
 78703,0x140e3a0a0,0x140e962f0,2,void hkCpuJobThreadPool::WaitForCompletion()
 78704,0x140e3a110,0x140e96360,2,bool hkCpuJobThreadPool::IsProcessing()
@@ -10356,6 +10383,7 @@ id,sse,vr,status,name
 78708,0x140e3a220,0x140e96470,2,void hkCpuJobThreadPool::SetNumThreads(std::int32_t a_numThreads)
 78709,0x140e3a290,0x140e964e0,2,void hkCpuJobThreadPool::StartWorkerThreads()
 78713,0x140e3a410,0x140e96660,2,static std::uint32_t hkCpuJobThreadPool::WorkerMain(void* a_params)
+78721,0x140e3aab0,0x140e96d00,2,hkpCompressedMeshShape::getChildShape
 78807,0x140e41c80,0x140e9ded0,2,void bhkConstraintChain::LoadBinary(NiStream& a_stream)
 78808,0x140e41c90,0x140e9dee0,2,void bhkConstraintChain::LinkObject(NiStream& a_stream)
 78809,0x140e41d90,0x140e9dfe0,2,bool bhkConstraintChain::RegisterStreamables(NiStream& a_stream)
@@ -10375,6 +10403,8 @@ id,sse,vr,status,name
 79056,0x140e5c6f0,0x140eb8940,2,"void hkpDefaultToiResourceMgr::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
 79064,0x140e5c890,0x140eb8ae0,2,"void* AllocatePostCollideBuffers(std::int32_t a_numBuffers, std::int32_t a_bufferCapacity)"
 79065,0x140e5c950,0x140eb8ba0,2,void FreePostCollideBuffers(void* a_buffers)
+79071,0x140e5da30,0x140eb9c80,2,hkpJobQueueUtils::ProcessIntegrateJob
+79072,0x140e5e420,0x140eba670,2,hkpJobQueueUtils::CreateBuildJacobianTasks
 79073,0x140e5f1b0,0x140ebb400,2,"static std::int32_t hkpJobQueueUtils::ProcessBroadPhaseJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
 79074,0x140e5fc40,0x140ebbe90,2,"static std::int32_t hkpJobQueueUtils::ProcessConstraintCallbacksJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
 79075,0x140e5fee0,0x140ebc130,2,"static std::int32_t hkpJobQueueUtils::ProcessBuildAccumulatorsJob(hkpMtThreadStructure* a_jobData, hkJobQueue* a_jobQueue, hkJob* a_job)"
