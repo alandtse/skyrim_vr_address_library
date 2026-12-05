@@ -1,3 +1,11 @@
+# [0.313.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.312.0...v0.313.0) (2026-12-05)
+
+
+### Features
+
+* add Havok engine address ids ([#385](https://github.com/alandtse/skyrim_vr_address_library/issues/385)) ([67c5f82](https://github.com/alandtse/skyrim_vr_address_library/commit/67c5f82c4ccd4bfe05d937d99458e08d4b7dc1c9))
+* add water system address ids ([#386](https://github.com/alandtse/skyrim_vr_address_library/issues/386)) ([9b734ed](https://github.com/alandtse/skyrim_vr_address_library/commit/9b734ed674eb8c5af5b0c7cd3e1d6ef936387016))
+
 # [0.312.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.311.0...v0.312.0) (2026-11-29)
 
 
