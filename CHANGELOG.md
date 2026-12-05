@@ -1,3 +1,10 @@
+# [0.314.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.313.0...v0.314.0) (2026-12-05)
+
+
+### Features
+
+* add Effect and EffectSetting ids ([#389](https://github.com/alandtse/skyrim_vr_address_library/issues/389)) ([82069d5](https://github.com/alandtse/skyrim_vr_address_library/commit/82069d51a465430e7ab4396ef45bb6413c829a94))
+
 # [0.313.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.312.0...v0.313.0) (2026-12-05)
 
 
