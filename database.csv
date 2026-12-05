@@ -54,7 +54,8 @@ id,sse,vr,status,name
 10909,0x1400f7e90,0x140108440,4,void Effect::Copy(const Effect* a_other)
 10920,0x1400f8490,0x140108a40,4,void Effect::SetMagnitude(float a_magnitude)
 10924,0x1400f8550,0x140108b00,4,void Effect::SetDuration(std::int32_t a_duration)
-10929,0x1400f8630,0x140108be0,4,"ulonglong FUN_1400f8630(longlong param_1, longlong param_2)"
+10925,0x1400f8590,0x140108b40,4,bool Effect::IsHostile() const
+10929,0x1400f8630,0x140108be0,4,float Effect::GetCost(Actor* a_caster)
 10956,0x1400f9860,0x140109e10,4,"int memmove_s(void* a_dest, std::size_t a_destSize, const void* a_src, std::size_t a_count)"
 10957,0x1400f98d0,0x140109e80,2,"void NiTMapBase<DFALL<NiTMapItem<char_const*_,Setting*>>,char_const*_,Setting*>::clear_value(void* a_value)"
 10958,0x1400f98e0,0x140109e90,2,"void NiTStringTemplateMap<NiTMap<char_const*_,Setting*>,Setting*>::clear_value(void* a_value)"
@@ -73,6 +74,7 @@ id,sse,vr,status,name
 10993,0x1400fb530,0x14010bae0,2,void EffectSetting::ClearData()
 10998,0x1400fb8d0,0x14010be80,2,const char* EffectSetting::GetObjectTypeName()
 11000,0x1400fb950,0x14010bf00,2,bool EffectSetting::HasKeyword(const BGSKeyword* a_keyword)
+11013,0x1400fbc60,0x14010c210,4,"bool EffectSetting::EvaluateConditions(TESObjectREFR* a_actionRef, TESObjectREFR* a_targetRef)"
 11031,0x1400fce20,0x14010d3d0,2,"bool TESForm::Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount)"
 11039,0x1400fcf80,0x14010d530,2,"const char* ConcreteFormFactory<EffectSetting,18>::GetFormName()"
 11042,0x1400fcfb0,0x14010d560,2,"const char* ConcreteObjectFormFactory<EffectSetting,18,67,2>::GetObjectName()"
@@ -3506,7 +3508,7 @@ id,sse,vr,status,name
 33728,0x140552e10,0x140557070,3,MagicTarget::DispelAllSpells
 33733,0x1405530d0,0x140557380,3,RE::MagicTarget::HasMagicEffect
 33734,0x140553160,0x140557400,3,"bool MagicTarget::HasMagicEffectWithKeyword(BGSKeyword* a_keyword, std::uint64_t a_arg2)"
-33741,0x1405535c0,0x140557830,3,"bool MagicTarget::AddTargetData::CheckAddEffect(MagicTarget::AddTargetData* a_this, ActiveEffectFactory::CheckTargetArgs& a_args, float a_resistance)"
+33741,0x1405535c0,0x140557830,3,"bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTargetArgs& a_args, float a_resistance)"
 33742,0x140553750,0x1405579c0,2,papyrus_extender::events::game::magictargetapply_0x1e8
 33745,0x140553e90,0x140557f80,4,MagicTarget::GetTargetAsActor
 33756,0x140554500,0x140558580,3,void MagicTarget::VisitEffects(ForEachActiveEffectVisitor& visitor)

@@ -1507,6 +1507,8 @@ sseid,aeid,confidence,name
 10909,10997,1,
 10920,11008,1,
 10924,11012,1,
+10925,11013,2,Effect::IsHostile
+10929,11017,2,Effect::GetCost
 10957,10975,1,
 10958,10983,1,
 10959,10965,1,
@@ -1522,6 +1524,7 @@ sseid,aeid,confidence,name
 10993,11060,1,
 10998,11068,1,
 11000,11072,1,
+11013,11085,2,EffectSetting::EvaluateConditions
 11031,11134,1,
 11039,11048,1,
 11042,11051,1,
@@ -1673,6 +1676,7 @@ sseid,aeid,confidence,name
 11438,11584,3,ExtraDataList::dtor
 11440,11586,1,
 11441,11587,1,
+11442,11588,2,
 11446,11592,1,
 11448,11594,1,
 11449,11595,1,
@@ -1698,7 +1702,7 @@ sseid,aeid,confidence,name
 11524,11670,1,
 11527,11673,1,
 11528,11674,1,
-11530,11676,3,RE::BSExtraDataListSetHeadingTargetRefHandle_140112700
+11530,11676,3,ExtraDataList::SetHeadingTargetRefHandle
 11532,11678,1,BSExtraDataList::sub_140112920
 11542,11688,1,ExtraDataList::GetTeleportData_*
 11543,11689,1,BSExtraDataList::GetMapMarkerData_140113090
@@ -3463,6 +3467,7 @@ sseid,aeid,confidence,name
 19143,19545,1,TESObjectREFR::GetSavedFormType_*
 19152,19562,1,
 19168,19582,1,
+19169,19584,2,
 19172,19587,1,
 19201,19627,3,RE::TESObjectREFR::HasQuestObject
 19204,19630,3,Actor::GetShieldObjectSlot
@@ -3527,6 +3532,7 @@ sseid,aeid,confidence,name
 19363,19790,1,TESObjectREFR::SetPosition_*
 19369,19796,1,
 19371,19798,1,TESObjectREFR::sub_*
+19372,19799,2,TESObjectREFR::MoveRefToNewSpace
 19373,19800,1,TESForm::sub_*
 19378,19805,1,TESObjectREFR::sub_*
 19379,19806,1,
@@ -5987,6 +5993,7 @@ sseid,aeid,confidence,name
 33737,34521,1,MagicTarget::sub_*
 33739,34523,1,MagicTarget::IPostCreationModification::sub_*
 33740,34524,1,
+33741,34525,2,MagicTarget::AddTargetData::CheckAddEffect
 33742,34526,3,papyrus_extender::events::game::magictargetapply_0x1e8
 33749,34533,1,MagicTarget::sub_*
 33751,34535,1,MagicTarget::sub_*
