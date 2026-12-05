@@ -71,8 +71,13 @@ from there on every merge.
 
 ## Commits & PRs
 
-- Conventional Commits, title ≤ 50 chars. New/corrected ids → `feat:`. Release commits
-  (`chore(release): X.Y.Z [skip ci]`) are bot-authored — never hand-write one.
+- Conventional Commits, title ≤ 50 chars. The release is only `id,offset` for `database.csv`
+  rows with status ≥ 2, so only those rows carry `feat:` or `fix:`: an id newly released (added
+  at status ≥ 2, or raised from below 2) → `feat:`; a corrected VR address, or an id withdrawn by
+  lowering its status below 2 → `fix:`. Changes that leave the release output unchanged (names,
+  status moves within 2-4 or within 0-1, `se_ae.csv` rows) → `docs:`. Non-data work keeps its
+  usual type (`ci:`, `build:`, …). Release commits (`chore(release): X.Y.Z [skip ci]`)
+  are bot-authored — never hand-write one.
 - Never force-push or rewrite history on `main` without explicit instruction.
 - If a fix in a *consuming* repo (e.g. `EngineFixesSkyrim64`, `CommonLibVR`) depends on an id
   or mapping this repo doesn't have yet, land the address-library PR here first and reference
