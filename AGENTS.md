@@ -71,8 +71,9 @@ from there on every merge.
 
 ## Commits & PRs
 
-- Conventional Commits, title ≤ 50 chars. `database.csv` is the release source, so new or
-  corrected rows there → `feat:`. `se_ae.csv` is not released, so a PR touching only it
+- Conventional Commits, title ≤ 50 chars. The release is only `id,offset` for `database.csv`
+  rows with status ≥ 2, so a change to those (a new id, a corrected VR address, or a status
+  crossing 2) → `feat:`. Name-only `database.csv` changes and `se_ae.csv` rows are not released
   → `docs:`. Release commits (`chore(release): X.Y.Z [skip ci]`) are bot-authored —
   never hand-write one.
 - Never force-push or rewrite history on `main` without explicit instruction.
