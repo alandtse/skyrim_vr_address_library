@@ -11923,6 +11923,7 @@ id,sse,vr,status,name
 100326,0x1412dd610,0x14131ca40,2,bool BSParticleShaderProperty::SetupGeometry(BSGeometry* a_geometry)
 100327,0x1412dd620,0x14131ca50,2,"RenderPassArray* BSParticleShaderProperty::GetRenderPasses(BSGeometry* a_geometry, std::uint32_t a_arg2, BSShaderAccumulator* a_accumulator)"
 100339,0x1412de040,0x14131d4c0,2,NiSourceTexture* BSParticleShaderProperty::GetBaseTexture()
+100342,0x1412de120,0x14131d5a0,2,"void BSParticleShaderGeometry::UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 100350,0x1412de620,0x14131daa0,2,void BSMaterialObject::EnsureLoaded()
 100368,0x1412dfa80,0x14131f020,2,"void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* a_targetRoot, std::uint16_t a_depthLimit, std::uint16_t a_arg3, bool a_nodeFilterFunc(const BSFixedString&))"
 100369,0x1412dfd80,0x14131f320,2,std::uint32_t BSParticleShaderGeometryEmitter::GetObjectCount()
