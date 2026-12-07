@@ -9194,6 +9194,7 @@ id,sse,vr,status,name
 72880,0x140d07410,0x140d4dfb0,2,bool BSPSysHavokUpdateModifier::RegisterStreamables(NiStream& a_stream)
 72881,0x140d07460,0x140d4e000,2,void BSPSysHavokUpdateModifier::SaveBinary(NiStream& a_stream)
 72882,0x140d074a0,0x140d4e040,2,bool BSPSysHavokUpdateModifier::IsEqual(NiObject* a_object)
+72883,0x140d07530,0x140d4e0d0,3,BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::Create()
 72887,0x140d07730,0x140d4e2d0,2,"bool BSPSysHavokUpdateModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 72888,0x140d077e0,0x140d4e380,2,"void BSPSysHavokUpdateModifier::Initialize(NiPSysData* a_particleData, std::uint16_t a_arg2, NiPoint3* a_arg3)"
 72889,0x140d07970,0x140d4e510,2,void BSPSysHavokUpdateModifier::PostLinkObject(NiStream& a_stream)
@@ -9236,6 +9237,7 @@ id,sse,vr,status,name
 72995,0x140d0adf0,0x140d519c0,2,bool NiPSysMeshUpdateModifier::RegisterStreamables(NiStream& a_stream)
 72996,0x140d0ae60,0x140d51a30,2,void NiPSysMeshUpdateModifier::SaveBinary(NiStream& a_stream)
 72997,0x140d0aef0,0x140d51ac0,2,bool NiPSysMeshUpdateModifier::IsEqual(NiObject* a_object)
+72998,0x140d0afc0,0x140d51b90,3,NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::Create()
 73000,0x140d0b120,0x140d51cf0,2,"bool NiPSysMeshUpdateModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73001,0x140d0b290,0x140d51e60,2,"void NiPSysMeshUpdateModifier::Initialize(NiPSysData* a_particleData, std::uint16_t a_arg2, NiPoint3* a_arg3)"
 73003,0x140d0b470,0x140d52040,2,void NiPSysMeshUpdateModifier::PostLinkObject(NiStream& a_stream)
@@ -9270,6 +9272,7 @@ id,sse,vr,status,name
 73085,0x140d0d790,0x140d54380,2,bool NiPSysAirFieldModifier::RegisterStreamables(NiStream& a_stream)
 73086,0x140d0d7a0,0x140d54390,2,void NiPSysAirFieldModifier::SaveBinary(NiStream& a_stream)
 73090,0x140d0db50,0x140d54740,2,"bool NiPSysAirFieldModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+73092,0x140d0e390,0x140d54f90,3,NiPSysAirFieldModifier* NiPSysAirFieldModifier::NiPSysAirFieldModifier()
 73099,0x140d0ecb0,0x140d558c0,2,NiObject* NiPSysAirFieldSpreadCtlr::CreateClone(NiCloningProcess& a_cloning)
 73100,0x140d0ed90,0x140d559a0,2,void NiPSysAirFieldSpreadCtlr::LoadBinary(NiStream& a_stream)
 73101,0x140d0eda0,0x140d559b0,2,void NiPSysAirFieldSpreadCtlr::LinkObject(NiStream& a_stream)
@@ -9300,6 +9303,7 @@ id,sse,vr,status,name
 73155,0x140d10970,0x140d57580,2,void NiPSysBoundUpdateModifier::LinkObject(NiStream& a_stream)
 73156,0x140d10980,0x140d57590,2,bool NiPSysBoundUpdateModifier::RegisterStreamables(NiStream& a_stream)
 73157,0x140d10990,0x140d575a0,2,void NiPSysBoundUpdateModifier::SaveBinary(NiStream& a_stream)
+73159,0x140d10a30,0x140d57640,3,NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::Create()
 73163,0x140d11080,0x140d57eb0,2,void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* a_target)
 73171,0x140d11b50,0x140d58f30,2,NiObject* NiPSysBoxEmitter::CreateClone(NiCloningProcess& a_cloning)
 73173,0x140d11c90,0x140d59070,2,void NiPSysBoxEmitter::LoadBinary(NiStream& a_stream)
@@ -9318,6 +9322,7 @@ id,sse,vr,status,name
 73204,0x140d12b40,0x140d59f20,2,void NiPSysColorModifier::LinkObject(NiStream& a_stream)
 73205,0x140d12b80,0x140d59f60,2,bool NiPSysColorModifier::RegisterStreamables(NiStream& a_stream)
 73206,0x140d12bd0,0x140d59fb0,2,void NiPSysColorModifier::SaveBinary(NiStream& a_stream)
+73208,0x140d12c60,0x140d5a040,3,NiPSysColorModifier* NiPSysColorModifier::Create()
 73210,0x140d12da0,0x140d5a180,2,"bool NiPSysColorModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73216,0x140d13040,0x140d5a420,2,NiObject* NiPSysData::CreateClone(NiCloningProcess& a_cloning)
 73218,0x140d13570,0x140d5a9a0,2,void NiPSysData::LoadBinary(NiStream& a_stream)
@@ -9328,6 +9333,7 @@ id,sse,vr,status,name
 73237,0x140d13f10,0x140d5b350,2,bool NiPSysDragFieldModifier::RegisterStreamables(NiStream& a_stream)
 73238,0x140d13f20,0x140d5b360,2,void NiPSysDragFieldModifier::SaveBinary(NiStream& a_stream)
 73239,0x140d13fa0,0x140d5b3e0,2,bool NiPSysDragFieldModifier::IsEqual(NiObject* a_object)
+73240,0x140d14010,0x140d5b450,3,NiPSysDragFieldModifier* NiPSysDragFieldModifier::Create()
 73242,0x140d14160,0x140d5b5a0,2,"bool NiPSysDragFieldModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73250,0x140d14b50,0x140d5bfa0,2,NiObject* NiPSysDragModifier::CreateClone(NiCloningProcess& a_cloning)
 73252,0x140d14c90,0x140d5c0e0,2,void NiPSysDragModifier::LoadBinary(NiStream& a_stream)
@@ -9417,6 +9423,7 @@ id,sse,vr,status,name
 73433,0x140d18280,0x140d5f6e0,2,bool NiPSysGravityFieldModifier::RegisterStreamables(NiStream& a_stream)
 73434,0x140d18290,0x140d5f6f0,2,void NiPSysGravityFieldModifier::SaveBinary(NiStream& a_stream)
 73438,0x140d18430,0x140d5f890,2,"bool NiPSysGravityFieldModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+73440,0x140d18970,0x140d5fde0,3,NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::NiPSysGravityFieldModifier()
 73446,0x140d18dd0,0x140d60250,2,NiObject* NiPSysGravityStrengthCtlr::CreateClone(NiCloningProcess& a_cloning)
 73447,0x140d18eb0,0x140d60330,2,void NiPSysGravityStrengthCtlr::LoadBinary(NiStream& a_stream)
 73448,0x140d18ec0,0x140d60340,2,void NiPSysGravityStrengthCtlr::LinkObject(NiStream& a_stream)
@@ -9430,6 +9437,7 @@ id,sse,vr,status,name
 73465,0x140d193c0,0x140d60840,2,bool NiPSysGrowFadeModifier::RegisterStreamables(NiStream& a_stream)
 73466,0x140d193d0,0x140d60850,2,void NiPSysGrowFadeModifier::SaveBinary(NiStream& a_stream)
 73467,0x140d194f0,0x140d60970,2,bool NiPSysGrowFadeModifier::IsEqual(NiObject* a_object)
+73468,0x140d19560,0x140d609e0,3,NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::Create()
 73470,0x140d196c0,0x140d60b40,2,"bool NiPSysGrowFadeModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73475,0x140d19840,0x140d60cd0,2,NiObject* NiPSysInitialRotAngleCtlr::CreateClone(NiCloningProcess& a_cloning)
 73476,0x140d19920,0x140d60db0,2,void NiPSysInitialRotAngleCtlr::LoadBinary(NiStream& a_stream)
@@ -9483,6 +9491,7 @@ id,sse,vr,status,name
 73620,0x140d1e990,0x140d65e20,2,bool NiPSysPositionModifier::RegisterStreamables(NiStream& a_stream)
 73621,0x140d1e9a0,0x140d65e30,2,void NiPSysPositionModifier::SaveBinary(NiStream& a_stream)
 73622,0x140d1e9b0,0x140d65e40,2,bool NiPSysPositionModifier::IsEqual(NiObject* a_object)
+73623,0x140d1e9c0,0x140d65e50,3,NiPSysPositionModifier* NiPSysPositionModifier::Create()
 73625,0x140d1ead0,0x140d65f60,2,"bool NiPSysPositionModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73630,0x140d1ec30,0x140d660c0,2,NiObject* NiPSysRadialFieldModifier::CreateClone(NiCloningProcess& a_cloning)
 73631,0x140d1ed20,0x140d661b0,2,void NiPSysRadialFieldModifier::LoadBinary(NiStream& a_stream)
@@ -9490,6 +9499,7 @@ id,sse,vr,status,name
 73633,0x140d1ed90,0x140d66220,2,bool NiPSysRadialFieldModifier::RegisterStreamables(NiStream& a_stream)
 73634,0x140d1eda0,0x140d66230,2,void NiPSysRadialFieldModifier::SaveBinary(NiStream& a_stream)
 73635,0x140d1ee00,0x140d66290,2,bool NiPSysRadialFieldModifier::IsEqual(NiObject* a_object)
+73636,0x140d1ee20,0x140d662b0,3,NiPSysRadialFieldModifier* NiPSysRadialFieldModifier::Create()
 73638,0x140d1ef70,0x140d66400,2,"bool NiPSysRadialFieldModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73645,0x140d1f5e0,0x140d66a80,2,NiObject* NiPSysResetOnLoopCtlr::CreateClone(NiCloningProcess& a_cloning)
 73646,0x140d1f6d0,0x140d66b70,2,void NiPSysResetOnLoopCtlr::LoadBinary(NiStream& a_stream)
@@ -9514,6 +9524,7 @@ id,sse,vr,status,name
 73678,0x140d20790,0x140d67c40,2,bool NiPSysSpawnModifier::RegisterStreamables(NiStream& a_stream)
 73679,0x140d207a0,0x140d67c50,2,void NiPSysSpawnModifier::SaveBinary(NiStream& a_stream)
 73680,0x140d20950,0x140d67e00,2,bool NiPSysSpawnModifier::IsEqual(NiObject* a_object)
+73681,0x140d209e0,0x140d67e90,3,NiPSysSpawnModifier* NiPSysSpawnModifier::Create()
 73683,0x140d20b80,0x140d68030,2,"bool NiPSysSpawnModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73689,0x140d20cb0,0x140d68160,2,NiObject* NiPSysSphereEmitter::CreateClone(NiCloningProcess& a_cloning)
 73691,0x140d20dc0,0x140d68270,2,void NiPSysSphereEmitter::LoadBinary(NiStream& a_stream)
@@ -9531,12 +9542,14 @@ id,sse,vr,status,name
 73723,0x140d22210,0x140d696c0,2,void NiPSysTurbulenceFieldModifier::LinkObject(NiStream& a_stream)
 73724,0x140d22220,0x140d696d0,2,bool NiPSysTurbulenceFieldModifier::RegisterStreamables(NiStream& a_stream)
 73725,0x140d22230,0x140d696e0,2,void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& a_stream)
+73727,0x140d222e0,0x140d69790,3,NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Create()
 73729,0x140d22430,0x140d698e0,2,"bool NiPSysTurbulenceFieldModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73737,0x140d22d00,0x140d6a1c0,2,NiObject* NiPSysVortexFieldModifier::CreateClone(NiCloningProcess& a_cloning)
 73739,0x140d22e50,0x140d6a310,2,void NiPSysVortexFieldModifier::LoadBinary(NiStream& a_stream)
 73740,0x140d22e90,0x140d6a350,2,void NiPSysVortexFieldModifier::LinkObject(NiStream& a_stream)
 73741,0x140d22ea0,0x140d6a360,2,bool NiPSysVortexFieldModifier::RegisterStreamables(NiStream& a_stream)
 73742,0x140d22eb0,0x140d6a370,2,void NiPSysVortexFieldModifier::SaveBinary(NiStream& a_stream)
+73744,0x140d22f50,0x140d6a410,3,NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::Create()
 73746,0x140d230a0,0x140d6a560,2,"bool NiPSysVortexFieldModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73754,0x140d240a0,0x140d6b560,2,NiObject* BSStripPSysData::CreateClone(NiCloningProcess& a_cloning)
 73756,0x140d242f0,0x140d6b7b0,2,void BSStripPSysData::LoadBinary(NiStream& a_stream)
@@ -9549,6 +9562,7 @@ id,sse,vr,status,name
 73783,0x140d25b40,0x140d6d000,2,bool BSPSysRecycleBoundModifier::RegisterStreamables(NiStream& a_stream)
 73784,0x140d25b90,0x140d6d050,2,void BSPSysRecycleBoundModifier::SaveBinary(NiStream& a_stream)
 73785,0x140d25be0,0x140d6d0a0,2,bool BSPSysRecycleBoundModifier::IsEqual(NiObject* a_object)
+73787,0x140d25d00,0x140d6d1c0,3,BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier()
 73789,0x140d25de0,0x140d6d2a0,2,"bool BSPSysRecycleBoundModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73794,0x140d263c0,0x140d6d890,2,NiObject* BSPSysInheritVelocityModifier::CreateClone(NiCloningProcess& a_cloning)
 73796,0x140d264e0,0x140d6d9b0,2,void BSPSysInheritVelocityModifier::LoadBinary(NiStream& a_stream)
@@ -9967,6 +9981,7 @@ id,sse,vr,status,name
 75329,0x140d64220,0x140dae340,2,void BSPSysStripUpdateModifier::LinkObject(NiStream& a_stream)
 75330,0x140d64230,0x140dae350,2,bool BSPSysStripUpdateModifier::RegisterStreamables(NiStream& a_stream)
 75331,0x140d64240,0x140dae360,2,void BSPSysStripUpdateModifier::SaveBinary(NiStream& a_stream)
+75333,0x140d642f0,0x140dae410,3,BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::Create()
 75335,0x140d64430,0x140dae550,2,"bool BSPSysStripUpdateModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 75336,0x140d644d0,0x140dae5f0,2,"void BSPSysStripUpdateModifier::Initialize(NiPSysData* a_particleData, std::uint16_t a_arg2, NiPoint3* a_arg3)"
 75341,0x140d64580,0x140dae6a0,2,NiObject* BSPSysSubTexModifier::CreateClone(NiCloningProcess& a_cloning)
@@ -12057,6 +12072,7 @@ id,sse,vr,status,name
 101481,0x1413240c0,0x14136a2d0,2,bool BSPSysLODModifier::RegisterStreamables(NiStream& a_stream)
 101482,0x1413240d0,0x14136a2e0,2,void BSPSysLODModifier::SaveBinary(NiStream& a_stream)
 101483,0x1413241c0,0x14136a3d0,2,bool BSPSysLODModifier::IsEqual(NiObject* a_object)
+101484,0x141324230,0x14136a440,3,BSPSysLODModifier* BSPSysLODModifier::Create()
 101486,0x1413243a0,0x14136a5b0,2,"bool BSPSysLODModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 101491,0x141324500,0x141356630,3,BSShadowDirectionalLight* BSShadowDirectionalLight::ctor(uint32_t a_shadowCount)
 101493,0x141324ac0,0x141356c30,3,"void BSShadowDirectionalLight::TransformClipSpacePlanes(REX::W32::D3DXMatrix* a_matrix1, REX::W32::D3DXMatrix* a_matrix2)"
