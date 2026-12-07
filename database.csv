@@ -9186,7 +9186,7 @@ id,sse,vr,status,name
 72860,0x140d05e50,0x140d4c9f0,2,void NiPSysGravityModifier::SaveBinary(NiStream& a_stream)
 72861,0x140d05fc0,0x140d4cb60,2,bool NiPSysGravityModifier::IsEqual(NiObject* a_object)
 72862,0x140d060a0,0x140d4cc40,3,NiPSysGravityModifier* NiPSysGravityModifier::Create()
-72863,0x140d06140,0x140d4cce0,3,NiPSysGravityModifier* NiPSysGravityModifier::NiPSysGravityModifier(const char* a_name, NiAVObject* a_gravityObj, NiPoint3* a_axis, float a_decay, float a_strength, uint32_t a_forceType, float a_turbulence, float a_scale)
+72863,0x140d06140,0x140d4cce0,3,"NiPSysGravityModifier* NiPSysGravityModifier::NiPSysGravityModifier(const char* a_name, NiAVObject* a_gravityObj, NiPoint3* a_axis, float a_decay, float a_strength, uint32_t a_forceType, float a_turbulence, float a_scale)"
 72864,0x140d06200,0x140d4cda0,2,"bool NiPSysGravityModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 72875,0x140d07200,0x140d4dda0,2,void NiPSysModifier::SetActive(bool a_active)
 72876,0x140d07210,0x140d4ddb0,2,NiObject* BSPSysHavokUpdateModifier::CreateClone(NiCloningProcess& a_cloning)
@@ -9309,7 +9309,7 @@ id,sse,vr,status,name
 73119,0x140d0f230,0x140d55e40,2,void NiPSysAgeDeathModifier::SaveBinary(NiStream& a_stream)
 73120,0x140d0f2b0,0x140d55ec0,2,bool NiPSysAgeDeathModifier::IsEqual(NiObject* a_object)
 73121,0x140d0f330,0x140d55f40,3,NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::Create()
-73122,0x140d0f3f0,0x140d56000,3,NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::NiPSysAgeDeathModifier(const char* a_name, bool a_spawnOnDeath, NiPSysSpawnModifier* a_spawnModifier)
+73122,0x140d0f3f0,0x140d56000,3,"NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::NiPSysAgeDeathModifier(const char* a_name, bool a_spawnOnDeath, NiPSysSpawnModifier* a_spawnModifier)"
 73123,0x140d0f470,0x140d56080,2,"bool NiPSysAgeDeathModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73129,0x140d0f780,0x140d56390,2,NiObject* NiPSysBombModifier::CreateClone(NiCloningProcess& a_cloning)
 73131,0x140d0f900,0x140d56510,2,void NiPSysBombModifier::LoadBinary(NiStream& a_stream)
@@ -9318,7 +9318,7 @@ id,sse,vr,status,name
 73134,0x140d0fa60,0x140d56670,2,void NiPSysBombModifier::SaveBinary(NiStream& a_stream)
 73135,0x140d0fb70,0x140d56780,2,bool NiPSysBombModifier::IsEqual(NiObject* a_object)
 73136,0x140d0fc30,0x140d56840,3,NiPSysBombModifier* NiPSysBombModifier::Create()
-73137,0x140d0fd10,0x140d56920,3,NiPSysBombModifier* NiPSysBombModifier::NiPSysBombModifier(const char* a_name, NiAVObject* a_bombObj, NiPoint3* a_axis, float a_decay, float a_deltaV, uint32_t a_decayType, uint32_t a_symmetryType)
+73137,0x140d0fd10,0x140d56920,3,"NiPSysBombModifier* NiPSysBombModifier::NiPSysBombModifier(const char* a_name, NiAVObject* a_bombObj, NiPoint3* a_axis, float a_decay, float a_deltaV, uint32_t a_decayType, uint32_t a_symmetryType)"
 73138,0x140d0fdc0,0x140d569d0,2,"bool NiPSysBombModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73152,0x140d107a0,0x140d573b0,2,NiObject* NiPSysBoundUpdateModifier::CreateClone(NiCloningProcess& a_cloning)
 73154,0x140d108d0,0x140d574e0,2,void NiPSysBoundUpdateModifier::LoadBinary(NiStream& a_stream)
@@ -9374,7 +9374,7 @@ id,sse,vr,status,name
 73255,0x140d14dc0,0x140d5c210,2,void NiPSysDragModifier::SaveBinary(NiStream& a_stream)
 73256,0x140d14ea0,0x140d5c2f0,2,bool NiPSysDragModifier::IsEqual(NiObject* a_object)
 73257,0x140d14f60,0x140d5c3b0,3,NiPSysDragModifier* NiPSysDragModifier::Create()
-73258,0x140d15000,0x140d5c450,3,NiPSysDragModifier* NiPSysDragModifier::NiPSysDragModifier(const char* a_name, NiAVObject* a_dragObj, NiPoint3* a_axis, float a_percentage, float a_range, float a_rangeFalloff)
+73258,0x140d15000,0x140d5c450,3,"NiPSysDragModifier* NiPSysDragModifier::NiPSysDragModifier(const char* a_name, NiAVObject* a_dragObj, NiPoint3* a_axis, float a_percentage, float a_range, float a_rangeFalloff)"
 73259,0x140d150b0,0x140d5c500,2,"bool NiPSysDragModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 73267,0x140d15930,0x140d5cd90,2,bool NiPSysEmitterCtlrData::RegisterStreamables(NiStream& a_stream)
 73268,0x140d15940,0x140d5cda0,2,void NiPSysEmitterCtlrData::SaveBinary(NiStream& a_stream)
@@ -9660,7 +9660,7 @@ id,sse,vr,status,name
 73839,0x140d277f0,0x140d6ecc0,2,void NiPSysFieldModifier::LinkObject(NiStream& a_stream)
 73841,0x140d27840,0x140d6ed10,2,void NiPSysFieldModifier::SaveBinary(NiStream& a_stream)
 73842,0x140d27950,0x140d6ee20,2,bool NiPSysFieldModifier::IsEqual(NiObject* a_object)
-73843,0x140d279f0,0x140d6eec0,3,NiPSysFieldModifier* NiPSysFieldModifier::NiPSysFieldModifier(const char* a_name, NiAVObject* a_fieldObject, float a_magnitude, float a_attenuation, bool a_useMaxDistance, float a_maxDistance)
+73843,0x140d279f0,0x140d6eec0,3,"NiPSysFieldModifier* NiPSysFieldModifier::NiPSysFieldModifier(const char* a_name, NiAVObject* a_fieldObject, float a_magnitude, float a_attenuation, bool a_useMaxDistance, float a_maxDistance)"
 73853,0x140d27f20,0x140d6f3f0,2,void NiPSysModifierBoolCtlr::LoadBinary(NiStream& a_stream)
 73854,0x140d27f60,0x140d6f430,2,void NiPSysModifierBoolCtlr::LinkObject(NiStream& a_stream)
 73858,0x140d28060,0x140d6f530,2,void NiPSysModifierBoolCtlr::Update(NiUpdateData& a_data)
@@ -10088,7 +10088,7 @@ id,sse,vr,status,name
 75346,0x140d64870,0x140dae990,2,void BSPSysSubTexModifier::SaveBinary(NiStream& a_stream)
 75347,0x140d649f0,0x140daeb10,2,bool BSPSysSubTexModifier::IsEqual(NiObject* a_object)
 75348,0x140d64a80,0x140daeba0,3,BSPSysSubTexModifier* BSPSysSubTexModifier::Create()
-75349,0x140d64b30,0x140daec50,3,BSPSysSubTexModifier* BSPSysSubTexModifier::BSPSysSubTexModifier(const char* a_name, float a_startFrame, float a_startFrameFudge, float a_endFrame, float a_loopStartFrame, float a_loopStartFrameFudge, float a_frameCount, float a_frameCountFudge)
+75349,0x140d64b30,0x140daec50,3,"BSPSysSubTexModifier* BSPSysSubTexModifier::BSPSysSubTexModifier(const char* a_name, float a_startFrame, float a_startFrameFudge, float a_endFrame, float a_loopStartFrame, float a_loopStartFrameFudge, float a_frameCount, float a_frameCountFudge)"
 75350,0x140d64bf0,0x140daed10,2,"bool BSPSysSubTexModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 75355,0x140d64e30,0x140daef50,2,NiObject* BSPSysScaleModifier::CreateClone(NiCloningProcess& a_cloning)
 75357,0x140d64f90,0x140daf0b0,2,void BSPSysScaleModifier::LoadBinary(NiStream& a_stream)
@@ -10096,7 +10096,7 @@ id,sse,vr,status,name
 75359,0x140d65050,0x140daf170,2,bool BSPSysScaleModifier::RegisterStreamables(NiStream& a_stream)
 75360,0x140d65060,0x140daf180,2,void BSPSysScaleModifier::SaveBinary(NiStream& a_stream)
 75362,0x140d650e0,0x140daf200,3,BSPSysScaleModifier* BSPSysScaleModifier::Create()
-75363,0x140d651a0,0x140daf2c0,3,BSPSysScaleModifier* BSPSysScaleModifier::BSPSysScaleModifier(const char* a_name, BSTableCurve* a_scaleCurve)
+75363,0x140d651a0,0x140daf2c0,3,"BSPSysScaleModifier* BSPSysScaleModifier::BSPSysScaleModifier(const char* a_name, BSTableCurve* a_scaleCurve)"
 75365,0x140d65290,0x140daf3b0,2,"bool BSPSysScaleModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 75372,0x140d65540,0x140daf660,2,void BSLagBoneController::LoadBinary(NiStream& a_stream)
 75373,0x140d65640,0x140daf760,2,void BSLagBoneController::LinkObject(NiStream& a_stream)
@@ -12159,7 +12159,7 @@ id,sse,vr,status,name
 101465,0x141323170,0x141369380,2,void BSPSysSimpleColorModifier::SaveBinary(NiStream& a_stream)
 101466,0x1413232e0,0x1413694f0,2,bool BSPSysSimpleColorModifier::IsEqual(NiObject* a_object)
 101467,0x1413233a0,0x1413695b0,3,BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Create()
-101468,0x141323470,0x141369680,3,BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* a_name, NiColorA* a_color1, NiColorA* a_color2, NiColorA* a_color3, float a_fadeInPercent, float a_fadeOutPercent, float a_color1EndPercent, float a_color1StartPercent, float a_color2EndPercent, float a_color2StartPercent)
+101468,0x141323470,0x141369680,3,"BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* a_name, NiColorA* a_color1, NiColorA* a_color2, NiColorA* a_color3, float a_fadeInPercent, float a_fadeOutPercent, float a_color1EndPercent, float a_color1StartPercent, float a_color2EndPercent, float a_color2StartPercent)"
 101469,0x141323550,0x141369760,2,"bool BSPSysSimpleColorModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 101470,0x141323810,0x141369a20,2,void BSPSysSimpleColorModifier::SetSystemPointer(NiParticleSystem* a_target)
 101472,0x1413238d0,0x141369ae0,3,void BSPSysSimpleColorModifier::CreateUniqueMeshMaterials()
