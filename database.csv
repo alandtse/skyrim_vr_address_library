@@ -9260,8 +9260,17 @@ id,sse,vr,status,name
 73019,0x140d0ba30,0x140d52600,2,void NiPSysUpdateCtlr::Update(NiUpdateData& a_data)
 73020,0x140d0bba0,0x140d52770,2,void NiPSysUpdateCtlr::SetTarget(NiObjectNET* a_target)
 73021,0x140d0bc50,0x140d52820,2,bool NiPSysUpdateCtlr::TargetIsRequiredType()
+73025,0x140d0bd00,0x140d528d0,2,NiObject* NiMeshPSysData::CreateClone(NiCloningProcess& a_cloning)
+73027,0x140d0be60,0x140d52a30,2,void NiMeshPSysData::LoadBinary(NiStream& a_stream)
+73028,0x140d0c0b0,0x140d52c80,2,void NiMeshPSysData::LinkObject(NiStream& a_stream)
 73029,0x140d0c120,0x140d52cf0,2,bool NiMeshPSysData::RegisterStreamables(NiStream& a_stream)
 73030,0x140d0c170,0x140d52d40,2,void NiMeshPSysData::SaveBinary(NiStream& a_stream)
+73031,0x140d0c2d0,0x140d52ea0,2,bool NiMeshPSysData::IsEqual(NiObject* a_object)
+73034,0x140d0c4c0,0x140d53090,2,void NiMeshPSysData::RemoveParticle(std::uint16_t a_particleCount)
+73035,0x140d0c660,0x140d53230,2,void NiMeshPSysData::ResolveAddedParticles()
+73037,0x140d0c700,0x140d532d0,2,void NiMeshPSysData::SetActiveVertexCount(std::uint16_t a_vertexCount)
+73039,0x140d0c990,0x140d53570,2,void NiMeshPSysData::ProcessClone(NiCloningProcess& a_cloning)
+73040,0x140d0c9d0,0x140d535b0,3,NiMeshPSysData* NiMeshPSysData::NiMeshPSysData()
 73051,0x140d0cdd0,0x140d539c0,2,NiObject* NiPSysAirFieldAirFrictionCtlr::CreateClone(NiCloningProcess& a_cloning)
 73052,0x140d0ceb0,0x140d53aa0,2,void NiPSysAirFieldAirFrictionCtlr::LoadBinary(NiStream& a_stream)
 73053,0x140d0cec0,0x140d53ab0,2,void NiPSysAirFieldAirFrictionCtlr::LinkObject(NiStream& a_stream)
@@ -9331,10 +9340,14 @@ id,sse,vr,status,name
 73182,0x140d120b0,0x140d59490,2,"void NiPSysBoxEmitter::EmitInVolume(const NiTransform& a_transform, NiPoint3* a_position, NiPoint3* a_velocity)"
 73186,0x140d122e0,0x140d596c0,2,NiObject* NiPSysColliderManager::CreateClone(NiCloningProcess& a_cloning)
 73188,0x140d12440,0x140d59820,2,void NiPSysColliderManager::LoadBinary(NiStream& a_stream)
+73189,0x140d12470,0x140d59850,2,void NiPSysColliderManager::LinkObject(NiStream& a_stream)
 73190,0x140d124d0,0x140d598b0,2,bool NiPSysColliderManager::RegisterStreamables(NiStream& a_stream)
 73191,0x140d12520,0x140d59900,2,void NiPSysColliderManager::SaveBinary(NiStream& a_stream)
 73192,0x140d12560,0x140d59940,2,bool NiPSysColliderManager::IsEqual(NiObject* a_object)
+73193,0x140d125d0,0x140d599b0,3,NiPSysColliderManager* NiPSysColliderManager::Create()
+73194,0x140d12690,0x140d59a70,3,"NiPSysColliderManager* NiPSysColliderManager::NiPSysColliderManager(const char* a_name, NiPSysCollider* a_colliders)"
 73195,0x140d12700,0x140d59ae0,2,"bool NiPSysColliderManager::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+73196,0x140d128e0,0x140d59cc0,2,void NiPSysColliderManager::ProcessClone(NiCloningProcess& a_cloning)
 73201,0x140d129e0,0x140d59dc0,2,NiObject* NiPSysColorModifier::CreateClone(NiCloningProcess& a_cloning)
 73203,0x140d12b10,0x140d59ef0,2,void NiPSysColorModifier::LoadBinary(NiStream& a_stream)
 73204,0x140d12b40,0x140d59f20,2,void NiPSysColorModifier::LinkObject(NiStream& a_stream)
@@ -9527,6 +9540,11 @@ id,sse,vr,status,name
 73604,0x140d1d460,0x140d648f0,2,bool NiPSysPlanarCollider::RegisterStreamables(NiStream& a_stream)
 73605,0x140d1d470,0x140d64900,2,void NiPSysPlanarCollider::SaveBinary(NiStream& a_stream)
 73606,0x140d1d530,0x140d649c0,2,bool NiPSysPlanarCollider::IsEqual(NiObject* a_object)
+73608,0x140d1d750,0x140d64be0,3,"NiPSysPlanarCollider* NiPSysPlanarCollider::NiPSysPlanarCollider(float a_bounce, bool a_spawnOnCollide, bool a_dieOnCollide, NiPSysSpawnModifier* a_spawnModifier, NiAVObject* a_colliderObject, float a_width, float a_height, NiPoint3* a_xAxis, NiPoint3* a_yAxis)"
+73609,0x140d1d880,0x140d64d10,2,"NiPSysCollider* NiPSysPlanarCollider::TestCollision(float a_systemTime, float& a_time, NiPSysData* a_particleData, std::uint16_t a_index, NiPoint3* a_position)"
+73610,0x140d1dfa0,0x140d65430,2,"void NiPSysPlanarCollider::OnCollision(float a_time, NiPSysData* a_particleData, std::uint16_t a_index, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+73611,0x140d1e0c0,0x140d65550,2,void NiPSysPlanarCollider::UpdateTransforms()
+73612,0x140d1e6d0,0x140d65b60,2,void NiPSysPlanarCollider::ProcessClone(NiCloningProcess& a_cloning)
 73617,0x140d1e890,0x140d65d20,2,NiObject* NiPSysPositionModifier::CreateClone(NiCloningProcess& a_cloning)
 73618,0x140d1e970,0x140d65e00,2,void NiPSysPositionModifier::LoadBinary(NiStream& a_stream)
 73619,0x140d1e980,0x140d65e10,2,void NiPSysPositionModifier::LinkObject(NiStream& a_stream)
@@ -9584,6 +9602,11 @@ id,sse,vr,status,name
 73708,0x140d21540,0x140d689f0,2,bool NiPSysSphericalCollider::RegisterStreamables(NiStream& a_stream)
 73709,0x140d21550,0x140d68a00,2,void NiPSysSphericalCollider::SaveBinary(NiStream& a_stream)
 73710,0x140d215c0,0x140d68a70,2,bool NiPSysSphericalCollider::IsEqual(NiObject* a_object)
+73712,0x140d21700,0x140d68bb0,3,"NiPSysSphericalCollider* NiPSysSphericalCollider::NiPSysSphericalCollider(float a_bounce, bool a_spawnOnCollide, bool a_dieOnCollide, NiPSysSpawnModifier* a_spawnModifier, NiAVObject* a_colliderObject, float a_radius)"
+73713,0x140d21820,0x140d68cd0,2,"NiPSysCollider* NiPSysSphericalCollider::TestCollision(float a_systemTime, float& a_time, NiPSysData* a_particleData, std::uint16_t a_index, NiPoint3* a_position)"
+73714,0x140d21ab0,0x140d68f60,2,"void NiPSysSphericalCollider::OnCollision(float a_time, NiPSysData* a_particleData, std::uint16_t a_index, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+73715,0x140d21bc0,0x140d69070,2,void NiPSysSphericalCollider::UpdateTransforms()
+73716,0x140d21e90,0x140d69340,2,void NiPSysSphericalCollider::ProcessClone(NiCloningProcess& a_cloning)
 73720,0x140d22000,0x140d694b0,2,NiObject* NiPSysTurbulenceFieldModifier::CreateClone(NiCloningProcess& a_cloning)
 73722,0x140d22170,0x140d69620,2,void NiPSysTurbulenceFieldModifier::LoadBinary(NiStream& a_stream)
 73723,0x140d22210,0x140d696c0,2,void NiPSysTurbulenceFieldModifier::LinkObject(NiStream& a_stream)
@@ -9617,9 +9640,11 @@ id,sse,vr,status,name
 73798,0x140d265f0,0x140d6dac0,2,bool BSPSysInheritVelocityModifier::RegisterStreamables(NiStream& a_stream)
 73799,0x140d26600,0x140d6dad0,2,void BSPSysInheritVelocityModifier::SaveBinary(NiStream& a_stream)
 73800,0x140d266d0,0x140d6dba0,2,bool BSPSysInheritVelocityModifier::IsEqual(NiObject* a_object)
+73802,0x140d26840,0x140d6dd10,3,BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier()
 73803,0x140d26920,0x140d6ddf0,2,"bool BSPSysInheritVelocityModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
-73804,0x140d269e0,0x140d6deb0,2,"void BSPSysInheritVelocityModifier::Initialize(NiPSysData* a_particleData, std::uint16_t a_arg2, NiPoint3* a_arg3)"
+73804,0x140d269e0,0x140d6deb0,2,"void BSPSysInheritVelocityModifier::Initialize(NiPSysData* a_particleData, std::uint16_t a_index, NiPoint3* a_position)"
 73805,0x140d26af0,0x140d6dfc0,2,void BSPSysInheritVelocityModifier::HandleReset()
+73806,0x140d26b30,0x140d6e000,2,void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& a_cloning)
 73811,0x140d26c80,0x140d6e150,2,void NiPSysVolumeEmitter::LoadBinary(NiStream& a_stream)
 73812,0x140d26cb0,0x140d6e180,2,void NiPSysVolumeEmitter::LinkObject(NiStream& a_stream)
 73814,0x140d26d00,0x140d6e1d0,2,void NiPSysVolumeEmitter::SaveBinary(NiStream& a_stream)
@@ -9643,6 +9668,9 @@ id,sse,vr,status,name
 73870,0x140d28550,0x140d6fa20,2,bool NiPSysCollider::RegisterStreamables(NiStream& a_stream)
 73871,0x140d285a0,0x140d6fa70,2,void NiPSysCollider::SaveBinary(NiStream& a_stream)
 73872,0x140d286a0,0x140d6fb70,2,bool NiPSysCollider::IsEqual(NiObject* a_object)
+73874,0x140d287e0,0x140d6fcb0,2,"void NiPSysCollider::OnCollision(float a_time, NiPSysData* a_particleData, std::uint16_t a_index, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+73875,0x140d28890,0x140d6fd60,2,void NiPSysCollider::ProcessClone(NiCloningProcess& a_cloning)
+73876,0x140d289e0,0x140d6feb0,3,"NiPSysCollider* NiPSysCollider::NiPSysCollider(float a_bounce, bool a_spawnOnCollide, bool a_dieOnCollide, NiPSysSpawnModifier* a_spawnModifier)"
 73882,0x140d28c40,0x140d70310,3,"Setting * SettingT<T1>::SetStringValue_140D28C40 (Setting * a_this, char * a_string)"
 73893,0x140d29090,0x140d70fb0,3,"void BSTaskManager::BSTaskManager(BSTaskManager* a_this, std::uint32_t a_extraNodes, std::uint32_t a_threadCount, std::uint32_t a_bucketCount)"
 73894,0x140d292e0,0x140d71200,3,void BSTaskManager::~BSTaskManager(BSTaskManager* a_this)
@@ -9772,6 +9800,7 @@ id,sse,vr,status,name
 74530,0x140d43b30,0x140d8ca60,2,"void BSDamageStage::UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 74535,0x140d43c20,0x140d8cb50,2,void BSAttachTechniques::AttachTechniqueInput::Clear()
 74547,0x140d44430,0x140d8d360,2,NiObject* PArrayPoint::CreateClone(NiCloningProcess& a_cloning)
+74548,0x140d44450,0x140d8d380,3,PArrayPoint* PArrayPoint::PArrayPoint()
 74549,0x140d444e0,0x140d8d410,2,NiObject* BSPSysArrayEmitter::CreateClone(NiCloningProcess& a_cloning)
 74551,0x140d44630,0x140d8d560,2,void BSPSysArrayEmitter::LoadBinary(NiStream& a_stream)
 74552,0x140d44640,0x140d8d570,2,void BSPSysArrayEmitter::LinkObject(NiStream& a_stream)
