@@ -352,6 +352,7 @@ id,sse,vr,status,name
 13777,0x1401774e0,0x1401873f0,3,void BSPointerHandleManager::FreeHandle(std::uint32_t* a_handle)
 13787,0x140177770,0x140187680,2,BGSStoryManagerTreeForm* BGSStoryManagerTreeForm::GetChild(std::uint32_t a_idx)
 13789,0x140177790,0x1401876a0,3,RE::Sky::GetSingleton
+13836,0x1401799d0,0x140189880,3,void NiPoint3::Normalize()
 13855,0x14017a700,0x14018a5b0,4,"bool TESFile::OpenTES(NiFile::OpenMode a_accessMode, bool a_lock)"
 13857,0x14017ad40,0x14018abf0,4,bool TESFile::CloseTES(bool a_force)
 13860,0x14017b000,0x14018aeb0,3,RE::TESFile::ReadHeader
@@ -3080,6 +3081,7 @@ id,sse,vr,status,name
 30528,0x140492c30,0x1404a2bd0,2,PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::PathingRequestFlyTakeOff()
 30602,0x1404945d0,0x1404a4570,2,PathingRequestRotate* PathingRequestRotate::PathingRequestRotate()
 30633,0x140494e40,0x1404a4de0,2,std::uint32_t GetPathingRequestStopMovingType()
+30664,0x140496d90,0x1404a6d30,3,float NiPoint3::Unitize()
 30737,0x1404a1430,0x1404b13d0,3,"BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(BGSTerrainNode* a_node, BSStream& a_stream)"
 30739,0x1404a17c0,0x1404b1760,3,void BGSDistantObjectBlock::Detach()
 30741,0x1404a18d0,0x1404b1870,3,void BGSDistantObjectBlock::Attach()
