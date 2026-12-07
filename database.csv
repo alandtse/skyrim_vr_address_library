@@ -659,6 +659,7 @@ id,sse,vr,status,name
 16465,0x1402086a0,0x140219ff0,2,void BGSAddonNode::InitializeData()
 16466,0x1402086c0,0x14021a010,2,bool BGSAddonNode::Load(TESFile* a_mod)
 16467,0x140208980,0x14021a2d0,2,void BGSAddonNode::InitItemImpl()
+16470,0x140208ad0,0x14021a420,2,void BGSAddonNode::EnsureMasterParticleSystem(BSValueNode* a_node)
 16472,0x140208c40,0x14021a590,2,BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::Ctor()
 16486,0x140209110,0x14021aa60,2,"const char* ConcreteFormFactory<BGSAddonNode,94>::GetFormName()"
 16488,0x140209130,0x14021aa80,2,"const char* ConcreteObjectFormFactory<BGSAddonNode,94,41,6>::GetObjectName()"
@@ -1124,7 +1125,7 @@ id,sse,vr,status,name
 19204,0x14028ba70,0x14029d1a0,3,std::int32_t Actor::GetShieldObjectSlot()
 19205,0x14028baa0,0x14029d1d0,3,std::int32_t Actor::GetBodyObject()
 19206,0x14028bad0,0x14029d200,3,bool NiNode::AttachAddonNode()
-19207,0x14028bce0,0x14029d410,3,bool NiNode::DetachFemaleAddonNode()
+19207,0x14028bce0,0x14029d410,3,bool NiNode::RegisterAddonNodeEmitters()
 19209,0x14028beb0,0x14029d5e0,3,bool NiNode::ActivateAddonNode()
 19212,0x14028c120,0x14029d850,3,bool NiNode::HasAddonNodes()
 19219,0x14028c3f0,0x14029db20,2,bool TESObjectREFR::HasKeywordHelper(const BGSKeyword* a_keyword)
