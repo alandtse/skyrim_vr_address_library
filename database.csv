@@ -9587,6 +9587,7 @@ id,sse,vr,status,name
 73680,0x140d20950,0x140d67e00,2,bool NiPSysSpawnModifier::IsEqual(NiObject* a_object)
 73681,0x140d209e0,0x140d67e90,3,NiPSysSpawnModifier* NiPSysSpawnModifier::Create()
 73683,0x140d20b80,0x140d68030,2,"bool NiPSysSpawnModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+73684,0x140d20b90,0x140d68040,2,"void NiPSysSpawnModifier::SpawnFromParticle(NiPSysModifier* a_source, float a_time, std::uint16_t a_index, NiParticleSystem* a_system, NiPoint3* a_position, NiColorA* a_rotation)"
 73689,0x140d20cb0,0x140d68160,2,NiObject* NiPSysSphereEmitter::CreateClone(NiCloningProcess& a_cloning)
 73691,0x140d20dc0,0x140d68270,2,void NiPSysSphereEmitter::LoadBinary(NiStream& a_stream)
 73692,0x140d20e20,0x140d682d0,2,void NiPSysSphereEmitter::LinkObject(NiStream& a_stream)
@@ -10010,7 +10011,12 @@ id,sse,vr,status,name
 75124,0x140d5e0c0,0x140da71d0,2,"void BSMasterParticleSystem::UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 75125,0x140d5e190,0x140da72a0,2,"void BSMasterParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 75126,0x140d5e220,0x140da7330,2,"void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
+75128,0x140d5e2d0,0x140da73e0,2,void BSMasterParticleSystem::AddEmitterObject(NiAVObject* a_emitterObject)
+75129,0x140d5e320,0x140da7430,2,void BSMasterParticleSystem::ClearEmitterObjects()
+75130,0x140d5e3b0,0x140da74c0,2,void BSMasterParticleSystem::ResetParticleSystems()
 75132,0x140d5e430,0x140da7540,2,"void BSMasterParticleSystem::EmitFromEmitterObjects(NiPSysEmitter* a_emitter, float a_time, uint32_t a_count, const float* a_spawnOffsets, uint32_t a_maxEmitters)"
+75135,0x140d5e760,0x140da7870,2,void BSMasterParticleSystem::PruneEmitterObjects()
+75136,0x140d5e810,0x140da7920,2,bool BSMasterParticleSystem::HasActiveParticles()
 75148,0x140d5ede0,0x140da8dc0,2,NiObject* BSProceduralLightningController::CreateClone(NiCloningProcess& a_cloning)
 75150,0x140d5ef80,0x140da8f60,2,void BSProceduralLightningController::LoadBinary(NiStream& a_stream)
 75151,0x140d5eff0,0x140da8fd0,2,void BSProceduralLightningController::LinkObject(NiStream& a_stream)
