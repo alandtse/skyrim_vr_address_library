@@ -9318,6 +9318,7 @@ id,sse,vr,status,name
 73157,0x140d10990,0x140d575a0,2,void NiPSysBoundUpdateModifier::SaveBinary(NiStream& a_stream)
 73159,0x140d10a30,0x140d57640,3,NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::Create()
 73163,0x140d11080,0x140d57eb0,2,void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* a_target)
+73170,0x140d119e0,0x140d58d70,2,void NiPSysBoundUpdateModifier::SetUpdateSkip(uint16_t a_skip)
 73171,0x140d11b50,0x140d58f30,2,NiObject* NiPSysBoxEmitter::CreateClone(NiCloningProcess& a_cloning)
 73173,0x140d11c90,0x140d59070,2,void NiPSysBoxEmitter::LoadBinary(NiStream& a_stream)
 73174,0x140d11d50,0x140d59130,2,void NiPSysBoxEmitter::LinkObject(NiStream& a_stream)
