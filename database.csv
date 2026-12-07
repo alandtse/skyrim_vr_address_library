@@ -9247,6 +9247,7 @@ id,sse,vr,status,name
 73014,0x140d0b910,0x140d524e0,2,bool NiPSysUpdateCtlr::RegisterStreamables(NiStream& a_stream)
 73015,0x140d0b920,0x140d524f0,2,void NiPSysUpdateCtlr::SaveBinary(NiStream& a_stream)
 73016,0x140d0b930,0x140d52500,2,bool NiPSysUpdateCtlr::IsEqual(NiObject* a_object)
+73017,0x140d0b940,0x140d52510,3,NiPSysUpdateCtlr* NiPSysUpdateCtlr::Create()
 73019,0x140d0ba30,0x140d52600,2,void NiPSysUpdateCtlr::Update(NiUpdateData& a_data)
 73020,0x140d0bba0,0x140d52770,2,void NiPSysUpdateCtlr::SetTarget(NiObjectNET* a_target)
 73021,0x140d0bc50,0x140d52820,2,bool NiPSysUpdateCtlr::TargetIsRequiredType()
@@ -9526,6 +9527,7 @@ id,sse,vr,status,name
 73648,0x140d1f6f0,0x140d66b90,2,bool NiPSysResetOnLoopCtlr::RegisterStreamables(NiStream& a_stream)
 73649,0x140d1f700,0x140d66ba0,2,void NiPSysResetOnLoopCtlr::SaveBinary(NiStream& a_stream)
 73650,0x140d1f710,0x140d66bb0,2,bool NiPSysResetOnLoopCtlr::IsEqual(NiObject* a_object)
+73651,0x140d1f720,0x140d66bc0,3,NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr::Create()
 73653,0x140d1f810,0x140d66cb0,2,void NiPSysResetOnLoopCtlr::Update(NiUpdateData& a_data)
 73654,0x140d1f880,0x140d66d20,2,bool NiPSysResetOnLoopCtlr::TargetIsRequiredType()
 73658,0x140d1f930,0x140d66dd0,2,NiObject* NiPSysRotationModifier::CreateClone(NiCloningProcess& a_cloning)
@@ -9872,6 +9874,7 @@ id,sse,vr,status,name
 74995,0x140d57f70,0x140da0f80,2,bool BSPSysMultiTargetEmitterCtlr::RegisterStreamables(NiStream& a_stream)
 74996,0x140d57f90,0x140da0fa0,2,void BSPSysMultiTargetEmitterCtlr::SaveBinary(NiStream& a_stream)
 74997,0x140d58010,0x140da1020,2,bool BSPSysMultiTargetEmitterCtlr::IsEqual(NiObject* a_object)
+74998,0x140d58070,0x140da1080,3,BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::Create()
 75002,0x140d582f0,0x140da1300,2,void BSPSysMultiTargetEmitterCtlr::Update(NiUpdateData& a_data)
 75008,0x140d58800,0x140da1810,4,void BSGeometryListCullingProcess::~BSGeometryListCullingProcess()
 75009,0x140d58850,0x140da1860,3,"void BSGeometryListCullingProcess::AppendNonAccum(BSGeometry* a_geometry, int a_alphaGroupIndex)"
