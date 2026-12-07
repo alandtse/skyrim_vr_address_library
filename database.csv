@@ -3586,6 +3586,7 @@ id,sse,vr,status,name
 34131,0x140560c80,0x140566ef0,2,void ShaderReferenceEffect::UpdateAttachState()
 34132,0x140560e40,0x1405670b0,3,void ShaderReferenceEffect::AttachShaderEffect()
 34134,0x140561910,0x140567b80,2,BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateParticleEmitter(BSParticleShaderProperty* a_property)
+34136,0x140561cc0,0x140567f30,2,bool ShaderReferenceEffect::IsEquipmentOrMagicNode(const BSFixedString& a_name)
 34139,0x140561eb0,0x140568120,3,BSParticleShaderCollisionEmitter* BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter()
 34140,0x140561f40,0x1405681b0,3,BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::BSParticleShaderGeometryEmitter()
 34171,0x140562b70,0x140568de0,2,void ShaderReferenceEffect::SetInterfaceEffect(bool a_set)
@@ -9927,7 +9928,10 @@ id,sse,vr,status,name
 74821,0x140d51b70,0x140d9a990,3,"void BSTArray<NiPointer<NiAVObject>>::PushBack(BSTArray<NiPointer<NiAVObject>>* a_array, NiAVObject* a_object)"
 74832,0x140d522b0,0x140d9b240,3,void* BSCullingProcess::PopFreeQueueEntry(void* a_pool)
 74839,0x140d527a0,0x140d9b730,2,NiObject* BSParticleSystemManager::CreateClone(NiCloningProcess& a_cloning)
+74849,0x140d52d80,0x140d9bd10,2,"void BSParticleSystemManager::AddEmitterObject(std::uint32_t a_index, NiAVObject* a_emitterObject)"
+74853,0x140d52fc0,0x140d9bf50,2,"void BSParticleSystemManager::UpdateMasterParticleSystemAt(NiUpdateData& a_data, std::uint32_t a_index)"
 74857,0x140d53440,0x140d9c3d0,3,bool BSParticleSystemManager::IsValidMasterParticleSystem(std::uint32_t a_index)
+74858,0x140d53480,0x140d9c410,2,"void BSParticleSystemManager::CreateMasterParticleSystem(void** a_model, bool a_alwaysLoaded, std::uint32_t a_index, std::uint32_t a_maxParticles, BSValueNode* a_node)"
 74860,0x140d53670,0x140d9c600,3,BSMasterParticleSystem* BSParticleSystemManager::GetMasterParticleSystemAt(std::uint32_t a_index)
 74880,0x140d54200,0x140d9d190,2,NiObject* BSFurnitureMarkerNode::CreateClone(NiCloningProcess& a_cloning)
 74882,0x140d54330,0x140d9d2c0,2,void BSFurnitureMarkerNode::LoadBinary(NiStream& a_stream)
@@ -20195,6 +20199,7 @@ id,sse,vr,status,name
 524623,0x1430241b8,0x14317ca38,3,RE::NiRTTI_NiBSBoneLODController
 524626,0x1430241d8,0x14317ca58,3,RE::NiRTTI_BSCullingProcess
 524629,0x1430241f8,0x14317ca78,3,RE::NiRTTI_BSParticleSystemManager
+524630,0x143024208,0x14317ca88,4,BSParticleSystemManager* gParticleSystemManager
 524633,0x143024220,0x14317caa0,3,RE::NiRTTI_BSFurnitureMarkerNode
 524648,0x1430242a0,0x14317cb20,3,RE::NiRTTI_BSBound
 524676,0x143024330,0x14317cbb0,3,RE::NiRTTI_BSMultiBoundNode
