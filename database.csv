@@ -9584,6 +9584,7 @@ id,sse,vr,status,name
 73839,0x140d277f0,0x140d6ecc0,2,void NiPSysFieldModifier::LinkObject(NiStream& a_stream)
 73841,0x140d27840,0x140d6ed10,2,void NiPSysFieldModifier::SaveBinary(NiStream& a_stream)
 73842,0x140d27950,0x140d6ee20,2,bool NiPSysFieldModifier::IsEqual(NiObject* a_object)
+73843,0x140d279f0,0x140d6eec0,3,NiPSysFieldModifier* NiPSysFieldModifier::NiPSysFieldModifier(const char* a_name, NiAVObject* a_fieldObject, float a_magnitude, float a_attenuation, bool a_useMaxDistance, float a_maxDistance)
 73853,0x140d27f20,0x140d6f3f0,2,void NiPSysModifierBoolCtlr::LoadBinary(NiStream& a_stream)
 73854,0x140d27f60,0x140d6f430,2,void NiPSysModifierBoolCtlr::LinkObject(NiStream& a_stream)
 73858,0x140d28060,0x140d6f530,2,void NiPSysModifierBoolCtlr::Update(NiUpdateData& a_data)
