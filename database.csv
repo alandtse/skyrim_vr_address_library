@@ -9178,6 +9178,7 @@ id,sse,vr,status,name
 72837,0x140d05070,0x140d4bc10,2,NiInterpolator* NiPSysEmitterCtlr::CreatePoseInterpolator(std::uint16_t a_index)
 72843,0x140d05390,0x140d4bf30,2,bool NiPSysEmitterCtlr::InterpTargetIsCorrectType(NiObjectNET* a_target)
 72844,0x140d05430,0x140d4bfd0,2,bool NiPSysEmitterCtlr::TargetIsRequiredType()
+72845,0x140d054d0,0x140d4c070,2,void NiPSysEmitterCtlr::EmitParticles(...)
 72855,0x140d05b20,0x140d4c6c0,2,NiObject* NiPSysGravityModifier::CreateClone(NiCloningProcess& a_cloning)
 72857,0x140d05c80,0x140d4c820,2,void NiPSysGravityModifier::LoadBinary(NiStream& a_stream)
 72858,0x140d05e00,0x140d4c9a0,2,void NiPSysGravityModifier::LinkObject(NiStream& a_stream)
@@ -9210,11 +9211,18 @@ id,sse,vr,status,name
 72924,0x140d08d20,0x140d4f8f0,2,void NiPSysCylinderEmitter::SaveBinary(NiStream& a_stream)
 72925,0x140d08db0,0x140d4f980,2,bool NiPSysCylinderEmitter::IsEqual(NiObject* a_object)
 72926,0x140d08e00,0x140d4f9d0,3,NiPSysCylinderEmitter* NiPSysCylinderEmitter::Create()
+72927,0x140d08ec0,0x140d4fa90,3,NiPSysCylinderEmitter* NiPSysCylinderEmitter::NiPSysCylinderEmitter(...)
+72929,0x140d08fd0,0x140d4fba0,3,NiPSysCylinderEmitter* NiPSysCylinderEmitter::NiPSysCylinderEmitter()
+72930,0x140d09000,0x140d4fbd0,2,"void NiPSysCylinderEmitter::EmitInVolume(const NiTransform& a_transform, NiPoint3* a_position, NiPoint3* a_velocity)"
+72934,0x140d09250,0x140d4fe20,2,void NiPSysVolumeEmitter::SetEmitterObject(NiAVObject* a_object)
 72935,0x140d09260,0x140d4fe30,2,NiObject* BSStripParticleSystem::CreateClone(NiCloningProcess& a_cloning)
 72948,0x140d09580,0x140d50150,2,void NiPSysEmitter::LoadBinary(NiStream& a_stream)
 72951,0x140d097c0,0x140d50390,2,void NiPSysEmitter::SaveBinary(NiStream& a_stream)
 72952,0x140d099e0,0x140d505b0,2,bool NiPSysEmitter::IsEqual(NiObject* a_object)
 72953,0x140d09aa0,0x140d50670,2,"bool NiPSysEmitter::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+72954,0x140d09ad0,0x140d506a0,2,"void NiPSysEmitter::EmitParticles(float a_time, uint32_t a_count, const float* a_spawnOffsets)"
+72955,0x140d09ec0,0x140d50a90,3,NiPSysEmitter* NiPSysEmitter::NiPSysEmitter(...)
+72956,0x140d09fd0,0x140d50ba0,3,NiPSysEmitter* NiPSysEmitter::NiPSysEmitter()
 72960,0x140d0a0c0,0x140d50c90,2,void NiPSysModifierCtlr::LoadBinary(NiStream& a_stream)
 72963,0x140d0a130,0x140d50d00,2,void NiPSysModifierCtlr::SaveBinary(NiStream& a_stream)
 72966,0x140d0a250,0x140d50e20,2,void NiPSysModifierCtlr::SetTarget(NiObjectNET* a_target)
@@ -9317,6 +9325,9 @@ id,sse,vr,status,name
 73176,0x140d11d70,0x140d59150,2,void NiPSysBoxEmitter::SaveBinary(NiStream& a_stream)
 73177,0x140d11e30,0x140d59210,2,bool NiPSysBoxEmitter::IsEqual(NiObject* a_object)
 73178,0x140d11e90,0x140d59270,3,NiPSysBoxEmitter* NiPSysBoxEmitter::Create()
+73179,0x140d11f50,0x140d59330,3,NiPSysBoxEmitter* NiPSysBoxEmitter::NiPSysBoxEmitter(...)
+73181,0x140d12070,0x140d59450,3,NiPSysBoxEmitter* NiPSysBoxEmitter::NiPSysBoxEmitter()
+73182,0x140d120b0,0x140d59490,2,"void NiPSysBoxEmitter::EmitInVolume(const NiTransform& a_transform, NiPoint3* a_position, NiPoint3* a_velocity)"
 73186,0x140d122e0,0x140d596c0,2,NiObject* NiPSysColliderManager::CreateClone(NiCloningProcess& a_cloning)
 73188,0x140d12440,0x140d59820,2,void NiPSysColliderManager::LoadBinary(NiStream& a_stream)
 73190,0x140d124d0,0x140d598b0,2,bool NiPSysColliderManager::RegisterStreamables(NiStream& a_stream)
@@ -9330,6 +9341,7 @@ id,sse,vr,status,name
 73206,0x140d12bd0,0x140d59fb0,2,void NiPSysColorModifier::SaveBinary(NiStream& a_stream)
 73208,0x140d12c60,0x140d5a040,3,NiPSysColorModifier* NiPSysColorModifier::Create()
 73210,0x140d12da0,0x140d5a180,2,"bool NiPSysColorModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
+73215,0x140d12fd0,0x140d5a3b0,2,void NiPSysColorModifier::SetColorData(...)
 73216,0x140d13040,0x140d5a420,2,NiObject* NiPSysData::CreateClone(NiCloningProcess& a_cloning)
 73218,0x140d13570,0x140d5a9a0,2,void NiPSysData::LoadBinary(NiStream& a_stream)
 73221,0x140d137b0,0x140d5abe0,2,void NiPSysData::SaveBinary(NiStream& a_stream)
@@ -9495,6 +9507,11 @@ id,sse,vr,status,name
 73540,0x140d1a920,0x140d61db0,2,void NiPSysMeshEmitter::SaveBinary(NiStream& a_stream)
 73541,0x140d1aa30,0x140d61ec0,2,bool NiPSysMeshEmitter::IsEqual(NiObject* a_object)
 73542,0x140d1ab50,0x140d61fe0,3,NiPSysMeshEmitter* NiPSysMeshEmitter::Create()
+73543,0x140d1abf0,0x140d62080,3,NiPSysMeshEmitter* NiPSysMeshEmitter::NiPSysMeshEmitter(...)
+73547,0x140d1b020,0x140d624b0,3,NiPSysMeshEmitter* NiPSysMeshEmitter::NiPSysMeshEmitter()
+73548,0x140d1b100,0x140d62590,2,"void NiPSysMeshEmitter::GetEmitPositionAndVelocity(NiPoint3* a_position, NiPoint3* a_velocity)"
+73549,0x140d1b1c0,0x140d62650,2,bool NiPSysMeshEmitter::EmitFromTriangle(...)
+73550,0x140d1b6f0,0x140d62b80,2,void NiPSysMeshEmitter::FinalizeEmission(...)
 73585,0x140d1ce30,0x140d642c0,2,NiObject* NiPSysModifierActiveCtlr::CreateClone(NiCloningProcess& a_cloning)
 73586,0x140d1cf10,0x140d643a0,2,void NiPSysModifierActiveCtlr::LoadBinary(NiStream& a_stream)
 73587,0x140d1cf20,0x140d643b0,2,void NiPSysModifierActiveCtlr::LinkObject(NiStream& a_stream)
@@ -9557,6 +9574,9 @@ id,sse,vr,status,name
 73693,0x140d20e30,0x140d682e0,2,bool NiPSysSphereEmitter::RegisterStreamables(NiStream& a_stream)
 73694,0x140d20e40,0x140d682f0,2,void NiPSysSphereEmitter::SaveBinary(NiStream& a_stream)
 73696,0x140d20ef0,0x140d683a0,3,NiPSysSphereEmitter* NiPSysSphereEmitter::Create()
+73697,0x140d20fb0,0x140d68460,3,NiPSysSphereEmitter* NiPSysSphereEmitter::NiPSysSphereEmitter(...)
+73699,0x140d210b0,0x140d68560,3,NiPSysSphereEmitter* NiPSysSphereEmitter::NiPSysSphereEmitter()
+73700,0x140d210e0,0x140d68590,2,"void NiPSysSphereEmitter::EmitInVolume(const NiTransform& a_transform, NiPoint3* a_position, NiPoint3* a_velocity)"
 73704,0x140d21370,0x140d68820,2,NiObject* NiPSysSphericalCollider::CreateClone(NiCloningProcess& a_cloning)
 73706,0x140d21490,0x140d68940,2,void NiPSysSphericalCollider::LoadBinary(NiStream& a_stream)
 73707,0x140d21500,0x140d689b0,2,void NiPSysSphericalCollider::LinkObject(NiStream& a_stream)
@@ -9603,6 +9623,9 @@ id,sse,vr,status,name
 73812,0x140d26cb0,0x140d6e180,2,void NiPSysVolumeEmitter::LinkObject(NiStream& a_stream)
 73814,0x140d26d00,0x140d6e1d0,2,void NiPSysVolumeEmitter::SaveBinary(NiStream& a_stream)
 73815,0x140d26d40,0x140d6e210,2,bool NiPSysVolumeEmitter::IsEqual(NiObject* a_object)
+73817,0x140d26e80,0x140d6e350,3,NiPSysVolumeEmitter* NiPSysVolumeEmitter::NiPSysVolumeEmitter(...)
+73818,0x140d26f70,0x140d6e440,3,NiPSysVolumeEmitter* NiPSysVolumeEmitter::NiPSysVolumeEmitter()
+73819,0x140d26fa0,0x140d6e470,2,"void NiPSysVolumeEmitter::GetEmitPositionAndVelocity(NiPoint3* a_position, NiPoint3* a_velocity)"
 73823,0x140d27250,0x140d6e720,2,void NiPSysModifierFloatCtlr::LoadBinary(NiStream& a_stream)
 73824,0x140d27290,0x140d6e760,2,void NiPSysModifierFloatCtlr::LinkObject(NiStream& a_stream)
 73828,0x140d27390,0x140d6e860,2,void NiPSysModifierFloatCtlr::Update(NiUpdateData& a_data)
@@ -9755,7 +9778,13 @@ id,sse,vr,status,name
 74554,0x140d44660,0x140d8d590,2,void BSPSysArrayEmitter::SaveBinary(NiStream& a_stream)
 74555,0x140d44670,0x140d8d5a0,2,bool BSPSysArrayEmitter::IsEqual(NiObject* a_object)
 74556,0x140d44680,0x140d8d5b0,3,BSPSysArrayEmitter* BSPSysArrayEmitter::Create()
+74557,0x140d44720,0x140d8d650,3,BSPSysArrayEmitter* BSPSysArrayEmitter::BSPSysArrayEmitter(...)
+74558,0x140d44850,0x140d8d780,2,void BSPSysArrayEmitter::SetEmitterObject(NiAVObject* a_object)
+74560,0x140d44a00,0x140d8d930,2,void BSPSysArrayEmitter::RebuildEmitterNodes()
+74561,0x140d44b20,0x140d8da50,2,void BSPSysArrayEmitter::AddEmitterNode(NiAVObject* a_node)
+74562,0x140d44c40,0x140d8db70,3,BSPSysArrayEmitter* BSPSysArrayEmitter::BSPSysArrayEmitter()
 74564,0x140d44cc0,0x140d8dbf0,2,void BSPSysArrayEmitter::PostLinkObject(NiStream& a_stream)
+74566,0x140d44d70,0x140d8dca0,2,"void BSPSysArrayEmitter::EmitInVolume(const NiTransform& a_transform, NiPoint3* a_position, NiPoint3* a_velocity)"
 74583,0x140d457b0,0x140d8e6e0,2,NiObject* BSMultiStreamInstanceTriShape::CreateClone(NiCloningProcess& a_cloning)
 74596,0x140d464e0,0x140d8f410,3,std::uint32_t BSMultiStreamInstanceTriShape::AddGroupGIDStream(void* a_stream)
 74598,0x140d46810,0x140d8f740,3,"void BSMultiStreamInstanceTriShape::AddQueuedGroup(std::uint32_t a_numInstances, std::uint16_t* a_instanceData, std::uint32_t a_numShortsPerInstance, BSTArray<std::uint32_t>* a_groupIndicies, float a_boundsPadding)"
@@ -9882,6 +9911,7 @@ id,sse,vr,status,name
 74997,0x140d58010,0x140da1020,2,bool BSPSysMultiTargetEmitterCtlr::IsEqual(NiObject* a_object)
 74998,0x140d58070,0x140da1080,3,BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::Create()
 75002,0x140d582f0,0x140da1300,2,void BSPSysMultiTargetEmitterCtlr::Update(NiUpdateData& a_data)
+75004,0x140d58520,0x140da1530,2,void BSPSysMultiTargetEmitterCtlr::EmitParticles(...)
 75008,0x140d58800,0x140da1810,4,void BSGeometryListCullingProcess::~BSGeometryListCullingProcess()
 75009,0x140d58850,0x140da1860,3,"void BSGeometryListCullingProcess::AppendNonAccum(BSGeometry* a_geometry, int a_alphaGroupIndex)"
 75010,0x140d588a0,0x140da19b0,4,"void BSGeometryListCullingProcess::SubmitCollectedGeometry(BSCullingProcess* a_process, bool a_useJobs)"
@@ -9949,6 +9979,7 @@ id,sse,vr,status,name
 75124,0x140d5e0c0,0x140da71d0,2,"void BSMasterParticleSystem::UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 75125,0x140d5e190,0x140da72a0,2,"void BSMasterParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 75126,0x140d5e220,0x140da7330,2,"void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
+75132,0x140d5e430,0x140da7540,2,void BSMasterParticleSystem::EmitFromEmitterObjects(...)
 75148,0x140d5ede0,0x140da8dc0,2,NiObject* BSProceduralLightningController::CreateClone(NiCloningProcess& a_cloning)
 75150,0x140d5ef80,0x140da8f60,2,void BSProceduralLightningController::LoadBinary(NiStream& a_stream)
 75151,0x140d5eff0,0x140da8fd0,2,void BSProceduralLightningController::LinkObject(NiStream& a_stream)
