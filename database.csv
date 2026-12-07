@@ -1805,6 +1805,7 @@ id,sse,vr,status,name
 25200,0x1403987c0,0x1403a8040,2,"ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable)"
 25202,0x140398860,0x1403a80e0,2,void ZoneEntry::RemoveTarget(const ObjectRefHandle& a_target)
 25205,0x140398900,0x1403a8180,2,NiObject* bhkCartTether::CreateClone(NiCloningProcess& a_cloning)
+25250,0x14039a980,0x1403aa200,3,void NiTransform::Invert(NiTransform* a_result)
 25262,0x14039b080,0x1403aa900,4,"bool CellMopp::BuildLandCollision(CellMopp* a_mopp, const LandCollisionDesc* a_desc)"
 25270,0x14039bb90,0x1403ab410,2,void CellMopp::HeightFieldWeldingTasklet::Process()
 25296,0x14039c690,0x1403abf10,2,void FOCollisionListener::ContactPointCallback(const hkpContactPointEvent&)
@@ -8259,6 +8260,8 @@ id,sse,vr,status,name
 68688,0x140c4c360,0x140c91410,4,"std::uint32_t BSResource::LooseFileStream::DoRead(void* a_dst, std::uint64_t a_bytes, std::uint64_t* a_read)"
 68794,0x140c51720,0x140c967d0,2,std::uint32_t BSResource::CacheDrive::Impl::ThreadProc()
 68820,0x140c51f70,0x140c97030,4,float NiPoint3::GetPolarAngle (NiPoint3 * a_this)
+68823,0x140c52160,0x140c97220,3,void NiPoint3::LoadBinary(NiStream* a_stream)
+68824,0x140c52220,0x140c972e0,3,void NiPoint3::SaveBinary(NiStream* a_stream)
 68832,0x140c526b0,0x140c97770,2,bool NiObject::RegisterStreamables(NiStream& a_stream)
 68834,0x140c526e0,0x140c977a0,2,bool NiObject::IsEqual(NiObject* a_object)
 68835,0x140c52750,0x140c97810,4,NiObject* NiObject::clone_140C52750(NiObject *a_this)
@@ -8289,6 +8292,9 @@ id,sse,vr,status,name
 68976,0x140c59cc0,0x140c9f270,2,bool NiStream::Load3(const char* a_path)
 68980,0x140c59f90,0x140c9f540,2,bool NiStream::Load1(NiBinaryStream* a_stream)
 68981,0x140c59fe0,0x140c9f590,2,bool NiStream::Save1(NiBinaryStream* a_stream)
+68995,0x140c5a610,0x140c9fbc0,3,void NiStream::LoadFixedString(BSFixedString* a_out)
+68996,0x140c5a6c0,0x140c9fc70,3,void NiStream::SaveFixedString(BSFixedString* a_string)
+68997,0x140c5a760,0x140c9fd10,3,void NiStream::LoadSizedFixedString(BSFixedString* a_out)
 69002,0x140c5ac30,0x140ca01e0,4,void NiStream::LoadLinkID
 69021,0x140c5c040,0x140ca15f0,2,bool NiStream::SaveStream()
 69022,0x140c5c200,0x140ca17b0,2,void NiStream::RegisterObjects()
@@ -8354,6 +8360,8 @@ id,sse,vr,status,name
 69311,0x140c67cd0,0x140cadf10,3,NiAlphaProperty* CreateNiAlphaProperty()
 69314,0x140c67ea0,0x140cae0e0,4,void InitSinCosLUT()
 69315,0x140c67f30,0x140cae170,3,"float NiFastATan2(float a_y, float a_x)"
+69321,0x140c683d0,0x140cae610,3,void NiColorA::LoadBinary(NiStream* a_stream)
+69322,0x140c684c0,0x140cae700,3,void NiColorA::SaveBinary(NiStream* a_stream)
 69331,0x140c68870,0x140caeab0,2,"void NiSourceTexture::GetTextureDimensionsAndMipInfo(std::uint32_t* width, std::uint32_t* height, std::uint32_t* mipLevels, std::uint32_t* arraySize)"
 69335,0x140c68d20,0x140caef60,3,NiSourceTexture* CreateSourceTexture(const BSFixedString& a_name)
 69349,0x140c69110,0x140caf350,2,NiObject* BSFlattenedBoneTree::CreateClone(NiCloningProcess& a_cloning)
@@ -11876,6 +11884,7 @@ id,sse,vr,status,name
 100781,0x141302780,0x1413450a0,3,BSCubeMapCamera* BSCubeMapCamera::Dtor(std::uint32_t a_flags)
 100786,0x141302d40,0x141345660,2,bool BSWaterShaderMaterial::DoIsCopy(BSShaderMaterial* a_other)
 100787,0x141303090,0x1413459b0,2,std::uint32_t BSWaterShaderMaterial::ComputeCRC32(uint32_t srcHash)
+100793,0x1413033a0,0x141345cc0,3,bool NiColorA::operator==(NiColorA* a_rhs)
 100799,0x141303da0,0x1413466c0,2,"void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param)"
 100804,0x1413045e0,0x141346f00,2,NiObject* BSFogProperty::CreateClone([[maybe_unused]] NiCloningProcess& a_cloning)
 100810,0x1413047f0,0x14134b330,3,BSShadowLight::ctor
@@ -12039,6 +12048,7 @@ id,sse,vr,status,name
 101468,0x141323470,0x141369680,3,BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* a_name, NiColorA* a_color1, NiColorA* a_color2, NiColorA* a_color3, float a_fadeInPercent, float a_fadeOutPercent, float a_color1EndPercent, float a_color1StartPercent, float a_color2EndPercent, float a_color2StartPercent)
 101469,0x141323550,0x141369760,2,"bool BSPSysSimpleColorModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)"
 101470,0x141323810,0x141369a20,2,void BSPSysSimpleColorModifier::SetSystemPointer(NiParticleSystem* a_target)
+101472,0x1413238d0,0x141369ae0,3,void BSPSysSimpleColorModifier::CreateUniqueMeshMaterials()
 101477,0x141323e40,0x14136a050,2,NiObject* BSPSysLODModifier::CreateClone(NiCloningProcess& a_cloning)
 101479,0x141323f80,0x14136a190,2,void BSPSysLODModifier::LoadBinary(NiStream& a_stream)
 101480,0x1413240b0,0x14136a2c0,2,void BSPSysLODModifier::LinkObject(NiStream& a_stream)
