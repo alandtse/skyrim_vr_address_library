@@ -8539,9 +8539,16 @@ id,sse,vr,status,name
 70018,0x140c86290,0x140cccb70,2,bool NiIntegersExtraData::IsEqual(NiObject* a_object)
 70048,0x140c87a50,0x140cce350,2,void NiParticlesData::SaveBinary(NiStream& a_stream)
 70073,0x140c88b00,0x140ccf490,2,void NiParticleMeshesData::LoadBinary(NiStream& a_stream)
+70074,0x140c88b30,0x140ccf4c0,2,void NiParticleMeshesData::LinkObject(NiStream& a_stream)
 70075,0x140c88ba0,0x140ccf530,2,bool NiParticleMeshesData::RegisterStreamables(NiStream& a_stream)
 70076,0x140c88bf0,0x140ccf580,2,void NiParticleMeshesData::SaveBinary(NiStream& a_stream)
+70077,0x140c88c30,0x140ccf5c0,2,bool NiParticleMeshesData::IsEqual(NiObject* a_object)
+70079,0x140c88d00,0x140ccf690,3,NiParticleMeshesData* NiParticleMeshesData::NiParticleMeshesData()
+70081,0x140c88e80,0x140ccf810,2,void NiParticleMeshesData::SetActiveVertexCount(std::uint16_t a_vertexCount)
+70082,0x140c88ef0,0x140ccf880,2,void NiParticleMeshesData::RemoveParticle(std::uint16_t a_particleCount)
 70086,0x140c89110,0x140ccfac0,2,NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& a_cloning)
+70092,0x140c89250,0x140ccfc00,3,NiParticleMeshes* NiParticleMeshes::Create()
+70093,0x140c89310,0x140ccfcc0,3,NiParticleMeshes* NiParticleMeshes::NiParticleMeshes()
 70095,0x140c89370,0x140ccfd20,2,"void NiParticleMeshes::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 70096,0x140c89390,0x140ccfd40,2,"void NiParticleMeshes::UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 70103,0x140c89580,0x140ccff30,2,NiObject* NiSpotLight::CreateClone(NiCloningProcess& a_cloning)
@@ -9200,9 +9207,11 @@ id,sse,vr,status,name
 72888,0x140d077e0,0x140d4e380,2,"void BSPSysHavokUpdateModifier::Initialize(NiPSysData* a_particleData, std::uint16_t a_arg2, NiPoint3* a_arg3)"
 72889,0x140d07970,0x140d4e510,2,void BSPSysHavokUpdateModifier::PostLinkObject(NiStream& a_stream)
 72897,0x140d07da0,0x140d4e940,2,NiObject* NiMeshParticleSystem::CreateClone(NiCloningProcess& a_cloning)
+72904,0x140d07f30,0x140d4ead0,3,NiMeshParticleSystem* NiMeshParticleSystem::Create()
 72906,0x140d08130,0x140d4ecd0,2,"void NiMeshParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 72907,0x140d08180,0x140d4ed20,2,"void NiMeshParticleSystem::UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 72908,0x140d081d0,0x140d4ed70,2,"void NiMeshParticleSystem::OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex)"
+72910,0x140d08260,0x140d4ee00,3,NiMeshParticleSystem* NiMeshParticleSystem::NiMeshParticleSystem()
 72911,0x140d082a0,0x140d4ee40,2,void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* a_data)
 72919,0x140d08b50,0x140d4f720,2,NiObject* NiPSysCylinderEmitter::CreateClone(NiCloningProcess& a_cloning)
 72921,0x140d08c70,0x140d4f840,2,void NiPSysCylinderEmitter::LoadBinary(NiStream& a_stream)
