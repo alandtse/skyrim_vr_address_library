@@ -3574,7 +3574,9 @@ id,sse,vr,status,name
 34113,0x14055fcd0,0x140565f40,2,void ShaderReferenceEffect::Suspend()
 34116,0x140560130,0x1405663a0,2,NiAVObject* ShaderReferenceEffect::Get3D()
 34122,0x140560430,0x1405666a0,2,void ShaderReferenceEffect::Push()
-34132,0x140560e40,0x1405670b0,3,ENBLightForEffectShaders::ShaderReferenceEffect::Add:AddAddonModel::thunk_0x8C2
+34128,0x140560a30,0x140566ca0,2,void ShaderReferenceEffect::ReleaseTextureRequests()
+34131,0x140560c80,0x140566ef0,2,void ShaderReferenceEffect::UpdateAttachState()
+34132,0x140560e40,0x1405670b0,3,void ShaderReferenceEffect::AttachShaderEffect()
 34134,0x140561910,0x140567b80,2,BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateParticleEmitter(BSParticleShaderProperty* a_property)
 34139,0x140561eb0,0x140568120,3,BSParticleShaderCollisionEmitter* BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter()
 34140,0x140561f40,0x1405681b0,3,BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::BSParticleShaderGeometryEmitter()
