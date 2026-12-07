@@ -9351,6 +9351,7 @@ id,sse,vr,status,name
 73267,0x140d15930,0x140d5cd90,2,bool NiPSysEmitterCtlrData::RegisterStreamables(NiStream& a_stream)
 73268,0x140d15940,0x140d5cda0,2,void NiPSysEmitterCtlrData::SaveBinary(NiStream& a_stream)
 73269,0x140d15aa0,0x140d5cf00,2,bool NiPSysEmitterCtlrData::IsEqual(NiObject* a_object)
+73270,0x140d15b90,0x140d5cff0,3,NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::Create()
 73279,0x140d15f40,0x140d5d3a0,2,NiObject* NiPSysEmitterDeclinationCtlr::CreateClone(NiCloningProcess& a_cloning)
 73280,0x140d16020,0x140d5d480,2,void NiPSysEmitterDeclinationCtlr::LoadBinary(NiStream& a_stream)
 73281,0x140d16030,0x140d5d490,2,void NiPSysEmitterDeclinationCtlr::LinkObject(NiStream& a_stream)
