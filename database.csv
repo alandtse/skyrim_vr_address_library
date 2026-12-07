@@ -757,8 +757,10 @@ id,sse,vr,status,name
 16938,0x140216720,0x140228020,2,void TESEffectShader::InitializeData()
 16939,0x140216730,0x140228030,2,bool TESEffectShader::Load(TESFile* a_mod)
 16940,0x140216ae0,0x1402283e0,2,void TESEffectShader::InitItemImpl()
+16947,0x140217a50,0x140229350,2,"void TESEffectShader::ClearEffectData(NiAVObject* a_root, BSEffectShaderData* a_data)"
 16970,0x1402188d0,0x14022a1d0,2,"const char* ConcreteFormFactory<TESEffectShader,85>::GetFormName()"
 16972,0x1402188f0,0x14022a1f0,2,"const char* ConcreteObjectFormFactory<TESEffectShader,85,31,6>::GetObjectName()"
+16981,0x140218980,0x14022a280,2,void BSShaderProperty::SetEffectShaderData(BSEffectShaderData* a_data)
 16984,0x140218b50,0x14022a450,2,bool TESFlora::Load(TESFile* a_mod)
 16985,0x140218c90,0x14022a590,2,void TESFlora::InitItemImpl()
 16986,0x140218ce0,0x14022a5e0,2,"bool TESFlora::Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount)"
@@ -11925,6 +11927,8 @@ id,sse,vr,status,name
 100309,0x1412dc3a0,0x14131b590,4,void VolumetricLightingDescriptor::Raymarch (VolumetricLightingDescriptor* this)
 100326,0x1412dd610,0x14131ca40,2,bool BSParticleShaderProperty::SetupGeometry(BSGeometry* a_geometry)
 100327,0x1412dd620,0x14131ca50,2,"RenderPassArray* BSParticleShaderProperty::GetRenderPasses(BSGeometry* a_geometry, std::uint32_t a_arg2, BSShaderAccumulator* a_accumulator)"
+100330,0x1412dda20,0x14131ce50,2,void BSParticleShaderProperty::AddEmitter(BSParticleShaderEmitter* a_emitter)
+100331,0x1412ddb30,0x14131cf60,2,void BSParticleShaderProperty::RemoveEmitter(BSParticleShaderEmitter* a_emitter)
 100339,0x1412de040,0x14131d4c0,2,NiSourceTexture* BSParticleShaderProperty::GetBaseTexture()
 100342,0x1412de120,0x14131d5a0,2,"void BSParticleShaderGeometry::UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)"
 100350,0x1412de620,0x14131daa0,2,void BSMaterialObject::EnsureLoaded()
