@@ -9217,6 +9217,9 @@ id,sse,vr,status,name
 72982,0x140d0a8d0,0x140d514a0,2,"void NiPSysModifier::Initialize(NiPSysData* a_particleData, std::uint16_t a_arg2, NiPoint3* a_arg3)"
 72983,0x140d0a8e0,0x140d514b0,2,void NiPSysModifier::HandleReset()
 72984,0x140d0a8f0,0x140d514c0,2,void NiPSysModifier::SetSystemPointer(NiParticleSystem* a_target)
+72986,0x140d0a9e0,0x140d515b0,3,NiPSysModifier* NiPSysModifier::NiPSysModifier()
+72987,0x140d0aa20,0x140d515f0,3,"NiPSysModifier* NiPSysModifier::NiPSysModifier(BSFixedString* a_name, uint32_t a_order)"
+72988,0x140d0aa90,0x140d51660,3,void NiPSysModifier::~NiPSysModifier()
 72991,0x140d0ab40,0x140d51710,2,NiObject* NiPSysMeshUpdateModifier::CreateClone(NiCloningProcess& a_cloning)
 72993,0x140d0ad00,0x140d518d0,2,void NiPSysMeshUpdateModifier::LoadBinary(NiStream& a_stream)
 72994,0x140d0ad40,0x140d51910,2,void NiPSysMeshUpdateModifier::LinkObject(NiStream& a_stream)
@@ -9987,6 +9990,8 @@ id,sse,vr,status,name
 75391,0x140d65f70,0x140db0090,2,void BSNonUniformScaleExtraData::SaveBinary(NiStream& a_stream)
 75392,0x140d65fb0,0x140db00d0,2,bool BSNonUniformScaleExtraData::IsEqual(NiObject* a_object)
 75398,0x140d661d0,0x140db09c0,2,NiObject* BSNiNode::CreateClone(NiCloningProcess& a_cloning)
+75438,0x140d68a70,0x140db51b0,3,void BSTableCurve::LoadBinary(NiStream* a_stream)
+75439,0x140d68b60,0x140db52a0,3,void BSTableCurve::SaveBinary(NiStream* a_stream)
 75445,0x140d68dd0,0x1405be850,3,"void Renderer::Init(RendererInitOSData* a_data, ApplicationWindowProperties* windowProps, WinAPI::HWND window)"
 75447,0x140d69140,0x140dbabc0,4,void Renderer::Shutdown()
 75448,0x140d69590,0x140dbb010,4,"void Renderer::SetWindowPosition(std::uint32_t windowID, std::int32_t x, std::int32_t y)"
