@@ -757,6 +757,12 @@ id,sse,vr,status,name
 16938,0x140216720,0x140228020,2,void TESEffectShader::InitializeData()
 16939,0x140216730,0x140228030,2,bool TESEffectShader::Load(TESFile* a_mod)
 16940,0x140216ae0,0x1402283e0,2,void TESEffectShader::InitItemImpl()
+16941,0x140216ba0,0x1402284a0,2,"BSParticleShaderProperty* TESEffectShader::CreateParticleShaderProperty(NiSourceTexture* a_particleTexture, NiSourceTexture* a_paletteTexture, bool a_shared)"
+16942,0x140216ef0,0x1402287f0,2,"void TESEffectShader::InitParticleShaderProperty(BSParticleShaderProperty* a_property, NiAlphaProperty* a_alpha, NiSourceTexture* a_particleTexture, NiSourceTexture* a_paletteTexture)"
+16943,0x140217350,0x140228c50,2,void TESEffectShader::ReleaseParticleEmitter(BSParticleShaderEmitter* a_emitter)
+16944,0x140217420,0x140228d20,2,"BSEffectShaderData* TESEffectShader::CreateEffectShaderData(NiAVObject* a_root, NiSourceTexture* a_fillTexture, NiSourceTexture* a_holesTexture, NiSourceTexture* a_paletteTexture)"
+16945,0x1402175a0,0x140228ea0,2,"void TESEffectShader::InitEffectShaderData(BSEffectShaderData* a_data, NiAVObject* a_root, NiSourceTexture* a_fillTexture, NiSourceTexture* a_holesTexture, NiSourceTexture* a_paletteTexture)"
+16946,0x1402178f0,0x1402291f0,2,"std::int32_t TESEffectShader::ApplyEffectData(NiAVObject* a_root, BSEffectShaderData* a_data, bool a_unk)"
 16947,0x140217a50,0x140229350,2,"void TESEffectShader::ClearEffectData(NiAVObject* a_root, BSEffectShaderData* a_data)"
 16970,0x1402188d0,0x14022a1d0,2,"const char* ConcreteFormFactory<TESEffectShader,85>::GetFormName()"
 16972,0x1402188f0,0x14022a1f0,2,"const char* ConcreteObjectFormFactory<TESEffectShader,85,31,6>::GetObjectName()"
