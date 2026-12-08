@@ -11936,6 +11936,14 @@ id,sse,vr,status,name
 100376,0x1412e0670,0x14131fc10,2,"void BSParticleShaderRayEmitter::CollectObjects(NiAVObject* a_targetRoot, std::uint16_t a_depthLimit, std::uint16_t a_arg3, bool a_nodeFilterFunc(const BSFixedString&))"
 100379,0x1412e06b0,0x14131fc50,2,"bool BSParticleShaderRayEmitter::Generate(bool a_worldSpace, NiPoint3& a_position, NiPoint3& a_direction)"
 100380,0x1412e0900,0x14131fea0,2,"bool BSParticleShaderCubeEmitter::Generate(bool a_worldSpace, NiPoint3& a_position, NiPoint3& a_direction)"
+100371,0x1412dfdb0,0x14131f350,2,"bool BSParticleShaderGeometryEmitter::Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3)"
+100372,0x1412e0240,0x14131f7e0,2,"void BSParticleShaderCollisionEmitter::CollectObjects(NiAVObject* a_targetRoot, std::uint16_t a_depthLimit, std::uint16_t a_arg3, bool a_nodeFilterFunc(const BSFixedString&))"
+100373,0x1412e0350,0x14131f8f0,2,std::uint32_t BSParticleShaderCollisionEmitter::GetObjectCount()
+100374,0x1412e0360,0x14131f900,2,NiAVObject* BSParticleShaderCollisionEmitter::GetObjectAt(std::size_t a_index)
+100375,0x1412e0380,0x14131f920,2,"bool BSParticleShaderCollisionEmitter::Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3)"
+100376,0x1412e0670,0x14131fc10,2,"void BSParticleShaderRayEmitter::CollectObjects(NiAVObject* a_targetRoot, std::uint16_t a_depthLimit, std::uint16_t a_arg3, bool a_nodeFilterFunc(const BSFixedString&))"
+100379,0x1412e06b0,0x14131fc50,2,"bool BSParticleShaderRayEmitter::Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3)"
+100380,0x1412e0900,0x14131fea0,2,"bool BSParticleShaderCubeEmitter::Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3)"
 100403,0x1412e1aa0,0x141321040,2,float* GetNiCameraScale()
 100405,0x1412e1af0,0x141321090,2,void Main::EnterFirstPersonCamera()
 100406,0x1412e1d40,0x1413213f0,2,void Main::RestoreWorldCamera()
