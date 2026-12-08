@@ -530,6 +530,8 @@ id,sse,vr,status,name
 15420,0x1401c2590,0x1401d2700,3,"void CollectSceneStatsForRoots(BGSSceneInfo* a_info, NiAVObject** a_roots, std::uint32_t a_count, bool a_buildAddonTable)"
 15421,0x1401c2710,0x1401d2880,3,"void AccumulateSceneStats(BGSSceneInfo* a_info, NiAVObject* a_node, std::int32_t* a_block, bool a_continueIntoActorNodes, NiNode* a_parent)"
 15422,0x1401c2c00,0x1401d2d70,3,"void EstimateCellBudgetCost(float* a_outMs, float* a_outMemory, bool a_includeTextures, bool a_buildAddonTable)"
+15423,0x1401c3280,0x1401d33f0,3,"void EstimateRefBudgetCost(TESObjectREFR* a_ref, float* a_outMs, float* a_outMemory)"
+15424,0x1401c36d0,0x1401d3840,3,"void EstimateNodeMemory(NiAVObject* a_root, std::uint32_t* a_outGeometryBytes, std::int32_t* a_outTextureBytes)"
 15429,0x1401c3dd0,0x1401d3f40,3,std::int32_t EstimateCollisionShapeComplexity(void* a_shape)
 15485,0x1401c5cc0,0x1401d5e30,4,char * GetGameVersion(void)
 15486,0x1401c5cd0,0x1401d5e40,4,void BIPOBJECT::Clear()
