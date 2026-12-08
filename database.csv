@@ -4421,6 +4421,7 @@ id,sse,vr,status,name
 38856,0x14067d210,0x140686690,4,bool AIProcess::IsFleeing()
 38857,0x14067d230,0x1406866b0,4,void AIProcess::KnockParalyze(Actor* a_actor)
 38858,0x14067d4a0,0x140686920,4,"void AIProcess::KnockExplosion(Actor* a_actor, const NiPoint3& a_location, float a_magnitude)"
+38859,0x14067d900,0x140686d80,1,"void AIProcess::sub_14067D900(Actor* a_actor, std::uint32_t a_arg)"
 38860,0x14067dd70,0x1406871f0,2,void AIProcess::RebuildRagdollConstraints(Actor* a_actor)
 38868,0x14067e3f0,0x140687870,2,void AIProcess::ClearUpdate3DModelFlags()
 38869,0x14067e410,0x140687890,2,bool AIProcess::HasUpdate3DModelFlag(std::uint8_t a_flag)
@@ -7979,6 +7980,7 @@ id,sse,vr,status,name
 62381,0x140addb20,0x140b17f70,2,void BSTweenerModifier::Activate(const hkbContext& a_context)
 62382,0x140addb60,0x140b17fb0,2,"void BSTweenerModifier::Update(const hkbContext& a_context, float a_timestep)"
 62391,0x140ade070,0x140b18b40,4,undefined8 hkbCharacter::sub_140ADE070 (hkbCharacter * a_this)
+62416,0x140ae1f60,0x140b1ca60,1,void BSAnimationGraphManager::sub_140AE1F60(void* a_arg)
 62417,0x140ae2270,0x140b1cd70,2,void BSAnimationGraphManager::UpdatePoses(bool* a_useJobQueue)
 62420,0x140ae24a0,0x140b1cfa0,4,BSAnimationGraphManager::NotifyAnimationGraph
 62430,0x140ae2db0,0x140b1d8b0,4,BSAnimationGraphManager::sub_140AE2DB0
