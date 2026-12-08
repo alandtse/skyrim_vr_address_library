@@ -2852,6 +2852,7 @@ sseid,aeid,confidence,name
 16877,17227,1,
 16914,17297,1,
 16915,17298,1,TESCombatStyle::Load_*
+16917,17300,3,PrintCombatStyleDebugText
 16918,17301,1,
 16929,17286,1,
 16931,17289,1,
@@ -3389,6 +3390,8 @@ sseid,aeid,confidence,name
 18631,19103,1,
 18637,19111,3,TESObjectCELL::LoadTempData
 18642,19116,1,
+18650,19124,3,WriteRTFCellStatsLog
+18651,19125,3,WriteRTFRefStatsLog
 18658,19133,1,
 18659,19134,1,
 18669,19145,3,TESObjectCELL::IsReferenceListLocked
@@ -5337,7 +5340,7 @@ sseid,aeid,confidence,name
 29616,30448,1,NavMeshObstacleManager::sub_*
 29618,30450,1,NavMeshObstacleManager::sub_*
 29619,30451,1,
-29620,30452,1,
+29620,30452,3,PrintNavMeshObstacleDebugText
 29621,30453,1,
 29624,30456,1,
 29626,30458,1,
@@ -6197,6 +6200,7 @@ sseid,aeid,confidence,name
 34316,35139,1,
 34319,35142,1,BGSLoadGameBuffer::sub_*
 34323,35146,1,
+34407,35214,3,PrintConversationDebugText
 34413,35220,3,RE::DialogueItem::Ctor
 34460,35287,1,MenuTopicManager::sub_*
 34461,35288,1,MenuTopicManager::sub_*
@@ -6404,6 +6408,7 @@ sseid,aeid,confidence,name
 35516,36483,3,
 35548,36547,1,
 35551,36544,3,RE::Main::MainLoop
+35554,36553,3,Main::InitGame
 35560,36559,3,RE::Main::Draw
 35566,36565,2,
 35569,36571,2,
@@ -6413,6 +6418,7 @@ sseid,aeid,confidence,name
 35578,36581,2,
 35581,36587,2,
 35583,36589,3,
+35585,36591,3,RunTestCameraPathCapture
 35593,36601,3,RE::Main::ReloadFormData
 35598,36606,1,
 35601,36609,1,
@@ -10102,6 +10108,7 @@ sseid,aeid,confidence,name
 51359,52203,1,
 51360,52207,1,
 51361,52208,1,
+51364,52211,3,MenuControls::ConsumeMultiScreenshotQueued
 51396,52245,1,
 51397,52246,1,
 51399,52248,1,
@@ -11617,6 +11624,7 @@ sseid,aeid,confidence,name
 61564,62462,1,
 61573,62471,1,
 61574,62472,1,
+61763,62678,3,PrintHavokWorldDebugText
 61766,62681,1,
 61767,62682,1,
 61769,62684,1,
@@ -11801,6 +11809,7 @@ sseid,aeid,confidence,name
 64605,65726,1,
 65373,66556,1,
 65374,66557,1,
+65380,66564,3,DumpTempAllocationStats
 65382,66566,1,
 65383,66567,1,
 65384,66568,1,
@@ -12114,6 +12123,7 @@ sseid,aeid,confidence,name
 69638,71016,1,
 69640,71018,1,
 69643,71021,1,
+69659,71038,3,DumpNiNodeToXls
 69684,71065,1,
 69692,71073,1,
 69698,71080,1,

@@ -761,6 +761,7 @@ id,sse,vr,status,name
 16877,0x140214c10,0x140226510,2,"const char* ConcreteObjectFormFactory<TESAmmo,42,20,1>::GetObjectName()"
 16914,0x1402152f0,0x140226bf0,2,void TESCombatStyle::InitializeData()
 16915,0x140215390,0x140226c90,2,bool TESCombatStyle::Load(TESFile* a_mod)
+16917,0x1402155c0,0x140226ec0,3,PrintCombatStyleDebugText
 16929,0x140215e40,0x140227740,2,"const char* ConcreteFormFactory<TESCombatStyle,80>::GetFormName()"
 16931,0x140215e60,0x140227760,2,"const char* ConcreteObjectFormFactory<TESCombatStyle,80,25,4>::GetObjectName()"
 16938,0x140216720,0x140228020,2,void TESEffectShader::InitializeData()
@@ -1082,6 +1083,8 @@ id,sse,vr,status,name
 18642,0x14026b160,0x14027c730,3,po3tweaks::QueuedRefCrash::SetFadeNode
 18643,0x14026b1a0,0x14027c770,3,bool TESObjectCELL::QCanHideLOD()
 18644,0x14026b1d0,0x14027c7a0,3,static void TESObjectCELL::SkipVisibleDistantFadeForLoadedCells()
+18650,0x14026bc90,0x14027d260,3,WriteRTFCellStatsLog
+18651,0x14026c050,0x14027d620,3,WriteRTFRefStatsLog
 18652,0x14026c410,0x14027d9e0,3,NiNode* TESObjectCELL::GetLightMarkerNode()
 18653,0x14026c4d0,0x14027daa0,3,NiNode* TESObjectCELL::GetSoundMarkerNode()
 18655,0x14026c5d0,0x14027dba0,3,void TESObjectCELL::Detach()
@@ -2977,6 +2980,7 @@ id,sse,vr,status,name
 29613,0x140465bc0,0x140475b80,2,void NavMeshObstacleManager::AddRemovedRef(TESObjectREFR* a_ref)
 29618,0x140466300,0x1404762c0,2,void NavMeshObstacleManager::Update()
 29619,0x1404664d0,0x140476490,3,void NavMeshObstacleManager::Flush()
+29620,0x140466890,0x140476850,3,PrintNavMeshObstacleDebugText
 29621,0x140466cc0,0x140476c80,2,void NavMeshObstacleManager::QueueActivatedEntity(void* a_entity)
 29624,0x140466fe0,0x140476fa0,3,void NavMeshObstacleManager::AddCompletedTask(ObstacleTaskData* a_task)
 29627,0x1404671d0,0x140477190,2,void NavMeshObstacleManager::AddObstaclesForPendingRefs()
@@ -3640,6 +3644,7 @@ id,sse,vr,status,name
 34299,0x1405683d0,0x14056e9c0,2,void WerewolfFeedEffect::Start()
 34308,0x1405692b0,0x14056f8a0,3,void BGSAcousticSpace::Activate()
 34309,0x1405693b0,0x14056f9a0,2,void BGSAcousticSpace::Deactivate()
+34407,0x14056c5b0,0x140572bb0,3,PrintConversationDebugText
 34413,0x14056c9d0,0x140572fd0,3,"DialogueItem* DialogueItem::Ctor(TESQuest* a_quest, TESTopic* a_topic, TESTopicInfo* a_topicInfo, Actor* a_speaker)"
 34429,0x14056D570,0x140573B70,4,"void DialogueSubtitleStrings (char **a1, TESTopic *a2, TESTopicInfo *a3, Character *a4, void *a5)"
 34434,0x14056DA60,0x140574060,4,"void DialogueMenuStrings (void *a1, TESQuest *a2, TESTopic *a3, TESTopicInfo *a4, TESObjectREFR *a5, void *a6)"
@@ -3777,6 +3782,7 @@ id,sse,vr,status,name
 35548,0x1405ae010,0x1405b5880,3,bool InitApplication()
 35549,0x1405aec80,0x1405b65e0,3,Main::Init
 35551,0x1405af3d0,0x1405b6d70,4,MainLoop_1405AF3D0
+35554,0x1405b0120,0x1405b7b00,3,void Main::InitGame()
 35556,0x1405b1020,0x1405b8a20,3,void Main::Render()
 35560,0x1405b1860,0x1405b9330,3,"void Main::Draw_1405B1860 (Main * a_this, uint32_t param_2, bool a_mainMenuopen)"
 35561,0x1405b2300,0x1405b9c00,4,void Main::RenderWaterEffects (void)
@@ -3791,6 +3797,7 @@ id,sse,vr,status,name
 35578,0x1405b3fd0,0x1405bbbe0,2,void Main::UpdatePlayerGridPosition()
 35581,0x1405b4330,0x1405bbf60,2,void Main::UpdateImageSpaceModifiers(bool a_flag)
 35583,0x1405b4500,0x1405bc140,3,void EnrollFocusShadowActors()
+35585,0x1405b4830,0x1405bc470,2,RunTestCameraPathCapture
 35589,0x1405b5280,0x1405bcef0,3,void Main::FUN_1405b5280 (Main * a_this)
 35593,0x1405b5490,0x1405bd0f0,2,void Main::ReloadFormData()
 35596,0x1405b5bd0,0x1405bd860,3,void Main::PostReloadInit()
@@ -6536,6 +6543,7 @@ id,sse,vr,status,name
 51359,0x1408A7FF0,0x1408d4000,3,RE::MenuControls::UnregisterHandler
 51360,0x1408A8130,0x1408d4140,4,RE::MenuControls::GetKeyRepeatRates
 51361,0x1408A8150,0x1408d4160,4,RE::MenuControls::SetKeyRepeatRates
+51364,0x1408a81a0,0x1408d41b0,3,bool MenuControls::ConsumeMultiScreenshotQueued()
 51394,0x1408a9890,0x1408d5c50,2,bool ClickHandler::ProcessButton(ButtonEvent* a_event)
 51396,0x1408a99b0,0x1408d5d70,2,bool DirectionHandler::ProcessButton(ButtonEvent* a_event)
 51397,0x1408a9b20,0x1408d5ee0,2,bool DirectionHandler::ProcessThumbstick(ThumbstickEvent* a_event)
@@ -7829,6 +7837,7 @@ id,sse,vr,status,name
 61571,0x140abb790,0x140AF6190,3,"hkpMouseSpringAction::sub_140ABB790(hkpMouseSpringAction *a1, float *a2)"
 61573,0x140abb830,0x140af6230,2,void hkpMouseSpringAction::ApplyAction(const hkStepInfo& a_stepInfo)
 61574,0x140abbb20,0x140af6520,2,"hkpAction* hkpMouseSpringAction::Clone(const hkArray<hkpEntity*>& a_newEntities, const hkArray<hkpPhantom*>& a_newPhantoms)"
+61763,0x140ac3990,0x140afe390,3,PrintHavokWorldDebugText
 61766,0x140ac41a0,0x140afeba0,2,void hkpAngularDashpotAction::ApplyAction(const hkStepInfo& a_stepInfo)
 61767,0x140ac43e0,0x140afede0,2,"hkpAction* hkpAngularDashpotAction::Clone(const hkArray<hkpEntity*>& a_newEntities, const hkArray<hkpPhantom*>& a_newPhantoms)"
 61769,0x140ac44b0,0x140afeeb0,2,void hkpDashpotAction::ApplyAction(const hkStepInfo& a_stepInfo)
@@ -8050,6 +8059,7 @@ id,sse,vr,status,name
 64605,0x140b7bac0,0x140bb6930,2,"const hkpShape* hkpExtendedMeshShape::GetChildShape(hkpShapeKey a_key, hkpShapeBuffer& a_buffer)"
 65373,0x140b9ac60,0x140bd5b10,2,void* hkPooledAllocator::BlockAlloc(std::int32_t a_numBytes)
 65374,0x140b9ade0,0x140bd5c90,2,"void hkPooledAllocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
+65380,0x140b9b050,0x140bd5f00,3,DumpTempAllocationStats
 65382,0x140b9b500,0x140bd63b0,2,void* hkTempDetectAllocator::BlockAlloc(std::int32_t a_numBytes)
 65383,0x140b9b560,0x140bd6410,2,"void hkTempDetectAllocator::BlockFree(void* a_ptr, std::int32_t a_numBytes)"
 65384,0x140b9b5d0,0x140bd6480,2,void* hkTempDetectAllocator::BufAlloc(std::int32_t& a_reqNumBytesInOut)
@@ -8466,6 +8476,7 @@ id,sse,vr,status,name
 69638,0x140c76340,0x140cbc770,4,BSResourceNiBinaryStream::~BSResourceNiBinaryStream()
 69640,0x140c76490,0x140cbc8c0,3,RE::BSResourceNiBinaryStream::Seek
 69643,0x140c76580,0x140cbc9b0,3,RE::BSResourceNiBinaryStream::SetEndianSwap
+69659,0x140c773e0,0x140cbd810,3,DumpNiNodeToXls
 69681,0x140c77ed0,0x140cbe300,3,RE::NiBillboardNode::RotateToCamera
 69683,0x140c78d90,0x140cbf5e0,3,"void NiBillboardNode::OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex)"
 69684,0x140c78df0,0x140cbf640,2,NiObject* NiDirectionalLight::CreateClone(NiCloningProcess& a_cloning)
