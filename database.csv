@@ -12118,7 +12118,10 @@ id,sse,vr,status,name
 101335,0x14131f630,0x1413654b0,3,"void NiBoneMatrixSetterI::SetBoneMatrices(NiBoneMatrixSetterI* a_this, NiSkinInstance* a_skin, void* a_context, NiTransform* a_transform)"
 101339,0x14131f810,0x1413656b0,4,"void BSShader::LoadShaders_14131F810 (BSShader * a_this, UINT_PTR * a_stream)"
 101341,0x14131fbd0,0x141365a70,4,"bool BSShader::BeginTechnique_14131FBD0 (BSShader * shader, int vertexDescriptor, int pixelDescriptor, bool skipPIxelShader)"
+101351,0x14131fff0,0x141365e90,3,BSParticleShader* BSParticleShader::BSParticleShader()
 101353,0x1413200b0,0x141365f50,2,void BSParticleShader::RestoreTechnique(std::uint32_t a_technique)
+101355,0x141320190,0x141366030,2,bool BSParticleShader::SetupTechnique(std::uint32_t a_technique)
+101356,0x141320380,0x141366520,2,"void BSParticleShader::SetupGeometry(BSRenderPass* a_currentPass, std::uint32_t a_flags)"
 101357,0x141320ca0,0x141366e20,2,"void BSParticleShader::RestoreGeometry(BSRenderPass* a_currentPass, std::uint32_t a_renderFlags)"
 101362,0x141320fe0,0x1413671f0,2,NiObject* BSLightingShaderPropertyFloatController::CreateClone(NiCloningProcess& a_cloning)
 101364,0x1413210f0,0x141367300,2,void BSLightingShaderPropertyFloatController::LoadBinary(NiStream& a_stream)
@@ -20398,6 +20401,7 @@ id,sse,vr,status,name
 528361,0x143495d88,0x1436f1a70,3,RE::NiRTTI_BSLines
 528362,0x143495d98,0x1436f1a80,3,RE::NiRTTI_BSDynamicLines
 528364,0x143495db8,0x1436f1aa0,3,RE::NiRTTI_BSMultiIndexTriShape
+528370,0x143495df0,0x1436f1ad8,4,BSParticleShader* BSParticleShader::GetSingleton()
 528394,0x143495e60,0x1436f1b40,3,RE::NiRTTI_BSLightingShaderPropertyFloatController
 528397,0x143495e78,0x1436f1b58,3,RE::NiRTTI_BSLightingShaderPropertyUShortController
 528400,0x143495e90,0x1436f1b70,3,RE::NiRTTI_BSLightingShaderPropertyColorController
