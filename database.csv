@@ -3575,6 +3575,8 @@ id,sse,vr,status,name
 34116,0x140560130,0x1405663a0,2,NiAVObject* ShaderReferenceEffect::Get3D()
 34122,0x140560430,0x1405666a0,2,void ShaderReferenceEffect::Push()
 34132,0x140560e40,0x1405670b0,3,ENBLightForEffectShaders::ShaderReferenceEffect::Add:AddAddonModel::thunk_0x8C2
+34139,0x140561eb0,0x140568120,3,BSParticleShaderCollisionEmitter* BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter()
+34140,0x140561f40,0x1405681b0,3,BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::BSParticleShaderGeometryEmitter()
 34171,0x140562b70,0x140568de0,2,void ShaderReferenceEffect::SetInterfaceEffect(bool a_set)
 34175,0x140562d30,0x140568fa0,2,void SlowTimeEffect::Start()
 34176,0x140562e00,0x140569070,2,void SlowTimeEffect::Finish()
@@ -11922,6 +11924,16 @@ id,sse,vr,status,name
 100327,0x1412dd620,0x14131ca50,2,"RenderPassArray* BSParticleShaderProperty::GetRenderPasses(BSGeometry* a_geometry, std::uint32_t a_arg2, BSShaderAccumulator* a_accumulator)"
 100339,0x1412de040,0x14131d4c0,2,NiSourceTexture* BSParticleShaderProperty::GetBaseTexture()
 100350,0x1412de620,0x14131daa0,2,void BSMaterialObject::EnsureLoaded()
+100368,0x1412dfa80,0x14131f020,2,"void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* a_targetRoot, std::uint16_t a_depthLimit, std::uint16_t a_arg3, bool a_nodeFilterFunc(const BSFixedString&))"
+100369,0x1412dfd80,0x14131f320,2,std::uint32_t BSParticleShaderGeometryEmitter::GetObjectCount()
+100370,0x1412dfd90,0x14131f330,2,NiAVObject* BSParticleShaderGeometryEmitter::GetObjectAt(std::size_t a_index)
+100371,0x1412dfdb0,0x14131f350,2,"bool BSParticleShaderGeometryEmitter::Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3)"
+100372,0x1412e0240,0x14131f7e0,2,"void BSParticleShaderCollisionEmitter::CollectObjects(NiAVObject* a_targetRoot, std::uint16_t a_depthLimit, std::uint16_t a_arg3, bool a_nodeFilterFunc(const BSFixedString&))"
+100373,0x1412e0350,0x14131f8f0,2,std::uint32_t BSParticleShaderCollisionEmitter::GetObjectCount()
+100374,0x1412e0360,0x14131f900,2,NiAVObject* BSParticleShaderCollisionEmitter::GetObjectAt(std::size_t a_index)
+100375,0x1412e0380,0x14131f920,2,"bool BSParticleShaderCollisionEmitter::Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3)"
+100376,0x1412e0670,0x14131fc10,2,"void BSParticleShaderRayEmitter::CollectObjects(NiAVObject* a_targetRoot, std::uint16_t a_depthLimit, std::uint16_t a_arg3, bool a_nodeFilterFunc(const BSFixedString&))"
+100379,0x1412e06b0,0x14131fc50,2,"bool BSParticleShaderRayEmitter::Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3)"
 100380,0x1412e0900,0x14131fea0,2,"bool BSParticleShaderCubeEmitter::Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3)"
 100403,0x1412e1aa0,0x141321040,2,float* GetNiCameraScale()
 100405,0x1412e1af0,0x141321090,2,void Main::EnterFirstPersonCamera()
