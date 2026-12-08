@@ -525,6 +525,12 @@ id,sse,vr,status,name
 15282,0x1401ba650,0x1401ca7c0,3,"bool BSResource::EntryDB::QueueEntry(void* a_entryDB, const char* a_name, void* a_entry, void** a_entryOut, int a_priority, void* a_args)"
 15412,0x1401c2020,0x1401d2190,2,float BSMultiBoundAABB::GetLength()
 15413,0x1401c2050,0x1401d21c0,2,float BSMultiBoundSphere::GetLength()
+15418,0x1401c2290,0x1401d2400,3,void BuildAddonNodeStatsTable(BGSSceneInfo* a_info)
+15419,0x1401c24f0,0x1401d2660,3,"void CollectSceneStats(BGSSceneInfo* a_info, NiAVObject* a_root, bool a_buildAddonTable, bool a_continueIntoActorNodes)"
+15420,0x1401c2590,0x1401d2700,3,"void CollectSceneStatsForRoots(BGSSceneInfo* a_info, NiAVObject** a_roots, std::uint32_t a_count, bool a_buildAddonTable)"
+15421,0x1401c2710,0x1401d2880,3,"void AccumulateSceneStats(BGSSceneInfo* a_info, NiAVObject* a_node, std::int32_t* a_block, bool a_continueIntoActorNodes, NiNode* a_parent)"
+15422,0x1401c2c00,0x1401d2d70,3,"void EstimateCellBudgetCost(float* a_outMs, float* a_outMemory, bool a_includeTextures, bool a_buildAddonTable)"
+15429,0x1401c3dd0,0x1401d3f40,3,std::int32_t EstimateCollisionShapeComplexity(void* a_shape)
 15485,0x1401c5cc0,0x1401d5e30,4,char * GetGameVersion(void)
 15486,0x1401c5cd0,0x1401d5e40,4,void BIPOBJECT::Clear()
 15487,0x1401c5e60,0x1401d5fd0,4,void BIPOBJECT::Assign(BIPOBJECT* a_other)
