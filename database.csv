@@ -4194,6 +4194,7 @@ id,sse,vr,status,name
 38083,0x14063fa30,0x140648ac0,2,void RestoreThreadMaskBit(bool* a_prev)
 38085,0x14063fa50,0x140648ae0,3,void RenderFrame()
 38090,0x14063fd50,0x140649060,3,void Job_TES_animation()
+38112,0x1406403d0,0x1406496e0,2,void Job_Ragdoll_post_physics()
 38118,0x140640600,0x140649910,2,PapyrusTweaks::Job_VM_Update
 38123,0x140640820,0x140649b50,2,void Job_Path_update()
 38141,0x140640f80,0x14064a2b0,4,void Job_Update_grass_140640F80 (void)
@@ -4420,6 +4421,7 @@ id,sse,vr,status,name
 38856,0x14067d210,0x140686690,4,bool AIProcess::IsFleeing()
 38857,0x14067d230,0x1406866b0,4,void AIProcess::KnockParalyze(Actor* a_actor)
 38858,0x14067d4a0,0x140686920,4,"void AIProcess::KnockExplosion(Actor* a_actor, const NiPoint3& a_location, float a_magnitude)"
+38860,0x14067dd70,0x1406871f0,2,void AIProcess::RebuildRagdollConstraints(Actor* a_actor)
 38868,0x14067e3f0,0x140687870,2,void AIProcess::ClearUpdate3DModelFlags()
 38869,0x14067e410,0x140687890,2,bool AIProcess::HasUpdate3DModelFlag(std::uint8_t a_flag)
 38870,0x14067e430,0x1406878b0,2,std::uint8_t AIProcess::GetUpdate3DModelFlags()
