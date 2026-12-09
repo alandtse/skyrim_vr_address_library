@@ -1880,6 +1880,7 @@ id,sse,vr,status,name
 25706,0x1403b5d20,0x1403c5b40,4,"void Sky::FillColorBlend(COLOR_BLEND& a_colorBlend, TESWeather* a_currentWeather, float a_weatherPct, TESWeather::ColorTime& a_time1, TESWeather::ColorTime& a_time2)"
 25729,0x1403b7ff0,0x1403c7e10,2,void Sky::PopulateWorldMapSkyTextures(void* a_outTextureList)
 25746,0x1403b8d30,0x1403c8b50,4,"void Sky::ResetModelHandle(ModelDBHandle* a_handle, ModelDBHandle::U_Entry* a_entry)"
+25757,0x1403B9100,0x1403C8F20,3,void BSLensFlareRenderData::ClearSpriteRefs()
 25761,0x1403b92d0,0x1403c90f0,3,TESImageSpace* Sky::GetCurrentRoomImageSpace()
 25762,0x1403b9340,0x1403c9160,3,BGSLightingTemplate* Sky::GetCurrentRoomLightingTemplate()
 25764,0x1403b9450,0x1403c9270,3,TESImageSpace* Sky::GetPreviousRoomImageSpace()
@@ -12098,6 +12099,7 @@ id,sse,vr,status,name
 100995,0x141310d30,0x141354c40,3,void BSShaderPropertyLightData::PushLightListFence(BSShaderPropertyLightData* this)
 100996,0x141310d40,0x141354c50,3,void BSShaderPropertyLightData::PopLightListFence(BSShaderPropertyLightData* this)
 100997,0x141310e10,0x141354d20,3,"uint32_t CalculateActiveNonShadowCasterLights(BSShaderPropertyLightData* a_lightData, BSLight** a_lights, uint32_t a_maxCount, int* a_shadowCount, ShadowSceneNode* a_ssn, BSLightingShaderProperty* a_property, bool a_addShadow, bool* a_useShadowSun, bool a_firstPerson, uint32_t a_firstPersonMask, bool a_skipAccumulation)"
+101005,0x141311440,0x141355220,3,"void BSTArray<BSLight*>::Erase(std::uint32_t a_index, std::uint32_t a_count)"
 101009,0x141311700,0x141355440,3,"void BSLight::RemoveGeometry(BSLight* this, BSTriShape* a_geometry)"
 101019,0x141311de0,0x14135a940,2,void ImageSpaceEffectWorldMap::ReturnTextures()
 101032,0x141312170,0x14135acd0,2,bool NiMemStream::good()
@@ -12135,6 +12137,7 @@ id,sse,vr,status,name
 101299,0x14131d000,0x141362e80,3,"bool BSLight::IsInRange(RE::BSLight* light, RE::NiPoint3* boundCenter, RE::NiLight* niLight, float scale)"
 101302,0x14131d1f0,0x141363070,4,bool BSLight::SetLight(NiLight* a_light)
 101303,0x14131d3d0,0x141363250,4,"float BSLight::GetLuminance(RE::BSLight *this, RE::NiPoint3 *targetPosition, RE::NiLight *refLight)"
+101308,0x14131D920,0x1413637A0,3,void BSLight::RemoveFromRoomsAndPortals()
 101319,0x14131ede0,0x141364c60,3,"BSLight* BSLight::dtor_deleting(BSLight* a_this, std::uint32_t a_flags)"
 101324,0x14131f0d0,0x141364f50,3,bool BSLight::IsShadowLight()
 101335,0x14131f630,0x1413654b0,3,"void NiBoneMatrixSetterI::SetBoneMatrices(NiBoneMatrixSetterI* a_this, NiSkinInstance* a_skin, void* a_context, NiTransform* a_transform)"
