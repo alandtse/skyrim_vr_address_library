@@ -2929,8 +2929,8 @@ id,sse,vr,status,name
 29195,0x140449ba0,0x1404596f0,2,void BSTempEffectGeometryDecal::Initialize()
 29196,0x140449cd0,0x140459820,2,bool BSTempEffectGeometryDecal::Update(float a_arg1)
 29197,0x140449e00,0x140459950,2,NiAVObject* BSTempEffectGeometryDecal::Get3D()
-29218,0x14044b9a0,0x14045b4f0,4,RE::TESObjectCELL::Spawn
-29219,0x14044bbf0,0x14045b740,4,RE::TESObjectCELL::PlaceParticleEffect
+29218,0x14044b9a0,0x14045b4f0,4,"BSTempEffectParticle* BSTempEffectParticle::Spawn(TESObjectCELL* a_cell, float a_lifetime, const char* a_modelName, const NiPoint3& a_rotation, const NiPoint3& a_position, float a_scale, std::uint32_t a_flags, NiAVObject* a_target)"
+29219,0x14044bbf0,0x14045b740,4,"BSTempEffectParticle* BSTempEffectParticle::Spawn(TESObjectCELL* a_cell, float a_lifetime, const char* a_modelName, const NiMatrix3& a_rotation, const NiPoint3& a_position, float a_scale, std::uint32_t a_flags, NiAVObject* a_target)"
 29226,0x14044c700,0x14045c250,2,void BSTempEffectParticle::Detach()
 29227,0x14044c760,0x14045c2b0,2,bool BSTempEffectParticle::Update(float a_arg1)
 29242,0x14044d020,0x14045cb70,2,bool BGSParticleObjectCloneTask::Process()
