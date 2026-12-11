@@ -6311,10 +6311,10 @@ id,sse,vr,status,name
 49786,0x140846d00,0x140871fb0,2,void BleedoutCameraState::Begin()
 49787,0x140846de0,0x140872090,2,void BleedoutCameraState::End()
 49793,0x1408473c0,0x140872670,2,void FirstPersonState::Begin()
-49795,0x140847480,0x140872730,4,void FirstPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
+49795,0x140847480,0x140872730,3,void FirstPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
 49797,0x140847c40,0x140872ef0,2,void FirstPersonState::GetTranslation(NiPoint3& a_translation)
 49800,0x140847de0,0x140873090,4,"void ProcessButton_140847DE0 (PlayerInputHandler * a_this, undefined8 param_2)"
-49813,0x140848710,0x1408739e0,4,void FreeCameraState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
+49813,0x140848710,0x1408739e0,3,void FreeCameraState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
 49814,0x140848820,0x140873af0,4,void FreeCameraState::GetCurrentRotation(NiQuaternion* a_rotation)
 49815,0x140848860,0x140873b30,4,void FreeCameraState::GetCurrentPosition(NiPoint3* a_translation)
 49819,0x140848aa0,0x140873d70,4,void FreeCameraState::UpdateMovement()
@@ -6330,7 +6330,7 @@ id,sse,vr,status,name
 49947,0x14084ea70,0x14072c030,3,void PlayerCamera::PushCameraState(CameraState a_state)
 49958,0x14084f2b0,0x140879660,2,void ThirdPersonState::Begin()
 49959,0x14084f3f0,0x1408797a0,2,void ThirdPersonState::End()
-49960,0x14084f490,0x140879840,4,void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
+49960,0x14084f490,0x140879840,3,void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
 49966,0x14084f830,0x140879be0,3,void ThirdPersonState::ResetFreeRotation()
 49970,0x14084fbe0,0x140879fa0,3,"void ProcessButton_14084FBE0 (PlayerInputHandler * a_this, undefined8 param_2)"
 49973,0x140850040,0x14087a400,2,void ThirdPersonState::LoadGame(BGSLoadFormBuffer* a_buf)
@@ -8357,7 +8357,7 @@ id,sse,vr,status,name
 69258,0x140c65090,0x140caa7f0,3,NiCamera* NiCamera::Ctor(NiCamera* a_this)
 69263,0x140c65760,0x140cab2c0,3,"bool NiCamera::WindowPointToRay(std::int32_t a_x, std::int32_t a_y, NiPoint3& a_origin, NiPoint3& a_dir, float a_windowWidth, float a_windowHeight)"
 69265,0x140c65a20,0x140cab570,3,"static void NiCamera::CalculateFrustumOverlap(NiCamera *a_this,NiPoint4 *a_worldCoord, NiPoint3 *a_outMinNDC, NiPoint3 *a_outMaxNDC, int32_t a_eyeIndex, float a_nearPlaneEpsilon) // VR has eyeIndex"
-69269,0x140c66530,0x140cac090,4,"bool NiCamera::WorldPtToScreenPt3(NiPoint3* a_point, float* a_xOut, float* a_yOut, float* a_zOut, float a_zeroTolerance)"
+69269,0x140c66530,0x140cac090,3,"bool NiCamera::WorldPtToScreenPt3(NiPoint3* a_point, float* a_xOut, float* a_yOut, float* a_zOut, float a_zeroTolerance)"
 69270,0x140c66580,0x140cac0e0,4,"bool NiCamera::WorldPtToScreenPt3(float (*a_matrix)[4], NiRect<float>* a_port, NiPoint3* a_point, float* a_xOut, float* a_yOut, float* a_zOut, float a_zeroTolerance)"
 69271,0x140c66710,0x140cac900,3,void UpdateInternalWorldToScreenMatrix (NiCamera * a_this)
 69274,0x140c66d80,0x140cacc90,2,void NiCamera::UpdateWorldBound()
