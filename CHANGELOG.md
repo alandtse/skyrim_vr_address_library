@@ -1,3 +1,10 @@
+# [0.317.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.316.0...v0.317.0) (2026-12-11)
+
+
+### Features
+
+* add profiler, debug dump, camera ids ([#403](https://github.com/alandtse/skyrim_vr_address_library/issues/403)) ([f45626d](https://github.com/alandtse/skyrim_vr_address_library/commit/f45626db1e7f6ba0c3817c52eb1a100408ba39c2))
+
 # [0.316.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.315.0...v0.316.0) (2026-12-11)
 
 
