@@ -1,3 +1,29 @@
+# [0.316.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.315.0...v0.316.0) (2026-12-11)
+
+
+### Features
+
+* add activeragdoll-derived function ids ([#405](https://github.com/alandtse/skyrim_vr_address_library/issues/405)) ([fac0c3c](https://github.com/alandtse/skyrim_vr_address_library/commit/fac0c3cbea56e5172d95b1afc20a6eebc0b41cf2))
+* add FOV and camera VR address ids ([#407](https://github.com/alandtse/skyrim_vr_address_library/issues/407)) ([d7286ba](https://github.com/alandtse/skyrim_vr_address_library/commit/d7286ba944592739064fca9e50005803f1832b61))
+* add ShadowSceneNode::UnlinkLight id ([#406](https://github.com/alandtse/skyrim_vr_address_library/issues/406)) ([2760bad](https://github.com/alandtse/skyrim_vr_address_library/commit/2760badeca881b0a80e82bc3b04530219e5f29ed))
+
+# [0.315.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.314.0...v0.315.0) (2026-12-09)
+
+
+### Features
+
+* add addon node function ids ([#401](https://github.com/alandtse/skyrim_vr_address_library/issues/401)) ([5882e32](https://github.com/alandtse/skyrim_vr_address_library/commit/5882e32bf99ca7e9351d4ea419fcd787b968e263))
+* add CreateParticleEmitter id ([#395](https://github.com/alandtse/skyrim_vr_address_library/issues/395)) ([6efbc8c](https://github.com/alandtse/skyrim_vr_address_library/commit/6efbc8c91d7c4e02779e0c1f743a9766dbfc9362))
+* add effect shader factory ids ([#398](https://github.com/alandtse/skyrim_vr_address_library/issues/398)) ([8dbd283](https://github.com/alandtse/skyrim_vr_address_library/commit/8dbd2835a92b2ee9c9f6e96d0baf4c4e82de0cfb))
+* add effect shader helper ids ([#397](https://github.com/alandtse/skyrim_vr_address_library/issues/397)) ([ffa46c9](https://github.com/alandtse/skyrim_vr_address_library/commit/ffa46c980401540606560418ffe2bf20b08baa72))
+* add emitter particle data init id ([#399](https://github.com/alandtse/skyrim_vr_address_library/issues/399)) ([8aad041](https://github.com/alandtse/skyrim_vr_address_library/commit/8aad0417ad368a2c1e176c910a442a7137d529db))
+* add NiPSys modifier ctor and Create ids ([#390](https://github.com/alandtse/skyrim_vr_address_library/issues/390)) ([b56b060](https://github.com/alandtse/skyrim_vr_address_library/commit/b56b060fbc557c363d7b93d80774949549f5a660))
+* add particle shader geometry id ([#393](https://github.com/alandtse/skyrim_vr_address_library/issues/393)) ([780bcdb](https://github.com/alandtse/skyrim_vr_address_library/commit/780bcdbcc4bfaef07565272b7c9ec892e33fc041))
+* add particle shader ids ([#392](https://github.com/alandtse/skyrim_vr_address_library/issues/392)) ([8e683d1](https://github.com/alandtse/skyrim_vr_address_library/commit/8e683d16e3115c7dc98f2681396ddf5bb8fae821))
+* add particle system manager ids ([#400](https://github.com/alandtse/skyrim_vr_address_library/issues/400)) ([f729a61](https://github.com/alandtse/skyrim_vr_address_library/commit/f729a61206c160e467e42b9a6f6725045e842a09))
+* add shader effect attach ids ([#396](https://github.com/alandtse/skyrim_vr_address_library/issues/396)) ([b7e79c5](https://github.com/alandtse/skyrim_vr_address_library/commit/b7e79c503bd0419af8e39165d0cac8c6e44346c0))
+* add shader emitter ids ([#391](https://github.com/alandtse/skyrim_vr_address_library/issues/391)) ([85fa4de](https://github.com/alandtse/skyrim_vr_address_library/commit/85fa4dedb93623b324463f122ed9256467af85c1))
+
 # [0.314.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.313.0...v0.314.0) (2026-12-05)
 
 
