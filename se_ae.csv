@@ -6394,6 +6394,7 @@ sseid,aeid,confidence,name
 35514,36481,3,
 35515,36482,3,
 35516,36483,3,
+35546,36545,3,"Main* Main::ctor(HWND__* a_wnd, HINSTANCE__* a_instance)"
 35548,36547,1,
 35551,36544,3,RE::Main::MainLoop
 35560,36559,3,RE::Main::Draw
@@ -9756,18 +9757,19 @@ sseid,aeid,confidence,name
 49791,50720,1,BleedoutCameraState::sub_*
 49793,50722,1,
 49794,50723,1,FirstPersonState::OnExitState_*
-49795,50724,1,FirstPersonState::Update_*
+49795,50724,3,void FirstPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
 49797,50726,1,
 49804,50734,1,FirstPersonState::Reset_*
 49806,50736,1,FirstPersonState::sub_*
 49808,50738,1,FirstPersonState::sub_*
 49809,50739,1,FirstPersonState::sub_*
 49812,50742,1,FreeCameraState::OnExitState_*
-49813,50743,1,FreeCameraState::Update_*
-49814,50744,1,FreeCameraState::GetCurrentRotation_*
-49815,50745,1,FreeCameraState::GetCurrentPosition_*
+49813,50743,3,void FreeCameraState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
+49814,50744,3,void FreeCameraState::GetCurrentRotation(NiQuaternion* a_rotation)
+49815,50745,3,void FreeCameraState::GetCurrentPosition(NiPoint3* a_translation)
 49816,50746,1,
 49818,50748,1,PlayerInputHandler::ProcessButton_*
+49819,50749,3,void FreeCameraState::UpdateMovement()
 49828,50759,1,
 49829,50760,1,HorseCameraState::OnEnterState_*
 49830,50761,1,HorseCameraState::OnExitState_*
@@ -9786,6 +9788,7 @@ sseid,aeid,confidence,name
 49908,50841,1,
 49947,50880,1,
 49958,50894,1,
+49960,50896,3,void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
 49966,50902,1,
 49970,50906,1,
 49973,50909,1,ThirdPersonState::ReadFromStream_*
@@ -12031,7 +12034,8 @@ sseid,aeid,confidence,name
 69252,70618,1,
 69263,70630,1,
 69265,70632,1,
-69270,70640,1,
+69269,70639,3,"bool NiCamera::WorldPtToScreenPt3(NiPoint3* a_point, float* a_xOut, float* a_yOut, float* a_zOut, float a_zeroTolerance)"
+69270,70640,3,"bool NiCamera::WorldPtToScreenPt3(float (*a_matrix)[4], NiRect<float>* a_port, NiPoint3* a_point, float* a_xOut, float* a_yOut, float* a_zOut, float a_zeroTolerance)"
 69274,70644,1,
 69278,70649,2,"void BSTriShape::CopyMembers(BSTriShape* a_target, NiCloningProcess* a_cloning)"
 69282,70653,1,
@@ -15937,6 +15941,7 @@ sseid,aeid,confidence,name
 100403,107121,2,
 100405,107123,2,
 100406,107124,2,
+100409,107127,3,void Main::UpdateFOV(float a_fov)
 100421,107139,3,RE::Main::RenderDepth
 100424,107142,1,
 100427,107145,2,
@@ -26869,6 +26874,7 @@ sseid,aeid,confidence,name
 514182,400331,3,RE::BSFaceGenManager::GetSingleton
 514185,400335,3,gTESLODBlendFlagsPending_141ebeb51
 514186,400336,3,gLoadingMenuShown_141ebeb52
+514188,400333,3,float gWorldSceneTime
 514282,400442,1,
 514283,400443,1,
 514284,400444,1,
@@ -27769,6 +27775,7 @@ sseid,aeid,confidence,name
 527970,414916,1,
 527971,414917,1,
 527972,414918,1,
+527997,414942,3,float gWorldFovModifier
 527999,414944,1,gJobList_SceneListAccumCulling_*
 528000,414945,1,gJobList_SceneListAccumRegister_*
 528001,414946,1,
