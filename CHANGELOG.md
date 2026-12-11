@@ -1,3 +1,12 @@
+# [0.316.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.315.0...v0.316.0) (2026-12-11)
+
+
+### Features
+
+* add activeragdoll-derived function ids ([#405](https://github.com/alandtse/skyrim_vr_address_library/issues/405)) ([fac0c3c](https://github.com/alandtse/skyrim_vr_address_library/commit/fac0c3cbea56e5172d95b1afc20a6eebc0b41cf2))
+* add FOV and camera VR address ids ([#407](https://github.com/alandtse/skyrim_vr_address_library/issues/407)) ([d7286ba](https://github.com/alandtse/skyrim_vr_address_library/commit/d7286ba944592739064fca9e50005803f1832b61))
+* add ShadowSceneNode::UnlinkLight id ([#406](https://github.com/alandtse/skyrim_vr_address_library/issues/406)) ([2760bad](https://github.com/alandtse/skyrim_vr_address_library/commit/2760badeca881b0a80e82bc3b04530219e5f29ed))
+
 # [0.315.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.314.0...v0.315.0) (2026-12-09)
 
 
