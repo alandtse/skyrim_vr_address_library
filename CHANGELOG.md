@@ -1,3 +1,10 @@
+# [0.318.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.317.0...v0.318.0) (2026-12-17)
+
+
+### Features
+
+* **vr:** map Foot IK cache functions ([#409](https://github.com/alandtse/skyrim_vr_address_library/issues/409)) ([3092b39](https://github.com/alandtse/skyrim_vr_address_library/commit/3092b3942ffb85a6873f4c5fb284e8cde60b06b6))
+
 # [0.317.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.316.0...v0.317.0) (2026-12-11)
 
 
