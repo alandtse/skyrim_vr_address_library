@@ -2465,9 +2465,11 @@ sseid,aeid,confidence,name
 14504,14662,1,TESForm::IsParentForm_*
 14505,14663,1,TESForm::IsParentFormTree_*
 14506,14664,3,"void TESForm::SetInGameFormFlag(std::uint16_t a_flag, bool a_set)"
-14508,14666,1,TESForm::SetFormID_*
+14508,14666,3,"void TESForm::SetFormID(FormID a_id, bool a_updateFile)"
 14509,14667,3,RE::TESForm::AddCompileIndex
 14510,14668,1,
+14514,14710,3,"bool FormMap::RemoveAt(void* a_state, void* a_buckets, std::uint32_t a_crc, std::uint32_t* a_formID, void* a_removedValue)"
+14515,14688,3,"bool FormScatterTable::SetAt(void* a_state, void* a_buckets, std::uint32_t a_crc, std::uint32_t* a_formID, TESForm** a_value)"
 14521,14695,1,BSStorage::dtor_*
 14522,14696,1,BSVMLoadTask::sub_*
 14525,14699,1,IFormFactory::IFactoryVisitor::Func0_*
