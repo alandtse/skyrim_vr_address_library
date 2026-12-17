@@ -11875,7 +11875,7 @@ id,sse,vr,status,name
 98893,0x141291c30,0x1412ca540,3,"void BSShaderProperty::SetFlags(EShaderPropertyFlag8 a_flag, bool a_set)"
 98896,0x141291cf0,0x1412ca600,2,void BSShaderProperty::DoClearRenderPasses()
 98897,0x141291d40,0x1412ca650,3,"void BSShaderProperty::SetMaterial(BSShaderMaterial* a_material, bool a_unk1)"
-98902,0x141292040,0x1412ca950,4,"bool IsValidLight_141292040 (BSLightingShaderProperty * a_this, BSLight * a_light)"
+98902,0x141292040,0x1412ca950,4,bool BSShaderProperty::IsValidLight(BSLight* a_light)
 98914,0x141292350,0x1412cac60,2,NiSourceTexture* BSShaderProperty::GetBaseTexture()
 98918,0x141292390,0x1412caca0,2,BSRenderPass* BSShaderProperty::GetRenderDepthPass(BSGeometry* a_geometry)
 98922,0x1412923d0,0x1412cace0,2,float BSShaderProperty::QMaterialAlpha()
@@ -12283,7 +12283,7 @@ id,sse,vr,status,name
 101324,0x14131f0d0,0x141364f50,3,bool BSLight::IsShadowLight()
 101335,0x14131f630,0x1413654b0,3,"void NiBoneMatrixSetterI::SetBoneMatrices(NiBoneMatrixSetterI* a_this, NiSkinInstance* a_skin, void* a_context, NiTransform* a_transform)"
 101339,0x14131f810,0x1413656b0,4,"void BSShader::LoadShaders_14131F810 (BSShader * a_this, UINT_PTR * a_stream)"
-101341,0x14131fbd0,0x141365a70,4,"bool BSShader::BeginTechnique_14131FBD0 (BSShader * shader, int vertexDescriptor, int pixelDescriptor, bool skipPIxelShader)"
+101341,0x14131fbd0,0x141365a70,4,"bool BSShader::BeginTechnique(std::uint32_t a_vertexShaderID, std::uint32_t a_pixelShaderID, bool a_ignorePixelShader)"
 101351,0x14131fff0,0x141365e90,3,BSParticleShader* BSParticleShader::BSParticleShader()
 101353,0x1413200b0,0x141365f50,2,void BSParticleShader::RestoreTechnique(std::uint32_t a_technique)
 101355,0x141320190,0x141366030,2,bool BSParticleShader::SetupTechnique(std::uint32_t a_technique)

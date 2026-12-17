@@ -11932,7 +11932,7 @@ sseid,aeid,confidence,name
 66889,68150,3,RE::ScrapHeap::SetKeepPages
 66911,68166,1,
 66962,68219,1,
-66976,68233,1,
+66976,68233,3,void BSReadWriteLock::LockForRead()
 66977,68234,1,
 66980,68237,3,bool BSReadWriteLock::TryLockForRead()
 66982,68239,1,
@@ -15822,7 +15822,7 @@ sseid,aeid,confidence,name
 98893,105540,3,RE::BSShaderProperty::SetFlags
 98896,105543,1,
 98897,105544,3,RE::BSShaderProperty::SetMaterial
-98902,105550,1,BSLightingShaderProperty::sub_*
+98902,105550,3,bool BSShaderProperty::IsValidLight(BSLight* a_light)
 98903,105551,1,
 98904,105552,1,
 98905,105553,1,
@@ -16214,6 +16214,7 @@ sseid,aeid,confidence,name
 101298,108285,3,
 101299,108286,1,
 101308,108301,3,
+101341,108328,3,"bool BSShader::BeginTechnique(std::uint32_t a_vertexShaderID, std::uint32_t a_pixelShaderID, bool a_ignorePixelShader)"
 101351,108342,3,
 101352,108343,1,
 101353,108344,1,
