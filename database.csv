@@ -457,11 +457,11 @@ id,sse,vr,status,name
 14500,0x140195380,0x1401a50b0,2,void TESForm::CopyComponent(BaseFormComponent* a_rhs)
 14502,0x1401954f0,0x1401a5220,2,"bool TESForm::BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly)"
 14506,0x1401955a0,0x1401a52d0,3,"void TESForm::SetInGameFormFlag(std::uint16_t a_flag, bool a_set)"
-14508,0x140195600,0x1401a5330,4,"void TESForm::SetFormId_140195600(TESForm *a_this,uint a_formID, bool param_3)"
+14508,0x140195600,0x1401a5330,4,"void TESForm::SetFormID(FormID a_id, bool a_updateFile)"
 14509,0x1401957e0,0x1401a5510,2,"void TESForm::AddCompileIndex(FormID& a_id, TESFile* a_file)"
 14511,0x1401958f0,0x1401a5620,4,void TESForm::InitializeFormDataStructures()
-14514,0x140195c20,0x1401a5950,4,"uint32_t RemoteAt (undefined8 * a_this, undefined8 * param_2, uint32_t a_crc, int * a_formIdPtr, void * a_prevValueFunctor)"
-14515,0x140195ef0,0x1401a5c20,4,"bool FUN_140195ef0 (longlong param_1, undefined8 param_2, ulonglong param_3, uint32 * a_formID, TESForm * * param_5, undefined8 * param_6)"
+14514,0x140195c20,0x1401a5950,4,"bool FormMap::RemoveAt(void* a_state, void* a_buckets, std::uint32_t a_crc, std::uint32_t* a_formID, void* a_removedValue)"
+14515,0x140195ef0,0x1401a5c20,4,"bool FormScatterTable::SetAt(void* a_state, void* a_buckets, std::uint32_t a_crc, std::uint32_t* a_formID, TESForm** a_value)"
 14534,0x1401965d0,0x1401a6300,2,void BSVMLoadTask::PostProcess()
 14537,0x1401967e0,0x1401a6510,4,"ulonglong FUN_1401967e0 (longlong a_formmap, longlong param_2, uint param_3, undefined4 * param_4)"
 14546,0x140196D80,0x1401A6AB0,4,"void TESFullName__ReadFULLFromFileStream(RE::TESFullName* a_fullname, RE::TESFile* a_file)"
