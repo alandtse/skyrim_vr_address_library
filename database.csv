@@ -1263,6 +1263,7 @@ id,sse,vr,status,name
 19872,0x1402a9af0,0x1402bb260,2,NiPoint3* TESObjectREFR::GetPackageStartPosition()
 19873,0x1402a9b30,0x1402bb2a0,2,"void TESObjectREFR::SetPackageStartLocation(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_position, float a_rotationZ)"
 19914,0x1402aaf00,0x1402bc670,2,NiObject* TESObjectREFRSync::REFRSyncController::CreateClone(NiCloningProcess& a_cloning)
+19922,0x1402ab750,0x1402bcec0,3,"NiTransform* NiTransform::Multiply(NiTransform* a_out, const NiTransform* a_rhs)"
 19929,0x1402ab940,0x1402bd0b0,2,bool TESObjectREFRSync::REFRSyncController::TargetIsRequiredType()
 19934,0x1402abea0,0x1402bd610,2,void TESWaterForm::InitializeData()
 19935,0x1402abf60,0x1402bd6d0,2,bool TESWaterForm::Load(TESFile* a_mod)
@@ -8253,6 +8254,7 @@ id,sse,vr,status,name
 66967,0x140c06880,0x140c41700,4,void BSTSmallArrayHeapAllocator::Free()
 66976,0x140c072d0,0x140c42150,3,RE::BSReadWriteLock::LockForRead
 66977,0x140c07350,0x140c421d0,3,RE::BSReadWriteLock::LockForWrite
+66980,0x140c074d0,0x140c42350,3,bool BSReadWriteLock::TryLockForRead()
 66982,0x140c07590,0x140c42410,3,RE::BSReadWriteLock::UnlockForRead
 66983,0x140c075a0,0x140c42420,3,RE::BSReadWriteLock::UnlockForWrite
 66987,0x140c076a0,0x140c42520,3,void BSTimer::Update(std::int32_t a_currentTicks)
@@ -8451,6 +8453,7 @@ id,sse,vr,status,name
 69156,0x140c60fb0,0x140ca6560,4,void NiObjectNET::RemoveController(NiTimeController* a_controller)
 69161,0x140c613e0,0x140ca6990,2,void NiObjectNET::PostLinkObject(NiStream& a_stream)
 69177,0x140c61a30,0x140ca6fe0,2,void NiRefObject::DeleteThis()
+69178,0x140c61a50,0x140ca7000,3,void NiAVObject::UpdateWorldData(NiUpdateData* a_data)
 69180,0x140c61ce0,0x140ca7290,4,void QueueNiRefObjectForDeferredRelease(NiPointer<NiRefObject>* a_object)
 69181,0x140c61db0,0x140ca7360,2,void ReleaseQueuedObjectsWithinTimeBudget()
 69197,0x140c62920,0x140ca7ed0,2,void NiLight::LoadBinary(NiStream& a_stream)
@@ -8557,6 +8560,8 @@ id,sse,vr,status,name
 69563,0x140c72250,0x140cb8600,3,"BSDynamicTriShape* BSDynamicTriShape::ctor(std::uint64_t a_vertexDesc, std::uint16_t a_vertexCount, std::uint16_t a_triangleCount, std::uint32_t a_dataSize)"
 69564,0x140c72300,0x140cb86b0,3,RE::BSDynamicTriShape::BSDynamicTriShape
 69565,0x140c72350,0x140cb8700,3,void BSDynamicTriShape::~BSDynamicTriShape()
+69566,0x140c723c0,0x140cb8770,3,void* BSDynamicTriShape::LockDynamicData()
+69568,0x140c72420,0x140cb87d0,3,void BSDynamicTriShape::UnlockDynamicData()
 69569,0x140c72480,0x140cb8830,3,void BSDynamicTriShape::ResizeDynamicData(std::uint32_t a_dataSize)
 69573,0x140c72c60,0x140cb9010,3,BSDynamicTriShape* BSDynamicTriShape::scalar_deleting_destructor(std::uint32_t a_flags)
 69575,0x140c72da0,0x140cb9150,2,NiObject* NiPointLight::CreateClone(NiCloningProcess& a_cloning)
@@ -8586,6 +8591,7 @@ id,sse,vr,status,name
 69692,0x140c79080,0x140cbf8d0,3,NiDirectionalLight* NiDirectionalLight::Ctor
 69698,0x140c79290,0x140cbfae0,2,"void NiCullingProcess::Process2(const NiCamera* a_camera, NiAVObject* a_scene, NiVisibleArray* a_visibleSet)"
 69699,0x140c792a0,0x140cbfaf0,4,void NiCullingProcess::SetFrustum(const NiFrustum* a_frustum)
+69701,0x140c79410,0x140cbfc60,3,void BSCullingProcess::CullNodeAgainstFrustum(NiAVObject* a_node)
 69705,0x140c795c0,0x140cbfe10,2,NiObject* NiParticles::CreateClone(NiCloningProcess& a_cloning)
 69707,0x140c79770,0x140cbffc0,2,void NiParticles::LoadBinary(NiStream& a_stream)
 69708,0x140c79940,0x140cc0190,2,void NiParticles::LinkObject(NiStream& a_stream)
@@ -10286,6 +10292,9 @@ id,sse,vr,status,name
 75477,0x140d6bfe0,0x140dbdd00,3,"void BSGraphics::Renderer::DrawIndexedTriangleList(void* a_buffers, uint32_t a_startIndex, uint32_t a_triangleCount)"
 75479,0x140d6c1e0,0x140dbdf60,3,"void BSGraphics::Renderer::DrawIndexedInstancedTriangles(void* a_buffers, uint32_t a_startIndex, int32_t a_triangleCount, int32_t a_instanceCount, uint64_t a_vertexDesc, void* a_secondaryStream)"
 75480,0x140d6c320,0x140dbe0d0,4,void BSGraphics::TriShape::Release(BSGraphics::TriShape* a_this)
+75484,0x140d6c8a0,0x140dbe650,3,"void* BSGraphics::Renderer::MapDynamicBuffer(std::uint32_t a_size, std::uint32_t* a_outOffset)"
+75486,0x140d6ca10,0x140dbe7c0,3,"void* BSGraphics::Renderer::MapDynamicShapeBuffer(void* a_unused0, void* a_shape, void* a_unused1, std::uint32_t a_size)"
+75487,0x140d6ca30,0x140dbe7e0,3,void BSGraphics::Renderer::UnmapDynamicBuffer()
 75503,0x140d6da10,0x140dbf800,4,"void* CreateIndexBuffer(BSGraphics::Renderer* a_renderer, std::uint32_t a_indexCount, std::uint16_t* a_indices)"
 75507,0x140d6dbc0,0x140dbf9b0,3,"NiTexture::RendererData* BSRenderManager::CreateRenderTexture(std::uint32_t a_width, std::uint32_t a_height)"
 75522,0x140d6e780,0x140dc05f0,4,"void Renderer::SaveRenderTargetToFile(RENDER_TARGET a_renderTarget, const char* a_filePath, BSGraphics::TextureFileFormat a_textureFileFormat)"

@@ -3617,6 +3617,7 @@ sseid,aeid,confidence,name
 19872,20279,2,
 19873,20280,1,
 19914,20316,1,
+19922,20324,3,"NiTransform* NiTransform::Multiply(NiTransform* a_out, const NiTransform* a_rhs)"
 19929,20330,1,
 19934,20343,1,
 19935,20344,1,
@@ -11933,6 +11934,7 @@ sseid,aeid,confidence,name
 66962,68219,1,
 66976,68233,1,
 66977,68234,1,
+66980,68237,3,bool BSReadWriteLock::TryLockForRead()
 66982,68239,1,
 66983,68240,1,
 66987,68244,1,
@@ -12081,6 +12083,7 @@ sseid,aeid,confidence,name
 69156,70517,1,
 69161,70522,1,
 69177,70538,1,
+69178,70539,3,void NiAVObject::UpdateWorldData(NiUpdateData* a_data)
 69180,70544,1,
 69181,70545,2,
 69197,70560,1,
@@ -12159,6 +12162,8 @@ sseid,aeid,confidence,name
 69560,70944,1,
 69563,70947,3,"BSDynamicTriShape* BSDynamicTriShape::ctor(std::uint64_t a_vertexDesc, std::uint16_t a_vertexCount, std::uint16_t a_triangleCount, std::uint32_t a_dataSize)"
 69564,70948,3,RE::BSDynamicTriShape::BSDynamicTriShape
+69566,70950,3,void* BSDynamicTriShape::LockDynamicData()
+69568,70952,3,void BSDynamicTriShape::UnlockDynamicData()
 69569,70953,3,void BSDynamicTriShape::ResizeDynamicData(std::uint32_t a_dataSize)
 69573,70958,3,BSDynamicTriShape* BSDynamicTriShape::scalar_deleting_destructor(std::uint32_t a_flags)
 69575,70959,1,
@@ -12179,6 +12184,7 @@ sseid,aeid,confidence,name
 69692,71073,1,
 69698,71080,1,
 69699,71081,1,
+69701,71083,3,void BSCullingProcess::CullNodeAgainstFrustum(NiAVObject* a_node)
 69707,71089,1,
 69708,71090,1,
 69709,71091,1,
@@ -13615,6 +13621,9 @@ sseid,aeid,confidence,name
 75462,77247,1,
 75472,77258,1,
 75479,77265,1,
+75484,77271,3,"void* BSGraphics::Renderer::MapDynamicBuffer(std::uint32_t a_size, std::uint32_t* a_outOffset)"
+75486,77273,3,"void* BSGraphics::Renderer::MapDynamicShapeBuffer(void* a_unused0, void* a_shape, void* a_unused1, std::uint32_t a_size)"
+75487,77274,3,void BSGraphics::Renderer::UnmapDynamicBuffer()
 75507,77299,3,RE::RendererData::CreateRenderTexture
 75522,77316,1,
 75561,77362,1,
