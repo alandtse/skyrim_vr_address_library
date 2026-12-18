@@ -1,3 +1,10 @@
+# [0.319.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.318.0...v0.319.0) (2026-12-18)
+
+
+### Features
+
+* **vr:** register CPU-hot engine function ids ([#411](https://github.com/alandtse/skyrim_vr_address_library/issues/411)) ([616874e](https://github.com/alandtse/skyrim_vr_address_library/commit/616874ebe7213d78922871bc4d645eea959cbce8))
+
 # [0.318.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.317.0...v0.318.0) (2026-12-17)
 
 
