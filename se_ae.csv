@@ -4580,6 +4580,12 @@ sseid,aeid,confidence,name
 26259,26838,3,RE::BSFaceGenManager::PrepareHeadPartForShaders
 26291,26874,1,
 26297,26880,1,
+26340,26915,3,"void ApplyMorphToGeometry(void* a_morph, NiAVObject* a_object, float a_weight)"
+26341,26916,3,"void ApplyMorphToBaseData(void* a_morph, NiAVObject* a_object, float a_weight)"
+26342,26917,3,"void ApplyDiffMorphToGeometry(BSFaceGenDB::TRI::DBTraits::MorphData* a_morph, NiAVObject* a_object, float a_weight)"
+26343,26918,3,"void ApplyDiffMorphToBaseData(BSFaceGenDB::TRI::DBTraits::MorphData* a_morph, NiAVObject* a_object, float a_weight)"
+26344,26919,3,"void ApplyStatMorphToGeometry(BSFaceGenDB::TRI::DBTraits::StatMorphData* a_morph, NiAVObject* a_object, float a_weight)"
+26345,26920,3,"void ApplyStatMorphToBaseData(BSFaceGenDB::TRI::DBTraits::StatMorphData* a_morph, NiAVObject* a_object, float a_weight)"
 26346,26924,1,
 26356,26934,1,
 26360,26938,1,

@@ -1972,7 +1972,12 @@ id,sse,vr,status,name
 26299,0x1403d45b0,0x1403e3f20,3,
 26300,0x1403d4630,0x1403e3fa0,3,"uint8_t BSFaceGenModel::ApplyRaceMorph(BSFixedString* a_morphName, TESModelTri* a_modelMorph, NiAVObject** a_headNode, float a_relative, uint8_t a_unk1)"
 26303,0x1403d4b70,0x1403e44e0,4,"void BSFaceGenModelExtraData::SetBoneName (BSFaceGenModelExtraData * a_this, uint32_t a_index, BSFixedString * a_name)"
-26343,0x1403d68e0,0x1403e6250,4,"void BSFaceGenMorphDataHead::ApplyMorphWeight (BSFaceGenMorphDataHead * a_this, NiAVObject * a_node, float a_weight)"
+26340,0x1403d63b0,0x1403e5d20,4,"void ApplyMorphToGeometry(void* a_morph, NiAVObject* a_object, float a_weight)"
+26341,0x1403d63e0,0x1403e5d50,4,"void ApplyMorphToBaseData(void* a_morph, NiAVObject* a_object, float a_weight)"
+26342,0x1403d6410,0x1403e5d80,3,"void ApplyDiffMorphToGeometry(BSFaceGenDB::TRI::DBTraits::MorphData* a_morph, NiAVObject* a_object, float a_weight)"
+26343,0x1403d68e0,0x1403e6250,4,"void ApplyDiffMorphToBaseData(BSFaceGenDB::TRI::DBTraits::MorphData* a_morph, NiAVObject* a_object, float a_weight)"
+26344,0x1403d6d50,0x1403e66c0,3,"void ApplyStatMorphToGeometry(BSFaceGenDB::TRI::DBTraits::StatMorphData* a_morph, NiAVObject* a_object, float a_weight)"
+26345,0x1403d6f50,0x1403e68c0,4,"void ApplyStatMorphToBaseData(BSFaceGenDB::TRI::DBTraits::StatMorphData* a_morph, NiAVObject* a_object, float a_weight)"
 26346,0x1403d72a0,0x1403e6c10,2,BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Ctor(void* a_triData)
 26356,0x1403d7bb0,0x1403e7520,2,BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::ctor(void* a_triData)
 26360,0x1403d7dc0,0x1403e7730,2,"BSFaceGenBaseMorphExtraData* BSFaceGenBaseMorphExtraData::ctor(NiAVObject* a_geometry, void* a_triData)"
