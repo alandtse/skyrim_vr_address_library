@@ -1,3 +1,10 @@
+# [0.320.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.319.0...v0.320.0) (2026-12-19)
+
+
+### Features
+
+* add FaceGen morph apply ids ([#413](https://github.com/alandtse/skyrim_vr_address_library/issues/413)) ([1a9c919](https://github.com/alandtse/skyrim_vr_address_library/commit/1a9c919781237c5bf71b23974777b1ca49790f85))
+
 # [0.319.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.318.0...v0.319.0) (2026-12-18)
 
 
