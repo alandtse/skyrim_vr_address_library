@@ -10304,6 +10304,8 @@ id,sse,vr,status,name
 75507,0x140d6dbc0,0x140dbf9b0,3,"NiTexture::RendererData* BSRenderManager::CreateRenderTexture(std::uint32_t a_width, std::uint32_t a_height)"
 75509,0x140d6dd70,0x140dbfb60,3,BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromStream(BSResourceNiBinaryStream* a_stream)
 75522,0x140d6e780,0x140dc05f0,4,"void Renderer::SaveRenderTargetToFile(RENDER_TARGET a_renderTarget, const char* a_filePath, BSGraphics::TextureFileFormat a_textureFileFormat)"
+75527,0x140d6ec70,0x140dc0ae0,3,void BSGraphics::Renderer::ReleaseTexture(BSGraphics::Texture* a_texture)
+75528,0x140d6ecd0,0x140dc0b40,3,"void BSGraphics::Renderer::GetTextureDimensions(BSGraphics::Texture* a_texture, std::uint32_t* a_width, std::uint32_t* a_height)"
 75532,0x140d6ef90,0x140dc1250,4,"void BSGraphics::Renderer::DispatchCSShader (BSGraphics::Renderer * a_this, BSGraphics::ComputeShader * a_computeShader, uint32_t threadGroupCountX, uint32_t threadGroupCountY, uint32_t threadGroupCountZ)"
 75561,0x140d6ffd0,0x140dc22a0,4,"ID3D11Resource* GetID3D11Resource(BSGraphics::Renderer* a_renderer, uint64_t a_bufferType, uint32_t** a_outIndex, uint32_t a_bufferKind)"
 75564,0x140d70100,0x140dc23d0,4,"void Renderer::SetScissorRect (BSGraphics::Renderer * a_this, int a_left, int a_top, int a_right, int a_bottom)"
@@ -12387,6 +12389,8 @@ id,sse,vr,status,name
 101506,0x141327ec0,0x14135a570,3,bool BSShadowDirectionalLight::GetIsDirectionalLight()
 101507,0x141327ed0,0x14135a580,3,bool BSShadowDirectionalLight::GetNeedsClipPlanes()
 101532,0x141328370,0x14136aba0,3,void BSShaderResourceManager::CreateSourceTextureRendererData(NiSourceTexture* a_texture)
+101534,0x1413283f0,0x14136ac20,3,void BSShaderResourceManager::ReleaseTexture(BSGraphics::Texture* a_texture)
+101535,0x141328410,0x14136ac40,3,"void BSShaderResourceManager::GetSourceTextureDimensions(NiSourceTexture* a_texture, std::uint32_t* a_width, std::uint32_t* a_height)"
 101562,0x141329cf0,0x14136c520,3,void ImageSpaceEffectFullScreenBlur::~ImageSpaceEffectFullScreenBlur()
 101564,0x141329df0,0x14136c620,3,void ImageSpaceEffectFullScreenBlur::Setup(ImageSpaceEffectFullScreenBlur* a_this)
 101565,0x14132a370,0x14136cba0,3,"void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param)"
@@ -20663,6 +20667,7 @@ id,sse,vr,status,name
 530542,0x140c032c0,0x140c3e140,2,"void* ScrapHeap::AllocateAlignImpl(std::size_t a_size, std::uint32_t a_alignment)"
 530549,0x140c0f680,0x140c4a4b0,2,"void* AbstractHeap::AllocateAlignImpl(std::size_t a_size, std::uint32_t a_alignment)"
 530687,0x140d40600,0x140d89590,3,"void CopyPlanesRebased(NiFrustumPlanes* a_src, NiFrustumPlanes* a_dest, NiPoint3* a_origin)"
+530715,0x140d6ec60,0x140dc0ad0,3,void BSGraphics::Renderer::AddRefTexture(BSGraphics::Texture* a_texture)
 542544,0x141520ab0,0x141597e00,3,VTABLE_NiTStringMap_Setting__0
 542598,0x141522c28,0x141599f78,3,VTABLE_MagicItem__PreloadableVisitor_0
 542605,0x141523058,0x14159a3a8,3,VTABLE_MagicItemFindFunctor_0
