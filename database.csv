@@ -134,6 +134,8 @@ id,sse,vr,status,name
 11363,0x140105bd0,0x1401161c0,2,void SpellItem::LoadChunkDataPostProcess(TESFile* a_mod)
 11379,0x1401060b0,0x1401166a0,2,"const char* ConcreteFormFactory<SpellItem,22>::GetFormName()"
 11381,0x1401060d0,0x1401166c0,2,"const char* ConcreteObjectFormFactory<SpellItem,22,15,2>::GetObjectName()"
+11389,0x1401062e0,0x1401168d0,3,bool ContainerItemExtra::IsDefault()
+11390,0x140106450,0x140116a40,3,"void ContainerItemExtra::ApplyTo(ExtraDataList* a_extraList, TESForm* a_object)"
 11399,0x140106690,0x140116c80,2,bool ExtraCellMusicType::IsNotEqual(const BSExtraData* a_rhs)
 11401,0x1401066c0,0x140116cb0,2,bool ExtraCellAcousticSpace::IsNotEqual(const BSExtraData* a_rhs)
 11403,0x1401066f0,0x140116ce0,2,bool ExtraCellSkyRegion::IsNotEqual(const BSExtraData* a_rhs)
@@ -144,6 +146,8 @@ id,sse,vr,status,name
 11438,0x1401076d0,0x140117cc0,4,void ExtraDataList::dtor (ExtraDataList * a_this)
 11452,0x14010cc40,0x14011d220,3,bool ExtraDataList::IsInventoryStackable(bool a_ignoreWorn) const
 11463,0x14010DAE0,0x14011e0c0,3,BSExtraDataList::SetOwnerForm
+11464,0x14010dc30,0x14011e210,3,void ExtraDataList::SetGlobal(TESGlobal* a_global)
+11465,0x14010dd60,0x14011e340,3,void ExtraDataList::SetRank(std::int32_t a_rank)
 11466,0x14010de90,0x14011e470,4,ExtraDataList::SetWorn
 11470,0x14010e420,0x14011ea00,4,ExtraDataList::SetHealth
 11471,0x14010e570,0x14011eb50,4,"void SetCount_14010E570 (BSExtraDataList * param_1, ushort a_count)"
@@ -484,6 +488,7 @@ id,sse,vr,status,name
 14655,0x14019b4e0,0x1401ab210,2,void TESModelTextureSwap::CopyComponent(BaseFormComponent* a_rhs)
 14690,0x14019c8e0,0x1401ac610,2,void TESProduceForm::CopyComponent(BaseFormComponent* rhs)
 14691,0x14019c940,0x1401ac670,2,void TESProduceForm::InitComponent(TESForm* a_owner)
+14692,0x14019ca00,0x1401ac730,3,"bool TESProduceForm::Harvest(TESObjectREFR* a_ref, TESObjectREFR* a_activator)"
 14704,0x14019d510,0x1401ad250,3,BSTEventSource<TESHarvestedEvent::ItemHarvested>* TESHarvestedEvent::GetEventSource()
 14714,0x14019d9e0,0x1401ad720,2,void TESQualityForm::CopyComponent(BaseFormComponent* a_rhs)
 14719,0x14019dac0,0x1401ad800,2,void TESRaceForm::CopyComponent(BaseFormComponent* a_rhs)
@@ -612,6 +617,7 @@ id,sse,vr,status,name
 15866,0x1401e6690,0x1401f7250,3,InventoryEntryData* InventoryChanges::GetInventoryItemAt(std::int32_t a_index)
 15868,0x1401e7310,0x1401f7ed0,3,std::int16_t InventoryChanges::GetItemCount(TESBoundObject* a_obj)
 15878,0x1401e7ba0,0x1401f8710,4,"void InventoryChanges::RemoveAllItems(TESObjectREFR* a_ref, TESObjectREFR* a_moveToRef, bool a_arg4, bool a_keepOwnership, bool a_arg6)"
+15880,0x1401e8ca0,0x1401f9810,3,"void InventoryChanges::RemoveStolenItems(TESObjectREFR* a_holder, TESObjectREFR* a_moveToRef, TESForm* a_owner, bool a_arg5, bool a_showMessage)"
 15883,0x1401e9130,0x1401f9ca0,4,float InventoryChanges::GetInventoryWeight()
 15887,0x1401e9900,0x1401fa470,3,
 15889,0x1401e9d90,0x1401fa900,3,void InventoryChanges::InitLeveledItems()
@@ -3267,6 +3273,7 @@ id,sse,vr,status,name
 31451,0x1404ca620,0x1404da7c0,4,void TESWaterReflections::Dtor()
 31487,0x1404cb7f0,0x1404db990,3,BuildAssaultActorStoryEventParams
 31488,0x1404cba00,0x1404dbba0,3,BuildKillActorStoryEventParams
+31509,0x1404cc4b0,0x1404dc650,3,"void* ConstructPayFineStoryEvent(void* a_event, TESObjectREFR* a_criminal, TESObjectREFR* a_guard, TESFaction* a_crimeGroup, std::int32_t a_crimeGold)"
 31518,0x1404cc890,0x1404dca30,3,BuildPlayerAddItemStoryEventParams
 31519,0x1404ccb10,0x1404dccb0,3,BuildArrestStoryEventParams
 31520,0x1404ccd20,0x1404dcec0,3,BuildBribeStoryEventParams
@@ -4608,6 +4615,7 @@ id,sse,vr,status,name
 39584,0x1406b3a50,0x1406d6dc0,3,RE::PlayerCharacter::IsAllowedToTakeItemWithValue
 39612,0x1406b52a0,0x1406d8580,3,"TintMask* PlayerCharacter::GetTintMask(std::int32_t a_type, std::int32_t a_index)"
 39614,0x1406b5450,0x1406d8730,3,RE::PlayerCharacter::GetNumTints
+39623,0x1406b5870,0x1406d8b50,3,void PlayerCharacter::ClearCurrentPrisonFaction()
 39630,0x1406b5dc0,0x1406d90e0,3,bool TESObjectREFR::IsInMountBlockedWorldspace()
 39637,0x1406b6090,0x1406d93b0,2,NiPoint2 PlayerCharacter::GetGridUpdatePosition()
 39641,0x1406b63c0,0x1406d9690,3,bool IsFlyingMountFastTravelCruiseEnabled()

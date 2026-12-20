@@ -1647,6 +1647,7 @@ sseid,aeid,confidence,name
 11384,11515,1,
 11385,11516,1,
 11387,11518,1,
+11389,11520,3,ContainerItemExtra::IsDefault
 11390,11535,1,
 11391,11536,1,
 11396,11541,1,
@@ -1681,6 +1682,8 @@ sseid,aeid,confidence,name
 11448,11594,1,
 11449,11595,1,
 11452,11598,1,
+11464,11610,3,ExtraDataList::SetGlobal
+11465,11611,3,ExtraDataList::SetRank
 11471,11617,1,
 11477,11623,3,void ExtraDataList::SetSoundHandle(const BSSoundHandle* a_handle)
 11483,11629,1,
@@ -2516,6 +2519,7 @@ sseid,aeid,confidence,name
 14655,14829,1,
 14690,14862,1,
 14691,14863,1,
+14692,14864,3,TESProduceForm::Harvest
 14704,14875,3,RE::TESHarvestedEvent::GetEventSource
 14714,14886,1,
 14719,14893,1,
@@ -2605,7 +2609,9 @@ sseid,aeid,confidence,name
 15868,16108,3,RE::InventoryChanges::GetItemCount
 15873,16113,1,InventoryChanges::GetEquippedArmorInSlot_*
 15878,441567,1,
+15880,16120,3,InventoryChanges::RemoveStolenItems
 15883,16123,1,
+15887,16127,3,AddCalcedObjectsToRef
 15889,16129,3,RE::InventoryChanges::InitLeveledItems
 15890,16130,3,RE::InventoryChanges::InitFromContainerExtra
 15906,16146,1,
@@ -3771,6 +3777,7 @@ sseid,aeid,confidence,name
 20901,21355,1,
 20922,21342,1,
 20924,21345,1,
+21247,21704,3,GameFunc__native::CanPayCrimeGold
 21348,21813,1,
 21356,21804,1,
 21358,21807,1,
@@ -5712,6 +5719,7 @@ sseid,aeid,confidence,name
 31410,32217,3,RE::TESWaterSystem::AddRipple
 31412,32219,1,
 31451,32256,1,
+31509,32308,3,ConstructPayFineStoryEvent
 31576,32359,1,
 31620,32395,1,
 31621,32396,1,
@@ -7422,10 +7430,12 @@ sseid,aeid,confidence,name
 39535,40621,1,
 39568,40654,3,RE::PlayerCharacter::AttemptPickpocket
 39572,40658,2,
+39573,40659,3,PlayerCharacter::PayFine
 39574,40660,1,
 39578,40664,1,
 39612,40698,3,"TintMask* PlayerCharacter::GetTintMask(std::int32_t a_type, std::int32_t a_index)"
 39614,40700,1,
+39623,40709,3,PlayerCharacter::ClearCurrentPrisonFaction
 39637,40724,2,
 39666,40753,1,
 39667,40754,1,
