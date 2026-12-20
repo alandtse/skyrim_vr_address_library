@@ -1,3 +1,12 @@
+# [0.321.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.320.0...v0.321.0) (2026-12-20)
+
+
+### Features
+
+* add DDS texture load path ids ([#416](https://github.com/alandtse/skyrim_vr_address_library/issues/416)) ([48ff30e](https://github.com/alandtse/skyrim_vr_address_library/commit/48ff30ee2bb53a7ada82588b6c1fdbd4250c8cde))
+* add pay fine and container helper ids ([#415](https://github.com/alandtse/skyrim_vr_address_library/issues/415)) ([cd7a323](https://github.com/alandtse/skyrim_vr_address_library/commit/cd7a323b7c5244bd35047a59e36db2fd74dc5ca1))
+* add PayFine, CanPayCrimeGold, 15887 ids ([#414](https://github.com/alandtse/skyrim_vr_address_library/issues/414)) ([f55f857](https://github.com/alandtse/skyrim_vr_address_library/commit/f55f857722f30a65c845ffb355807c1bb6921e73))
+
 # [0.320.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.319.0...v0.320.0) (2026-12-19)
 
 
