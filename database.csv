@@ -10294,14 +10294,14 @@ id,sse,vr,status,name
 75462,0x140d6a330,0x140dbbe60,3,"void Renderer::UpdateRenderTargetsAndStates (BSGraphics::Renderer * param_1, bool param_2)"
 75469,0x140d6aca0,0x140dbc860,3,CreateDepthStencilRenderTarget
 75472,0x140d6b210,0x140dbce30,3,"void UpdateCameraData (undefined8 param_1, byte param_2)"
-75473,0x140d6b8d0,0x140dbd5f0,3,"BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(void* a_stream, std::uint64_t a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)"
+75473,0x140d6b8d0,0x140dbd5f0,3,"BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(NiStream* a_stream, std::uint64_t a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)"
 75474,0x140d6bb10,0x140dbd830,3,"BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShapeFromData(void* a_vertexData, std::uint32_t a_vertexBytes, std::uint64_t a_vertexDesc, void* a_indexData, std::uint32_t a_indexCount)"
 75475,0x140d6bd10,0x140dbda30,4,"BSGraphics::TriShape* CreateTriShapeRendererData(BSGraphics::Renderer* a_renderer, void* a_vertexData, std::uint32_t a_sizeBytes, std::uint64_t a_vertexDesc, void* a_sharedIndexBuffer)"
 75476,0x140d6be60,0x140dbdb80,3,"BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShapeSharingVertexBuffer(BSGraphics::VertexBufferData* a_source, std::uint64_t a_vertexDesc, void* a_indexData, std::uint32_t a_indexCount)"
 75477,0x140d6bfe0,0x140dbdd00,3,"void BSGraphics::Renderer::DrawIndexedTriangleList(void* a_buffers, uint32_t a_startIndex, uint32_t a_triangleCount)"
 75479,0x140d6c1e0,0x140dbdf60,3,"void BSGraphics::Renderer::DrawIndexedInstancedTriangles(void* a_buffers, uint32_t a_startIndex, int32_t a_triangleCount, int32_t a_instanceCount, uint64_t a_vertexDesc, void* a_secondaryStream)"
 75480,0x140d6c320,0x140dbe0d0,4,void BSGraphics::TriShape::Release(BSGraphics::TriShape* a_this)
-75481,0x140d6c3a0,0x140dbe150,3,"BSGraphics::DynamicTriShape* BSGraphics::Renderer::CreateDynamicTriShape(void* a_stream, std::uint64_t a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)"
+75481,0x140d6c3a0,0x140dbe150,3,"BSGraphics::DynamicTriShape* BSGraphics::Renderer::CreateDynamicTriShape(NiStream* a_stream, std::uint64_t a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)"
 75482,0x140d6c600,0x140dbe3b0,3,"BSGraphics::DynamicTriShape* BSGraphics::Renderer::CreateDynamicTriShapeFromData(void* a_vertexData, std::int32_t a_vertexBytes, std::uint64_t a_vertexDesc, std::int32_t a_vertexCount, void* a_indexData, std::uint32_t a_indexCount)"
 75484,0x140d6c8a0,0x140dbe650,3,"void* BSGraphics::Renderer::MapDynamicBuffer(std::uint32_t a_size, std::uint32_t* a_outOffset)"
 75486,0x140d6ca10,0x140dbe7c0,3,"void* BSGraphics::Renderer::MapDynamicShapeBuffer(void* a_unused0, void* a_shape, void* a_unused1, std::uint32_t a_size)"
