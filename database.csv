@@ -3131,6 +3131,7 @@ id,sse,vr,status,name
 30602,0x1404945d0,0x1404a4570,2,PathingRequestRotate* PathingRequestRotate::PathingRequestRotate()
 30633,0x140494e40,0x1404a4de0,2,std::uint32_t GetPathingRequestStopMovingType()
 30664,0x140496d90,0x1404a6d30,3,float NiPoint3::Unitize()
+30736,0x1404a12c0,0x1404b1260,3,"static std::int32_t BGSDistantObjectBlock::Load(void*& a_handle, BGSTerrainNode* a_node, std::uint32_t a_level, std::int16_t a_x, std::int16_t a_y)"
 30737,0x1404a1430,0x1404b13d0,3,"BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(BGSTerrainNode* a_node, BSStream& a_stream)"
 30739,0x1404a17c0,0x1404b1760,3,void BGSDistantObjectBlock::Detach()
 30741,0x1404a18d0,0x1404b1870,3,void BGSDistantObjectBlock::Attach()
@@ -8407,6 +8408,7 @@ id,sse,vr,status,name
 68224,0x140c39e00,0x140c7eeb0,2,void BSTaskletData::Process()
 68296,0x140c3cb30,0x140c81be0,4,"std::uint32_t BSResource::ArchiveStream::DoRead(void* a_dst, std::uint64_t a_bytes, std::uint64_t* a_read)"
 68299,0x140c3cd40,0x140c81df0,2,bool BSResource::ArchiveStream::DoGetName(BSFixedString& a_dst)
+68460,0x140c44020,0x140c890d0,4,bool BSResource::UseQueuedLoading()
 68471,0x140c444c0,0x140c89570,3,"const char* BSResource::PrepareName(char* a_buffer, std::uint32_t a_bufferSize, const char* a_name, const char* a_prefix)"
 68476,0x140c448b0,0x140c89960,4,"void BSResource::RegisterLocation(Location* a_location, std::uint32_t a_priority)"
 68480,0x140c44a00,0x140c89ab0,4,void BSResource::RegisterGlobalPath (char * a_path)
