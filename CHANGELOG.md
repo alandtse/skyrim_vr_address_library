@@ -1,3 +1,10 @@
+# [0.322.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.321.0...v0.322.0) (2026-12-21)
+
+
+### Features
+
+* add map resource loading mappings ([#417](https://github.com/alandtse/skyrim_vr_address_library/issues/417)) ([b2fc127](https://github.com/alandtse/skyrim_vr_address_library/commit/b2fc12735931d8143a714a219b914dc13e2db1c5))
+
 # [0.321.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.320.0...v0.321.0) (2026-12-20)
 
 
