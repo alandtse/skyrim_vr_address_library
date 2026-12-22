@@ -1,3 +1,10 @@
+# [0.323.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.322.0...v0.323.0) (2026-12-22)
+
+
+### Features
+
+* add form list and magic caster ids ([#420](https://github.com/alandtse/skyrim_vr_address_library/issues/420)) ([10bd6a3](https://github.com/alandtse/skyrim_vr_address_library/commit/10bd6a389c54514e67c1ced82883914df1400117))
+
 # [0.322.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.321.0...v0.322.0) (2026-12-21)
 
 
