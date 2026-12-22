@@ -1369,7 +1369,9 @@ id,sse,vr,status,name
 20461,0x1402c4db0,0x1402d6520,2,bool BGSListForm::Load(TESFile* a_mod)
 20462,0x1402c4fa0,0x1402d6710,2,void BGSListForm::InitItemImpl()
 20463,0x1402c50b0,0x1402d6820,4,std::int32_t BGSListForm::GetIndexOf(TESForm* a_form)
+20469,0x1402c5300,0x1402d6a70,3,void BGSListForm::ClearScriptAddedForms()
 20470,0x1402c53d0,0x1402d6b40,3,RE::BGSListForm::AddForm
+20471,0x1402c5570,0x1402d6ce0,3,void BGSListForm::RemoveAddedForm(TESForm* a_form)
 20472,0x1402c5640,0x1402d6db0,2,void BGSListForm::SaveGame(BGSSaveFormBuffer* a_buf)
 20473,0x1402c5730,0x1402d6ea0,2,void BGSListForm::LoadGame(BGSLoadFormBuffer* a_buf)
 20474,0x1402c58f0,0x1402d7060,2,void BGSListForm::Revert(BGSLoadFormBuffer* a_buf)
@@ -3550,15 +3552,18 @@ id,sse,vr,status,name
 33617,0x14054bf20,0x140550130,2,void LockEffect::Start()
 33622,0x14054c1a0,0x1405503e0,4,void MagicCaster::UpdateImpl(float a_delta) src\RE\M/MagicCaster.cpp:80
 33623,0x14054c300,0x140550540,4,MagicCaster::CastSpell
+33627,0x14054c6b0,0x1405508b0,3,"void ActorMagicCaster::CastWornAbility(MagicItem* a_spell, TESBoundObject* a_source, bool a_loadCast)"
 33630,0x14054cb70,0x140550d40,4,void MagicCaster::InterruptCast(bool a_refund) src\RE\M/MagicCaster.cpp:40
 33631,0x14054cbe0,0x140550db0,3,"bool MagicCaster::ProcessQuickRelease(MagicItem* a_spell, TESObjectREFR* a_target, TESBoundObject* a_source, bool a_loadCast)"
 33632,0x14054cd10,0x140550ec0,3,"bool MagicCaster::FindTargets(float a_effectivenessMult, std::uint32_t& a_targetCount, TESBoundObject* a_source, bool a_loadCast, bool a_adjustOnlyHostileEffectiveness)"
 33644,0x14054f070,0x1405531a0,3,void MagicCaster::SetCurrentSpell(MagicItem* a_item)
+33649,0x14054f180,0x1405532e0,3,void MagicCaster::DeselectSpell()
 33657,0x14054f4f0,0x1405536c0,3,void MagicCaster::FinishCast() src\RE\M/MagicCaster.cpp:26
+33661,0x14054f880,0x140553a80,3,void MagicCaster::PlayMagicSound(MagicSystem::SoundID a_sound)
 33669,0x14054fe00,0x140554000,3,"MagicTarget* FUNC_14054FE00(longlong a1, float a2)"
 33672,0x1405506c0,0x140554980,3,MagicCaster::LaunchSpell
 33675,0x140550cf0,0x140554fb0,4,void MagicCaster::PlayReleaseSound(MagicItem* a_item) src\RE\M/MagicCaster.cpp:47
-33676,0x140550d60,0x140555020,3,"bool MagicCaster::FindTargets(float a_effectivenessMult, std::uint32_t& a_targetCount, TESBoundObject* a_source, bool a_loadCast, bool a_adjustOnlyHostileEffectiveness)"
+33676,0x140550d60,0x140555020,3,"MagicTarget* MagicCaster::FindPickTarget(NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData)"
 33677,0x140550e20,0x1405550E0,3,"MagicTarget* FUNC_140550E20(longlong a1, char a2, float a3, NiPoint3 *a4, TESObjectCELL **a5, longlong a6)"
 33683,0x140551980,0x140555b90,2,void MagicCaster::PostCreationCallback::ModifyActiveEffect(ActiveEffect* a_effect)
 33684,0x140551a90,0x140555ca0,3,BSContainer::ForEachResult PermanentMagicFunctor::operator()(MagicItem* a_spell)
