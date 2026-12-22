@@ -3563,7 +3563,7 @@ id,sse,vr,status,name
 33669,0x14054fe00,0x140554000,3,"MagicTarget* FUNC_14054FE00(longlong a1, float a2)"
 33672,0x1405506c0,0x140554980,3,MagicCaster::LaunchSpell
 33675,0x140550cf0,0x140554fb0,4,void MagicCaster::PlayReleaseSound(MagicItem* a_item) src\RE\M/MagicCaster.cpp:47
-33676,0x140550d60,0x140555020,3,"bool MagicCaster::FindTargets(float a_effectivenessMult, std::uint32_t& a_targetCount, TESBoundObject* a_source, bool a_loadCast, bool a_adjustOnlyHostileEffectiveness)"
+33676,0x140550d60,0x140555020,3,"MagicTarget* MagicCaster::FindPickTarget(NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData)"
 33677,0x140550e20,0x1405550E0,3,"MagicTarget* FUNC_140550E20(longlong a1, char a2, float a3, NiPoint3 *a4, TESObjectCELL **a5, longlong a6)"
 33683,0x140551980,0x140555b90,2,void MagicCaster::PostCreationCallback::ModifyActiveEffect(ActiveEffect* a_effect)
 33684,0x140551a90,0x140555ca0,3,BSContainer::ForEachResult PermanentMagicFunctor::operator()(MagicItem* a_spell)
