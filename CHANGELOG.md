@@ -1,3 +1,10 @@
+# [0.324.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.323.0...v0.324.0) (2026-12-23)
+
+
+### Features
+
+* add save and load function ids ([#421](https://github.com/alandtse/skyrim_vr_address_library/issues/421)) ([b3cc8e4](https://github.com/alandtse/skyrim_vr_address_library/commit/b3cc8e4c90c1343fc7fb94e9c400b3082ecb5845))
+
 # [0.323.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.322.0...v0.323.0) (2026-12-22)
 
 
