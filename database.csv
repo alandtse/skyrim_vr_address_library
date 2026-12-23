@@ -182,6 +182,13 @@ id,sse,vr,status,name
 11932,0x140127480,0x140137a60,4,"void ExtraDataList::FUN_140127480 (BSExtraDataList * param_1, BSExtraData * param_2)"
 11933,0x1401275e0,0x140137bc0,4,"void BSExtraDataList::GetCellGrassData (BSExtraDataList * a_this, BSExtraData * * a_out)"
 11938,0x140127a70,0x140138050,3,"void FUN_140127a70 (ExtraDataList * a_extraDataList, BGSWaterCollisionManager::bhkPlaceableWater * a_water)"
+11979,0x14012dc10,0x14013e1d0,3,BGSLoadGameBuffer::ReadFormPtr_BGSEncounterZone
+11980,0x14012dc70,0x14013e230,3,BGSLoadGameBuffer::ReadFormPtr_BGSScene
+11981,0x14012dcd0,0x14013e290,3,BGSLoadGameBuffer::ReadFormPtr_EnchantmentItem
+11982,0x14012dd30,0x14013e2f0,3,BGSLoadGameBuffer::ReadFormPtr_TESActorBase
+11989,0x14012dfb0,0x14013e570,3,BGSLoadGameBuffer::ReadFormPtr_TESKey
+11990,0x14012e010,0x14013e5d0,3,BGSLoadGameBuffer::ReadFormPtr_TESObjectREFR
+11993,0x14012e170,0x14013e730,3,BGSLoadGameBuffer::ReadFormPtr_TESQuest
 12006,0x14012e7e0,0x14013eee0,4,ExtraFactionChanges* ExtraFactionChanges::ExtraFactionChanges()
 12176,0x140131990,0x140142140,3,RE::ExtraDataList::Add
 12193,0x1401320f0,0x1401428a0,3,RE::CreateRefHandle
@@ -1012,6 +1019,7 @@ id,sse,vr,status,name
 18185,0x14024c860,0x14025df50,4,"ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier* a_imod, float a_strength, NiAVObject* a_target)"
 18187,0x14024cad0,0x14025e1c0,4,"ImageSpaceModifierInstanceForm* TESImageSpaceModifier::TriggerIfNotActive(float a_strength, NiAVObject* a_target)"
 18188,0x14024ccd0,0x14025e3c0,4,void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier* a_imod)
+18191,0x14024d060,0x14025e750,3,TESImageSpaceModifier::UpdateCrossFade
 18192,0x14024d210,0x14025e900,4,void ImageSpaceModifierInstanceForm::StopCrossFade(float a_seconds)
 18222,0x14024e500,0x14025fbf0,2,bool TESClimate::Load(TESFile* a_mod)
 18223,0x14024e720,0x14025fe10,2,void TESClimate::InitializeData()
@@ -1152,6 +1160,7 @@ id,sse,vr,status,name
 19208,0x14028bde0,0x14029d510,3,bool NiNode::HideAddonNodeEmitters()
 19209,0x14028beb0,0x14029d5e0,3,bool NiNode::RemoveAddonNodeModels()
 19212,0x14028c120,0x14029d850,3,bool NiNode::HasAddonNodes()
+19217,0x14028c320,0x14029da50,3,TESObjectREFR::GetSaveLocationName
 19219,0x14028c3f0,0x14029db20,2,bool TESObjectREFR::HasKeywordHelper(const BGSKeyword* a_keyword)
 19220,0x14028c440,0x14029db70,3,RE::TESObjectREFR::HasEffectKeyword?
 19222,0x14028c4d0,0x14029dc00,2,bool TESObjectREFR::IsDragonCrashZoneMarker()
@@ -1303,6 +1312,8 @@ id,sse,vr,status,name
 20089,0x1402B5CF0,0x1402C7460,3,"void TESWorldSpace::CollectMapMarkerHandles(BSTArray<ObjectRefHandle>* a_out, bool a_localOnly)"
 20095,0x1402b63b0,0x1402c7b20,3,TESObjectCELL* TESWorldSpace::GetSkyCell()
 20096,0x1402b64c0,0x1402c7c30,2,void TESDataHandler::InitWorldSpacePersistentCells()
+20097,0x1402b6560,0x1402c7cd0,3,BGSSaveGameBuffer::SaveWorldSpaceData
+20098,0x1402b66c0,0x1402c7e30,3,BGSLoadGameBuffer::LoadWorldSpaceData
 20103,0x1402b6eb0,0x1402c8620,4,"bool TESWorldSpace::GetMaxHeightAt(const NiPoint3& xy, float& outHeight)"
 20109,0x1402b79b0,0x1402c9120,3,bool TESWorldSpace::IsPositionWithinBorders(const NiPoint3* a_position)
 20110,0x1402b7aa0,0x1402c9210,3,OFFSET_DATA* TESWorldSpace::GetOffsetData(TESFile* a_file)
@@ -1750,6 +1761,8 @@ id,sse,vr,status,name
 24275,0x140368b30,0x140378490,3,RE::TESNPC::GetBaseOverlays
 24276,0x140368bc0,0x140378520,3,RE::TESNPC::GetNumBaseOverlays
 24279,0x140368f00,0x140378860,2,void TESNPC::SetCombatStyle(TESCombatStyle* a_combatStyle)
+24304,0x14036a320,0x140379c80,3,BGSLoadGameBuffer::ReadFormPtr_BGSColorForm
+24307,0x14036a440,0x140379da0,3,BGSLoadGameBuffer::ReadFormPtr_BGSTextureSet
 24330,0x14036b470,0x14037add0,4,"void NiAVObject::SetFMDBoneNames (NiAVObject * a_this, NiAVObject * a_target)"
 24389,0x14036c3a0,0x14037bd00,2,"const char* ConcreteFormFactory<TESNPC,43>::GetFormName()"
 24396,0x14036c500,0x14037be60,2,"const char* ConcreteObjectFormFactory<TESNPC,43,13,0>::GetObjectName()"
@@ -2014,6 +2027,7 @@ id,sse,vr,status,name
 26473,0x1403dc7e0,0x1403ec150,3,"uint32_t UpdateModelHair(NiAVObject* a_object, NiColorA** a_color)"
 26497,0x1403ddc30,0x1403ed5e0,2,"void ProcessTreeUpdateBudget(void* a_unk1, void* a_unk2, bool a_flag)"
 26509,0x1403dec60,0x1403ee610,3,"void BSTreeNode::ComputeTreeLODBlend(std::uintptr_t a_arg1, std::uintptr_t a_arg2, std::uintptr_t a_arg3)"
+26555,0x1403e0de0,0x1403f0790,3,BGSLoadGameBuffer::ReadActorHandle
 26561,0x1403e1130,0x1403f0ae0,4,char* ActorValueList::GetActorValueName(ActorValue a_actorValue)
 26563,0x1403e1230,0x1403f0be0,4,const char* ActorValueList::GetActorValueScriptName(ActorValue av)
 26569,0x1403e1420,0x1403f0dd0,4,ActorValueInfo* ActorValueList::GetActorValueInfo(ActorValue a_actorValue)
@@ -3684,6 +3698,14 @@ id,sse,vr,status,name
 34299,0x1405683d0,0x14056e9c0,2,void WerewolfFeedEffect::Start()
 34308,0x1405692b0,0x14056f8a0,3,void BGSAcousticSpace::Activate()
 34309,0x1405693b0,0x14056f9a0,2,void BGSAcousticSpace::Deactivate()
+34313,0x1405695b0,0x14056fba0,3,SetNoActivationSound
+34314,0x140569600,0x14056fbf0,3,ClearNoActivationSound
+34315,0x140569620,0x14056fc10,3,GetNoActivationSound
+34318,0x1405696e0,0x14056fcd0,3,BGSSaveGameBuffer::SaveAudioData
+34319,0x140569730,0x14056fd20,3,BGSLoadGameBuffer::LoadAudioData
+34324,0x140569a00,0x14056fff0,3,TESAudio::ScriptedMusicState::Save
+34325,0x140569a90,0x140570080,3,TESAudio::ScriptedMusicState::Load
+34378,0x14056b2d0,0x1405718d0,3,BGSPlayerMusicChanger::GetSingleton
 34407,0x14056c5b0,0x140572bb0,3,void PrintConversationDebugText(void* a_arg1)
 34413,0x14056c9d0,0x140572fd0,3,"DialogueItem* DialogueItem::Ctor(TESQuest* a_quest, TESTopic* a_topic, TESTopicInfo* a_topicInfo, Actor* a_speaker)"
 34414,0x14056cb80,0x140573180,3,void DialogueItem::dtor()
@@ -3721,8 +3743,11 @@ id,sse,vr,status,name
 34554,0x1405765d0,0x14057cba0,2,void WaitForBSThreadEvent()
 34555,0x140576620,0x14057cbf0,2,void ClearDynamicPreRenderJobLists()
 34582,0x140577ef0,0x14057f650,4,BGSSaveLoadChangesMap::Find
+34602,0x1405790a0,0x140580800,4,GetSaveLengthSizeClass
+34604,0x1405790e0,0x140580840,4,Win32FileType::WriteData
 34627,0x140579880,0x140580fe0,3,bool BGSSaveLoadFileEntry::PopulateFileEntryData()
 34634,0x140579b90,0x1405812f0,4,"uint BGSSaveLoadFormIDMap::InsertFormID (BGSSaveLoadFormIDMap * a_this, uint a_formID)"
+34636,0x140579dd0,0x140581590,3,WriteFormIDArray
 34645,0x14057a950,0x140582120,3,void BGSSaveLoadGame::InitAndFinishLoadForms(bool a_flushIO)
 34647,0x14057aea0,0x140582670,3,"bool BGSSaveLoadGame::QueueReferenceLoad(TESObjectREFR* a_ref, BGSLoadGameBuffer* a_buffer)"
 34655,0x14057b920,0x1405830f0,4,"bool BGSSaveLoadGame::GetChange(TESForm* a_form, std::uint32_t a_changes)"
@@ -3735,7 +3760,14 @@ id,sse,vr,status,name
 34736,0x140581030,0x140588540,3,"undefined8 LoadGlobalData (uint a_datatype, BGSLoadFormBuffer * a_buffer, float * param_3, undefined8 param_4)"
 34738,0x140581430,0x140588940,3,"void InitGlobalData(std::uint32_t a_firstType, std::uint32_t a_lastType)"
 34740,0x1405816a0,0x140588bb0,3,"void FinishLoadGlobalData(std::uint32_t a_firstType, std::uint32_t a_lastType)"
+34744,0x1405821c0,0x1405896d0,3,BGSSaveGameBuffer::SavePlayerLocation
+34745,0x140582320,0x140589830,3,BGSLoadGameBuffer::LoadPlayerLocation
+34749,0x140582e30,0x14058a340,3,BGSSaveGameBuffer::SaveImageSpaceModifiers
+34750,0x140582f90,0x14058a4a0,3,BGSLoadGameBuffer::LoadImageSpaceModifiers
+34773,0x140584190,0x14058b6a0,3,GetCurrentFileTime
+34780,0x1405845b0,0x14058bac0,3,BGSSaveLoadHistory::AddHistoryLineFormatted
 34799,0x140585000,0x14058c530,2,std::int32_t Character::GetInitialDataType(std::uint32_t a_changeFlags)
+34807,0x140585a20,0x14058cf50,4,BGSLoadFormBuffer::LoadInitialData
 34808,0x140585a70,0x14058cfa0,4,"ulonglong BGSLoadGameBuffer::sub_140585A70(BGSLoadGameBuffer *param_1,PlayerCharacter *param_2,undefined *param_3,char *param_4)"
 34811,0x1405864c0,0x14058d9f0,3,BGSSaveLoadManager::StartSaveLoadThread
 34818,0x140586de0,0x14058e310,3,RE::BGSSaveLoadManager::Save
@@ -3744,7 +3776,9 @@ id,sse,vr,status,name
 34850,0x140588cd0,0x140590320,4,bool BGSSaveLoadManager::PopulateSaveList()
 34856,0x140588f90,0x1405905e0,4,bool BGSSaveLoadManager::LoadMostRecentSaveGame()
 34862,0x140589a60,0x1405910d0,4,void BGSSaveLoadManager::ProcessEvents (BGSSaveLoadManager * a_this)
+34868,0x14058a7b0,0x140591e20,3,BGSSaveLoadManager::FinishSave
 34871,0x14058ac60,0x1405922d0,3,Win32FileType::ShowOutdatedSaveMessage
+34878,0x14058c1e0,0x1405937d0,3,BGSSaveLoadManager::GetCharacterEntry
 34879,0x14058c270,0x140593860,2,std::uint32_t BGSSaveLoadManager::Thread::ThreadProc()
 35026,0x140592eb0,0x14059a570,4,FormID BGSNumericIDIndex::GetNumericID()
 35027,0x140592f10,0x14059a5d0,4,void BGSNumericIDIndex::SetNumericID(FormID a_formID)
@@ -3759,17 +3793,22 @@ id,sse,vr,status,name
 35107,0x140597aa0,0x14059f160,4,BGSLoadGameBuffer::ReadFormID
 35111,0x140597cf0,0x14059f3b0,4,std::uint32_t BGSLoadFormBuffer::ReadVSVal()
 35112,0x140597d50,0x14059f410,4,"void BGSLoadGameBuffer::LoadDataEndian(void* a_data, std::uint32_t a_offset, std::uint32_t a_size)"
+35113,0x140597d90,0x14059f450,3,BGSLoadGameBuffer::ReadRotationMatrix
 35138,0x140598ef0,0x1405a05b0,4,"void BGSSaveGameBuffer::AllocateBuffer(void** a_outBuffer, std::uint32_t a_size)"
 35145,0x140599440,0x1405a0b00,4,BGSSaveFormBuffer::BGSSaveFormBuffer
+35146,0x140599480,0x1405a0b40,3,BGSSaveFormBuffer::WriteToFile
+35147,0x140599690,0x1405a0d50,4,BGSSaveFormBuffer::SetFormInfo
 35157,0x140599930,0x1405a0ff0,4,BGSSaveGameBuffer::SaveFormID
 35158,0x1405999b0,0x1405a1070,4,BGSSaveGameBuffer::WriteFormID
 35162,0x140599c90,0x1405a1350,4,"void BGSSaveGameBuffer::SaveVSVal(std::uint32_t a_value, std::uint32_t a_position)"
 35163,0x140599db0,0x1405a1470,4,"void BGSSaveGameBuffer::SaveDataEndian(const void* a_data, std::uint32_t a_size)"
+35164,0x140599e30,0x1405a14f0,3,BGSSaveGameBuffer::SaveRotationMatrix
 35166,0x140599f20,0x1405a15e0,4,void BGSSaveGameBuffer::EnsureCapacity(std::uint32_t a_requiredSize)
 35167,0x14059a030,0x1405a16f0,4,"void BGSSaveGameBuffer::InsertGap(std::uint32_t a_position, std::int32_t a_size)"
 35172,0x14059a120,0x1405a17e0,4,"static SaveStorageWrapper * SaveStorageWrapper::Ctor (SaveStorageWrapper * a_this, void * svWrapperSpace, anonymous_namespace__Win32FileType * a_fileStream, uint64_t size)"
 35173,0x14059a260,0x1405a1920,4,static void Dtor(SaveStorageWrapper* a_this)
 35181,0x14059a450,0x1405a1b10,2,std::size_t LoadStorageWrapper::GetPosition()
+35189,0x14059a770,0x1405a1e30,3,BGSSaveLoadGame::ReadChangeForm
 35199,0x14059b140,0x1405a2800,4,void MemoryManager::RegisterMemoryManager()
 35203,0x14059b9a0,0x1405a3060,4,uint32_t ScrapHeap_GetMaxSize_14059b9a0(void)
 35208,0x14059bba0,0x1405a3260,2,void AppResourceCaching::Resume()
@@ -3858,6 +3897,8 @@ id,sse,vr,status,name
 35869,0x1405c0090,0x1405c85b0,3,void SceneGraph::SetNearDistance(float* a_distance)
 35871,0x1405c00c0,0x1405c85e0,3,void SceneGraph::SetFarDistance(float a_distance)
 35882,0x1405c0610,0x1405c8b30,3,po3tweaks::ScreenshotToConsole::DebugNotification
+35883,0x1405c0710,0x1405c8c30,3,CreateScreenshotRenderTarget
+35885,0x1405c0890,0x1405c8db0,3,WriteScreenshot
 35906,0x1405c16f0,0x1405c9c10,2,void SpawnHazardEffect::Finish()
 35907,0x1405c1770,0x1405c9c90,2,void SpawnHazardEffect::HandleQueuedStart()
 35910,0x1405c19e0,0x1405c9f00,2,void SpawnHazardEffect::Start()
@@ -4538,6 +4579,8 @@ id,sse,vr,status,name
 39029,0x14068c190,0x1406955f0,2,"void AIProcess::StartInterruptPackage(Actor* a_actor, TESPackage* a_package, TESObjectREFR* a_target)"
 39044,0x14068d6f0,0x140696b40,3,std::uint64_t QueuedItem::PreloadModels(Character* a_actor)
 39052,0x14068df80,0x1406973d0,3,void BSAnimationGraphManager::BSAnimationGraphManager_ResetRagdoll(bool* a_a1)
+39123,0x140690e20,0x14069a420,3,BGSPlayerMusicChanger::SaveGame
+39124,0x140690e40,0x14069a440,3,BGSPlayerMusicChanger::LoadGame
 39128,0x140691110,0x14069a710,2,NiObject* BSDoorHavokController::CreateClone(NiCloningProcess& a_cloning)
 39132,0x140691330,0x14069a930,2,void BSDoorHavokController::Update(NiUpdateData& a_data)
 39138,0x140691710,0x14069ad10,2,NiObject* BSPlayerDistanceCheckController::CreateClone(NiCloningProcess& a_cloning)
@@ -6729,6 +6772,9 @@ id,sse,vr,status,name
 52016,0x1408d8bb0,0x140906950,3,UISaveLoadManager::SetSaveEntryData
 52035,0x1408d99a0,0x140907740,3,UISaveLoadManager::ShowCorruptSaveMessage
 52044,0x1408d9f60,0x140907d00,3,UISaveLoadManager::NotifyBatchComplete
+52046,0x1408da2b0,0x140908050,3,BGSSaveGameBuffer::SaveInterfaceData
+52047,0x1408da300,0x1409080a0,3,BGSLoadGameBuffer::LoadInterfaceData
+52048,0x1408da350,0x1409080f0,3,BGSLoadGameBuffer::RevertInterfaceData
 52050,0x1408da3d0,0x140908170,3,RE::DebugNotification
 52054,0x1408da860,0x14090b1d0,3,RE::PlaySound
 52055,0x1408da8d0,0x14090b240,4,inline void PlayMenuSound(const BGSSoundDescriptorForm* a_descriptor)
@@ -12455,9 +12501,11 @@ id,sse,vr,status,name
 101789,0x14133b4f0,0x1413788d0,2,std::uint32_t BSSystemMonitor::SocketThread::ThreadProc()
 101790,0x14133b520,0x141378900,2,std::uint32_t BSSystemMonitor::MemOpsThread::ThreadProc()
 101821,0x14133e250,0x14137b630,3,BSWin32SystemUtility* BSWin32SystemUtility::GetSingleton()
+101874,0x14133ed50,0x14137c020,3,IsOfficialContentFile
 101884,0x14133f0c0,0x14137c200,3,RE::BSWin32SaveDataSystemUtility::GetSingleton
 101955,0x141340420,0x14137d5b0,2,void BSSaveDataSystemUtility::Entry::Read(const char* a_path)
 101962,0x141340ff0,0x14137e180,4,"longlong **BSWin32SaveDataSystemUtility::Ctor_141340FF0(longlong param_1,longlong **param_2,char *param_3,int param_4)"
+101983,0x141342020,0x14137f290,3,Win32FileType::CommitBuffer
 101985,0x1413420c0,0x14137f330,4,"ulonglong anonymous_namespace__Win32FileType::CopyToBuffer_1413420C0(longlong param_1,undefined8 param_2,uint param_3)"
 101995,0x141342600,0x14137f870,2,BSStreamSystemUtility* BSStreamSystemUtility::GetSingleton()
 102158,0x14134a498,0x14138a1ac,3,void NiMemFree(void* a_ptr)
@@ -20021,6 +20069,8 @@ id,sse,vr,status,name
 514727,0x142ec5c70,0x142f8ab40,3,LoadedReferenceCollection* GetSingleton()
 514738,0x142ec5ce0,0x142f8abb0,3,BSMusicManager* GetSingleton()
 514741,0x142ec5cf8,0x142f8abc8,4,RWMutex*
+514743,0x142ec5d08,0x142f8abd8,3,ImageSpaceModifierInstanceForm* gImageSpaceCrossFadeCurrent
+514744,0x142ec5d10,0x142f8abe0,3,ImageSpaceModifierInstanceForm* gImageSpaceCrossFadePrevious
 514783,0x142eff440,0x142fc42f8,4,TESLandTexture* GetDefaultLandTexture()
 514893,0x142eff768,0x142fc4658,4,static Pathing* GetSingleton()
 514923,0x142eff868,0x142fc4758,4,RE::ActorState::UnarmedWeap
@@ -20072,6 +20122,7 @@ id,sse,vr,status,name
 516706,0x142f26210,0x142feacc8,3,RE::NiRTTI_ReferenceEffect
 516712,0x142f26240,0x142feacf8,3,RE::NiRTTI_ShaderReferenceEffect
 516720,0x142f26270,0x142fead28,3,RE::NiRTTI_SummonPlacementEffect
+516741,0x142f262c8,0x142fead70,3,BGSSoundDescriptorForm* gNoActivationSound
 516848,0x142f26668,0x142feb130,4,ServingThread* GetSingleton()
 516849,0x142f26670,0x142feb138,4,BSThreadStagesManager* BookMenu::GetSingleton()
 516851,0x142f266f8,0x142feb200,4,BGSSaveLoadGame* GetSingleton()
@@ -20105,6 +20156,7 @@ id,sse,vr,status,name
 517603,0x142f3a6a0,0x142fff498,3,RE::NiRTTI_BSSimpleScaleController
 517709,0x142f3afb4,0x142fffde8,4,bDOFDynamicToggle
 517711,0x142f3afb6,0x142fffdea,4,bool IsGodMode()
+517904,0x142f3b6c0,0x1430008d0,3,HelpMessageManager* gHelpMessageManager
 518074,0x142f46b98,0x14300be48,4,g_stealthDetectionGlobal
 518086,0x142f483f0,0x14300d6a0,3,HandlerDictionary* GetSingleton()
 518706,0x142f4ad88,0x143010038,3,CombatManager* GetSingleton()
