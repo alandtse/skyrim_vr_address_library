@@ -3863,6 +3863,7 @@ id,sse,vr,status,name
 35549,0x1405aec80,0x1405b65e0,3,Main::Init
 35551,0x1405af3d0,0x1405b6d70,4,MainLoop_1405AF3D0
 35554,0x1405b0120,0x1405b7b00,3,void Main::InitGame()
+35555,0x1405b05a0,0x1405b7f80,3,void Main::InitSceneGraph()
 35556,0x1405b1020,0x1405b8a20,3,void Main::Render()
 35560,0x1405b1860,0x1405b9330,3,"void Main::Draw_1405B1860 (Main * a_this, uint32_t param_2, bool a_mainMenuopen)"
 35561,0x1405b2300,0x1405b9c00,4,void Main::RenderWaterEffects (void)
@@ -6756,6 +6757,8 @@ id,sse,vr,status,name
 51835,0x1408d0de0,0x1408fdf80,2,void TweenMenu::Accept(CallbackProcessor* a_processor)
 51839,0x1408d0fe0,0x1408fe180,4,static void CloseTweenMenu()
 51843,0x1408d11f0,0x1408fe370,3,TweenMenu::
+51854,0x1408d1f50,0x1408ff3d0,3,void UI3DSceneManager::CreateUICamera()
+51857,0x1408d2f80,0x140900850,3,void UI3DSceneManager::RenderShadowCasters(NiCamera* a_camera)
 51859,0x1408d33b0,0x140900d20,3,"void UI3DSceneManager::AttachChild(NiAVObject* a_obj, INTERFACE_LIGHT_SCHEME a_scheme, bool a_vrSecondaryList)"
 51861,0x1408d3480,0x140900dd0,3,void UI3DSceneManager::DetachChild(NiAVObject* a_obj)
 51867,0x1408d38e0,0x140901370,4,"void UI3DSceneManager::SetCameraPosition_1408d38e0 (longlong a_this, NiPoint3 * a_pos)"
@@ -11381,8 +11384,10 @@ id,sse,vr,status,name
 90044,0x1411148c0,0x141171790,2,void MovementAgentPathFollowerVirtual::Init(BSPathingStreamRead& a_arg1)
 90045,0x1411148d0,0x1411717a0,2,void MovementAgentPathFollowerVirtual::RegisterWithController(IMovementControllerRegisterInterface& a_controller)
 90046,0x141114920,0x1411717f0,2,void MovementAgentPathFollowerVirtual::UnregisterWithController()
+90053,0x141114a80,0x141171950,4,void MovementAgentPathFollowerVirtual::UpdateLargeDelta(MovementPlannerUpdateDataLargeDelta* a_updateData)
 90066,0x141114fc0,0x141171e90,2,void MovementAgentPathFollowerVirtual::SaveGame(BSPathingStreamWrite&)
 90067,0x141115010,0x141171ee0,2,void MovementAgentPathFollowerVirtual::LoadGame(BSPathingStreamRead&)
+90068,0x141115090,0x141171f60,3,std::int32_t MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(MovementPlannerUpdateDataLargeDelta* a_updateData)
 90081,0x141115850,0x141172720,2,void MovementHandlerAgentAngleController::Init(BSPathingStreamRead& a_arg1)
 90087,0x141115cd0,0x141172ba0,2,void MovementHandlerAgentAngleController::SaveGame(PathingStreamSaveGame* a_stream)
 90088,0x141115ce0,0x141172bb0,2,void MovementHandlerAgentAngleController::LoadGame(PathingStreamLoadGame* a_stream)
@@ -11983,6 +11988,7 @@ id,sse,vr,status,name
 98953,0x141293170,0x1412cba80,2,"void BSTreeNode::OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex)"
 98974,0x141294e00,0x1412cd830,4,"void BSImageSpace::InitFXAA (undefined8 * a_this, undefined8 param_2, undefined8 * param_3)"
 98978,0x141295ad0,0x1412ce720,3,UpdateShadowDistanceAndInteriorFlag
+98982,0x141295b90,0x1412ce800,3,"void BSShaderManager::SetShadowSceneNode(std::int32_t a_index, ShadowSceneNode* a_node)"
 98986,0x141295c30,0x1412ce8a0,4,"void BSShaderManager::GetTexture(const char* a_path, bool a_demand, NiPointer<NiTexture>& a_textureOut, bool a_isHeightMap)"
 98987,0x141295e90,0x1412ceb00,4,void BSShaderManager::SetRenderMode(etRenderMode a_renderMode)
 98989,0x141295fb0,0x1412cec20,3,"void InitDirectionalAmbient (NiColor * a_directionalAmbientColors, NiColor * ambientSpecularColor, float ambientSpecularAlpha)"
@@ -11990,8 +11996,8 @@ id,sse,vr,status,name
 98998,0x1412966b0,0x1412cf420,3,void BSShaderAccumulator::SetCurrentAccumulator(BSShaderAccumulator* a_accumulator)
 99020,0x1412972b0,0x1412d1af0,4,"void ImageSpaceManager::AddEffect (ImageSpaceManager* a_this, uint a_ImageSpaceManager__ImageSpaceEffectEnum, BSImagespaceShader * a_imageSpaceShader)"
 99023,0x141297410,0x1412d1c50,3,"void PostProcessing (TESImagespaceManager * a_this, uint param_2, RENDER_TARGET render_target)"
-99686,0x1412b8580,0x1412f5f80,3,ShadowSceneNode::ctor_*
-99687,0x1412b8ab0,0x1412f64e0,3,void ShadowSceneNode::ClearSceneAndFog(ShadowSceneNode* this)
+99686,0x1412b8580,0x1412f5f80,3,"ShadowSceneNode* ShadowSceneNode::ctor(std::int32_t a_lightQueueAddSize, std::int32_t a_lightQueueRemoveSize, std::int32_t a_unk190Size, std::int32_t a_particleNodesSize, std::int32_t a_actorRootNodesSize, std::int32_t a_litGeometrySize)"
+99687,0x1412b8ab0,0x1412f64e0,3,ShadowSceneNode::~ShadowSceneNode()
 99688,0x1412b8d20,0x1412f6750,2,"void ShadowSceneNode::OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex)"
 99691,0x1412b92c0,0x1412f6cf0,4,void ShadowSceneNode::AddLight(NiLight* a_light)
 99692,0x1412b9320,0x1412f6d50,4,"BSLight* ShadowSceneNode::AddLight(NiLight* a_light, const LIGHT_CREATE_PARAMS& a_params)"
@@ -12003,23 +12009,27 @@ id,sse,vr,status,name
 99701,0x1412b9db0,0x1412f77e0,3,void ShadowSceneNode::ProcessQueuedLights(BSGeometryListCullingProcess* a_cullingProcess)
 99702,0x1412ba3e0,0x1412f7e10,3,"void ShadowSceneNode::RemoveLightAssociations(ShadowSceneNode* this, void* a_root)"
 99703,0x1412ba7a0,0x1412f81d0,3,void BSGeometryListCullingProcess::ProcessAllQueuedLights()
-99704,0x1412ba7f0,0x1412f8220,3,void ShadowSceneNode::ClearLightArrays()
+99704,0x1412ba7f0,0x1412f8220,3,void ShadowSceneNode::RemoveAllLights()
+99707,0x1412babd0,0x1412f8600,3,void ShadowSceneNode::QueueLightRemove(BSLight* a_light)
 99708,0x1412baca0,0x1412f86d0,3,"static void ShadowSceneNode::EnableLight(RE::ShadowSceneNode* shadowSceneNode, RE::BSLight* light)"
 99714,0x1412BB540,0x1412F8FA0,3,NiNode::IsSubtreeRenderable
 99715,0x1412bb6b0,0x1412f9110,3,void BSGeometry::AttachNearbyLights()
 99717,0x1412bba50,0x1412f94d0,3,void BSTriShape::AttachToLights()
+99718,0x1412bbaf0,0x1412f9570,3,"void ShadowSceneNode::ClearLights_Flagged(bool a_clearActive, bool a_activeOnly)"
+99724,0x1412bc0f0,0x1412f9b70,3,BSShadowLight* ShadowSceneNode::GetShadowCasterLightByIndex(std::int32_t a_index)
 99725,0x1412bc190,0x1412f9c10,4,"float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3* targetPosition, int* numHits, float sunLightLevel, float lightLevel, NiLight* refLight, int shadowBitMask) src\Features\LightLimitFix/ShadowCasterManager.cpp:3687"
 99728,0x1412bc770,0x1412fa1f0,4,"static void ShadowSceneNode::SetShadowCasterLightArrayEntry(RE::ShadowSceneNode* shadowSceneNode, RE::BSLight* light, uint32_t index, uint32_t unk4)"
 99730,0x1412bc7f0,0x1412fa270,4,void ShadowSceneNode::ClearShadowCasterArray(ShadowSceneNode * a_this)
 99734,0x1412bc9a0,0x1412fa420,3,"void ShadowSceneNode::PropagateRoomVisibility(BSMultiBoundRoom* a_room, BSCullingProcess* a_process, NiFrustumPlanes* a_planes, bool a_resetUnbound, bool a_skipOcclusion)"
 99735,0x1412bd240,0x1412facc0,4,"BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess* a_cullingProcess, BSPortal* a_portal)"
 99736,0x1412bd460,0x1412faee0,3,void ShadowSceneNode::UpdateSunOcclusionPlanes(NiCamera* a_camera)
-99741,0x1412bdf60,0x1412fb9e0,3,"void ShadowSceneNode::ResetScene(ShadowSceneNode* this, BSPortalGraph* a_graph)"
+99741,0x1412bdf60,0x1412fb9e0,3,void ShadowSceneNode::SetPortalGraph(BSPortalGraph* a_graph)
 99744,0x1412be5f0,0x1412fc070,3,"void ShadowSceneNode::UnlinkChildLights(ShadowSceneNode* this, NiNode* a_node)"
 99746,0x1412BE790,0x1412FC210,3,"void ShadowSceneNode::PurgeStaleLights(BSTArray<NiPointer<BSLight>>* a_lights, BSGeometryListCullingProcess* a_cullingProcess)"
 99750,0x1412bea00,0x1405c1340,3,"void AppendRoomToAccumList(BSTArray<NiPointer<NiAVObject>>* a_accumList, BSMultiBoundRoom* a_room)"
 99752,0x1412beae0,0x1412fc4f0,3,"void ShadowSceneNode::AccumulateLight(RE::BSLight* a_light, RE::BSTArray<RE::NiPointer<RE::NiAVObject>>* a_accumList, bool a_isDynamicMainScene)"
 99753,0x1412bf7f0,0x1412fd220,3,void ShadowSceneNode::AccumulateLight(RE::BSLight* a_light)
+99759,0x1412c07e0,0x1412fe230,3,ShadowSceneNode* ShadowSceneNode::dtor_deleting(std::uint32_t a_flags)
 99773,0x1412C0BD0,0x1412FE620,3,"void BSTArray<NiPointer<BSLight>>::Erase(BSTArray<NiPointer<BSLight>>* a_this, std::uint32_t a_index, std::uint32_t a_count)"
 99774,0x1412C0CC0,0x1412FE710,3,"NiPointer<BSLight>** BSTArray<NiPointer<BSLight>>::EraseAtIterator(NiPointer<BSLight>** a_result, NiPointer<BSLight>** a_iterator)"
 99787,0x1412c1350,0x1412feda0,3,"bool TestPortalGraphOcclusionShapes(NiPoint3* a_viewerPos, BSCullingProcess* a_process, void* a_visitor)"
@@ -12063,14 +12073,16 @@ id,sse,vr,status,name
 99923,0x1412ca110,0x141308570,3,"bool BSShaderAccumulator::AccumulateObject(BSGeometry* a_geometry, std::uint64_t a_alphaGroupToken)"
 99924,0x1412ca210,0x141308710,2,void BSShaderAccumulator::FinishAccumulating(std::uint32_t a_flags)
 99925,0x1412ca250,0x141308750,3,"void BSShaderAccumulator::AccumulateSceneGraph(NiAVObject* a_root, bool a_filterByShaderProperty)"
+99932,0x1412ca9c0,0x1413090a0,3,"bool BSShaderAccumulator::FinishAccumulatingAppendPasses(BSGeometry* a_geometry, BSShaderProperty* a_property)"
 99935,0x1412cabf0,0x1413092c0,3,void BSShaderAccumulator::FinishAccumulatingDefaultMode(std::uint32_t a_flags)
 99937,0x1412cac90,0x141309360,3,void BSShaderAccumulator::FinishAccumulatingPostResolveDepth(std::uint32_t a_flags)
 99938,0x1412cacd0,0x1413093a0,3,"void BSShaderAccumulator::FinishAccumulatingCommonPasses(BSShaderAccumulator *a_this, int32_t a_flags)"
 99939,0x1412cb2e0,0x1413099c0,3,void BSShaderAccumulator::RenderPostAccumulationPasses(std::uint32_t a_flags)
 99940,0x1412cb930,0x14130a240,4,void BSShaderAccumulator::RenderEffects (BSShaderAccumulator * a_this)
-99942,0x1412cbcc0,0x14130a5d0,3,BSShaderAccumulator::BlendedDecals
+99941,0x1412cbb20,0x14130a430,3,void BSShaderAccumulator::RenderDecalPasses(std::uint32_t a_flags)
+99942,0x1412cbcc0,0x14130a5d0,3,void BSShaderAccumulator::RenderDecalPassesAlt(std::uint32_t a_flags)
 99943,0x1412cbe90,0x14130a970,3,"void BSShaderAccumulator::sub_1412CBE90 (BSShaderAccumulator * a_this, uint32_t param_2)"
-99947,0x1412cc3c0,0x14130af00,3,BSShaderAccumulator::ShadowMapOrMask
+99947,0x1412cc3c0,0x14130af00,3,void BSShaderAccumulator::FinishAccumulatingSharedModes(std::uint32_t a_flags)
 99952,0x1412cc6b0,0x14130b2f0,3,void NiBackToFrontAccumulator::ClearItemsList()
 99954,0x1412cc730,0x14130b370,3,void BSShaderAccumulator::RenderFirstPersonViewPasses(NiCamera * a_camera)
 99955,0x1412cca10,0x14130b650,3,void BSShaderAccumulator::ReleaseGeometryGroupAt(std::int32_t a_index)
@@ -12078,6 +12090,7 @@ id,sse,vr,status,name
 99957,0x1412cca70,0x14130b6b0,4,"BSBatchRenderer::GeometryGroup * BSShaderAccumulator::StartGroupingAlphas(BSShaderAccumulator * a_this, NiBound * a_bound)"
 99958,0x1412ccad0,0x14130b710,3,"void BSShaderAccumulator::IssueSunOcclusionQuery(BSGeometry * a_geometry, int32_t a_index, NiCamera * a_camera)"
 99960,0x1412ccd90,0x14130b9b0,3,void BSShaderAccumulator::ClearSunOcclusionTests()
+99961,0x1412cce00,0x14130ba20,3,void BSShaderAccumulator::ClearRenderPasses()
 99963,0x1412cce40,0x14130ba60,4,"void BSShaderAccumulator::RenderBatches(BSShaderAccumulator *a_this, uint32_t a_startRange, uint32_t a_endRange, uint32_t a_renderFlags, int32_t a_geometryGroup)"
 99964,0x1412ccf90,0x14130bbb0,3,void BSShaderAccumulator::RenderFirstPersonView_End(bool a_force)
 99967,0x1412cd140,0x14130bd60,4,void BSShaderAccumulator::UpdateSunOcclusionTestResult(int a_index)
@@ -12169,7 +12182,9 @@ id,sse,vr,status,name
 100297,0x1412dbad0,0x14131acc0,3,VolumetricLightingDescriptor& VolumetricLightingDescriptor::GetDescriptor()
 100299,0x1412dbb80,0x14131ad70,3,"void VolumetricLightingDescriptor::SetQuality(VolumetricLightingDescriptor& this, uint32_t quality)"
 100306,0x1412dc050,0x14131b240,4,"void VolumetricLightingDescriptor::Render (longlong param_1, undefined8 param_2, bool param_3)"
+100308,0x1412dc200,0x14131b3f0,3,"void VolumetricLightingDescriptor::Generate(void* a_descriptor, NiCamera* a_camera)"
 100309,0x1412dc3a0,0x14131b590,4,void VolumetricLightingDescriptor::Raymarch (VolumetricLightingDescriptor* this)
+100310,0x1412dc510,0x14131b700,3,"void VolumetricLightingDescriptor::UpdateGenerateConstants(void* a_descriptor, NiCamera* a_camera)"
 100326,0x1412dd610,0x14131ca40,2,bool BSParticleShaderProperty::SetupGeometry(BSGeometry* a_geometry)
 100327,0x1412dd620,0x14131ca50,2,"RenderPassArray* BSParticleShaderProperty::GetRenderPasses(BSGeometry* a_geometry, std::uint32_t a_arg2, BSShaderAccumulator* a_accumulator)"
 100330,0x1412dda20,0x14131ce50,2,void BSParticleShaderProperty::AddEmitter(BSParticleShaderEmitter* a_emitter)
@@ -12196,10 +12211,11 @@ id,sse,vr,status,name
 100409,0x1412e20b0,0x1413217d0,4,void Main::UpdateFOV(float a_fov)
 100411,0x1412e21a0,0x1413244e0,2,"void Main::RenderFirstPersonView(bool a_gamePaused, bool a_controlDrivenDepthRange)"
 100414,0x1412e2660,0x141321d80,3,void Main::QueueListAccumulationJobs(NiCamera* a_camera)
-100415,0x1412e2a60,0x141322130,3,void MainAccum()
+100415,0x1412e2a60,0x141322130,3,void DrawWorld_RenderShadowCasters(DrawWorld* a_drawWorld)
 100416,0x1412e2c50,0x141322390,3,void FirstListAccumulationJob(CullDescriptor* a_job)
 100417,0x1412e2de0,0x1413224c0,3,void ListAccumulationJob(CullDescriptor* a_job)
-100419,0x1412e2f60,0x1413226e0,3,void CalculateActiveShadowCasterLights_1412E2F60()
+100418,0x1412e2e10,0x1413224f0,3,void ShadowSceneNode::ResetCalculatedShadowCasterLights()
+100419,0x1412e2f60,0x1413226e0,3,void ShadowSceneNode::CalculateActiveShadowCasterLights()
 100420,0x1412e3480,0x141323190,3,void RenderActiveShadowCasterLights()
 100421,0x1412e3520,0x141323250,3,"void Main::RenderDepth(bool a_renderFirstPerson, bool a_controlDrivenDepthRange)"
 100422,0x1412e3ac0,0x141323680,3,void Main::RenderShadowmasks (bool param_1)
@@ -12292,9 +12308,12 @@ id,sse,vr,status,name
 100834,0x141305ef0,0x14134d150,3,std::uint32_t BSShadowLight::GetPassExtraParam(std::uint32_t a_accumFlag)
 100836,0x141306020,0x14134d310,3,"void BSShadowLight::TransformClipSpacePlanes(REX::W32::D3DXMatrix* a_matrix1, REX::W32::D3DXMatrix* a_matrix2)"
 100838,0x141306070,0x141347150,3,"void BSBatchRenderer::GeometryGroup::AppendPass(RE::BSRenderPass* a_pass, bool a_front)"
-100839,0x1413061b0,0x141347290,4,void BSBatchRenderer::ClearGeometryGroupPasses(BSBatchRenderer::GeometryGroup * a_group)
+100839,0x1413061b0,0x141347290,4,void BSBatchRenderer::GeometryGroup::ClearPasses()
 100840,0x141306240,0x141347320,4,"void BSShaderAccumulator::RenderPersistentPassList (longlong * * passList, uint32_t renderFlags)"
+100842,0x141306c30,0x141347e60,3,BSBatchRenderer::~BSBatchRenderer()
 100843,0x141306db0,0x141347fe0,4,void BSBatchRenderer::ClearAllRenderPasses(BSBatchRenderer * a_this)
+100845,0x141306fd0,0x141348200,3,"void BSBatchRenderer::RegisterPassSorted(BSRenderPass* a_pass, std::uint32_t a_technique)"
+100846,0x1413070b0,0x1413482e0,3,"void BSBatchRenderer::RegisterPass(BSRenderPass* a_pass, std::uint32_t a_technique)"
 100847,0x141307160,0x141348390,3,void BSRenderPass::DrawGeometry(BSRenderPass* this)
 100848,0x141307930,0x141348b70,3,"void BSBatchRenderer::RenderActivePassRange(std::uint32_t a_firstPass, std::uint32_t a_lastPass, std::uint32_t a_renderFlags)"
 100851,0x141307fc0,0x141349200,4,"bool BSBatchRenderer::GetNextPassSlotInGroup(BSRenderPass *a_this, uint32_t param_2, uint32_t *param_3)"
@@ -12303,7 +12322,9 @@ id,sse,vr,status,name
 100854,0x141308440,0x141349680,3,"void BSBatchRenderer::SetupAndDrawPass(BSRenderPass* a_pass, std::uint32_t a_technique, bool a_alphaTest, std::uint32_t a_renderFlags)"
 100856,0x141308540,0x141349790,4,void BSBatchRenderer::ClearAlphaGeometryGroups()
 100857,0x141308560,0x1413497b0,4,void BSBatchRenderer::SortAlphaGeometryGroups()
+100859,0x1413086c0,0x141349910,3,"bool BSBatchRenderer::BeginPass(std::uint32_t a_technique, BSShader* a_shader)"
 100860,0x141308760,0x1413499b0,4,void ClearBSShaders()
+100870,0x141308fe0,0x14134a230,3,"void BSBatchRenderer::FreePassIndexNode(BSSimpleList<std::uint32_t>::Node* a_node, void* a_pool)"
 100871,0x1413090c0,0x14134a310,4,"LLF::void FUN_1413090c0 (BSBatchRenderer * * param_1, uint param_2)"
 100872,0x141309230,0x14134a480,4,"void BSBatchRenderer::AppendPassToGeometryGroup(RE::BSRenderPass* a_pass, std::int32_t a_groupIndex, bool a_front)"
 100873,0x141309250,0x14134a4a0,3,"void BSBatchRenderer::AppendPassToAlphaGroup(RE::BSRenderPass* a_pass, BSBatchRenderer::GeometryGroup* a_group)"
@@ -20754,6 +20775,7 @@ id,sse,vr,status,name
 530712,0x140d6d400,0x140dbf190,3,void BSGraphics::Renderer::AddRefLineShape(BSGraphics::LineShape* a_shape)
 530713,0x140d6d880,0x140dbf670,3,void BSGraphics::Renderer::AddRefDynamicLineShape(BSGraphics::DynamicLineShape* a_shape)
 530715,0x140d6ec60,0x140dc0ad0,3,void BSGraphics::Renderer::AddRefTexture(BSGraphics::Texture* a_texture)
+531183,0x1412cca90,0x14130b6d0,3,void BSShaderAccumulator::StopGroupingAlphas(BSBatchRenderer::GeometryGroup* a_group)
 542544,0x141520ab0,0x141597e00,3,VTABLE_NiTStringMap_Setting__0
 542598,0x141522c28,0x141599f78,3,VTABLE_MagicItem__PreloadableVisitor_0
 542605,0x141523058,0x14159a3a8,3,VTABLE_MagicItemFindFunctor_0
