@@ -11384,10 +11384,10 @@ id,sse,vr,status,name
 90044,0x1411148c0,0x141171790,2,void MovementAgentPathFollowerVirtual::Init(BSPathingStreamRead& a_arg1)
 90045,0x1411148d0,0x1411717a0,2,void MovementAgentPathFollowerVirtual::RegisterWithController(IMovementControllerRegisterInterface& a_controller)
 90046,0x141114920,0x1411717f0,2,void MovementAgentPathFollowerVirtual::UnregisterWithController()
-90053,0x141114a80,0x141171950,4,void MovementAgentPathFollowerVirtual::UpdateLargeDelta(MovementPlannerUpdateDataLargeDelta* a_updateData)
+90053,0x141114a80,0x141171950,4,"void MovementAgentPathFollowerVirtual::UpdateLargeDelta(MovementPlannerUpdateDataLargeDelta* a_updateData, void* a_returnData)"
 90066,0x141114fc0,0x141171e90,2,void MovementAgentPathFollowerVirtual::SaveGame(BSPathingStreamWrite&)
 90067,0x141115010,0x141171ee0,2,void MovementAgentPathFollowerVirtual::LoadGame(BSPathingStreamRead&)
-90068,0x141115090,0x141171f60,3,std::int32_t MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(MovementPlannerUpdateDataLargeDelta* a_updateData)
+90068,0x141115090,0x141171f60,3,"std::int32_t MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(MovementPlannerUpdateDataLargeDelta* a_updateData, void* a_returnData)"
 90081,0x141115850,0x141172720,2,void MovementHandlerAgentAngleController::Init(BSPathingStreamRead& a_arg1)
 90087,0x141115cd0,0x141172ba0,2,void MovementHandlerAgentAngleController::SaveGame(PathingStreamSaveGame* a_stream)
 90088,0x141115ce0,0x141172bb0,2,void MovementHandlerAgentAngleController::LoadGame(PathingStreamLoadGame* a_stream)
@@ -12010,12 +12010,12 @@ id,sse,vr,status,name
 99702,0x1412ba3e0,0x1412f7e10,3,"void ShadowSceneNode::RemoveLightAssociations(ShadowSceneNode* this, void* a_root)"
 99703,0x1412ba7a0,0x1412f81d0,3,void BSGeometryListCullingProcess::ProcessAllQueuedLights()
 99704,0x1412ba7f0,0x1412f8220,3,void ShadowSceneNode::RemoveAllLights()
-99707,0x1412babd0,0x1412f8600,3,void ShadowSceneNode::QueueLightRemove(BSLight* a_light)
+99707,0x1412babd0,0x1412f8600,3,void ShadowSceneNode::QueueLightEnable(BSLight* a_light)
 99708,0x1412baca0,0x1412f86d0,3,"static void ShadowSceneNode::EnableLight(RE::ShadowSceneNode* shadowSceneNode, RE::BSLight* light)"
 99714,0x1412BB540,0x1412F8FA0,3,NiNode::IsSubtreeRenderable
 99715,0x1412bb6b0,0x1412f9110,3,void BSGeometry::AttachNearbyLights()
 99717,0x1412bba50,0x1412f94d0,3,void BSTriShape::AttachToLights()
-99718,0x1412bbaf0,0x1412f9570,3,"void ShadowSceneNode::ClearLights_Flagged(bool a_clearActive, bool a_activeOnly)"
+99718,0x1412bbaf0,0x1412f9570,3,"void ShadowSceneNode::RequeueActiveLights(bool a_enable, bool a_skipRemoveAll)"
 99724,0x1412bc0f0,0x1412f9b70,3,BSShadowLight* ShadowSceneNode::GetShadowCasterLightByIndex(std::int32_t a_index)
 99725,0x1412bc190,0x1412f9c10,4,"float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3* targetPosition, int* numHits, float sunLightLevel, float lightLevel, NiLight* refLight, int shadowBitMask) src\Features\LightLimitFix/ShadowCasterManager.cpp:3687"
 99728,0x1412bc770,0x1412fa1f0,4,"static void ShadowSceneNode::SetShadowCasterLightArrayEntry(RE::ShadowSceneNode* shadowSceneNode, RE::BSLight* light, uint32_t index, uint32_t unk4)"
@@ -12182,9 +12182,9 @@ id,sse,vr,status,name
 100297,0x1412dbad0,0x14131acc0,3,VolumetricLightingDescriptor& VolumetricLightingDescriptor::GetDescriptor()
 100299,0x1412dbb80,0x14131ad70,3,"void VolumetricLightingDescriptor::SetQuality(VolumetricLightingDescriptor& this, uint32_t quality)"
 100306,0x1412dc050,0x14131b240,4,"void VolumetricLightingDescriptor::Render (longlong param_1, undefined8 param_2, bool param_3)"
-100308,0x1412dc200,0x14131b3f0,3,"void VolumetricLightingDescriptor::Generate(void* a_descriptor, NiCamera* a_camera)"
+100308,0x1412dc200,0x14131b3f0,3,void VolumetricLightingDescriptor::Generate(NiCamera* a_camera)
 100309,0x1412dc3a0,0x14131b590,4,void VolumetricLightingDescriptor::Raymarch (VolumetricLightingDescriptor* this)
-100310,0x1412dc510,0x14131b700,3,"void VolumetricLightingDescriptor::UpdateGenerateConstants(void* a_descriptor, NiCamera* a_camera)"
+100310,0x1412dc510,0x14131b700,3,void VolumetricLightingDescriptor::UpdateGenerateConstants(NiCamera* a_camera)
 100326,0x1412dd610,0x14131ca40,2,bool BSParticleShaderProperty::SetupGeometry(BSGeometry* a_geometry)
 100327,0x1412dd620,0x14131ca50,2,"RenderPassArray* BSParticleShaderProperty::GetRenderPasses(BSGeometry* a_geometry, std::uint32_t a_arg2, BSShaderAccumulator* a_accumulator)"
 100330,0x1412dda20,0x14131ce50,2,void BSParticleShaderProperty::AddEmitter(BSParticleShaderEmitter* a_emitter)
@@ -12211,7 +12211,7 @@ id,sse,vr,status,name
 100409,0x1412e20b0,0x1413217d0,4,void Main::UpdateFOV(float a_fov)
 100411,0x1412e21a0,0x1413244e0,2,"void Main::RenderFirstPersonView(bool a_gamePaused, bool a_controlDrivenDepthRange)"
 100414,0x1412e2660,0x141321d80,3,void Main::QueueListAccumulationJobs(NiCamera* a_camera)
-100415,0x1412e2a60,0x141322130,3,void DrawWorld_RenderShadowCasters(DrawWorld* a_drawWorld)
+100415,0x1412e2a60,0x141322130,3,void DrawWorld_RenderShadowCasters()
 100416,0x1412e2c50,0x141322390,3,void FirstListAccumulationJob(CullDescriptor* a_job)
 100417,0x1412e2de0,0x1413224c0,3,void ListAccumulationJob(CullDescriptor* a_job)
 100418,0x1412e2e10,0x1413224f0,3,void ShadowSceneNode::ResetCalculatedShadowCasterLights()
@@ -12322,7 +12322,7 @@ id,sse,vr,status,name
 100854,0x141308440,0x141349680,3,"void BSBatchRenderer::SetupAndDrawPass(BSRenderPass* a_pass, std::uint32_t a_technique, bool a_alphaTest, std::uint32_t a_renderFlags)"
 100856,0x141308540,0x141349790,4,void BSBatchRenderer::ClearAlphaGeometryGroups()
 100857,0x141308560,0x1413497b0,4,void BSBatchRenderer::SortAlphaGeometryGroups()
-100859,0x1413086c0,0x141349910,3,"bool BSBatchRenderer::BeginPass(std::uint32_t a_technique, BSShader* a_shader)"
+100859,0x1413086c0,0x141349910,3,"bool BSBatchRenderer::BeginPass(std::uint32_t a_technique, BSShader* a_shader, std::uint32_t a_renderFlags)"
 100860,0x141308760,0x1413499b0,4,void ClearBSShaders()
 100870,0x141308fe0,0x14134a230,3,"void BSBatchRenderer::FreePassIndexNode(BSSimpleList<std::uint32_t>::Node* a_node, void* a_pool)"
 100871,0x1413090c0,0x14134a310,4,"LLF::void FUN_1413090c0 (BSBatchRenderer * * param_1, uint param_2)"
