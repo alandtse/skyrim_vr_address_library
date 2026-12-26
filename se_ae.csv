@@ -3613,6 +3613,7 @@ sseid,aeid,confidence,name
 19760,20154,3,
 19762,20157,2,
 19771,20166,2,
+19776,20171,3,void TESObjectREFR::SetExtraHealth(float a_health)
 19789,20194,1,
 19793,20198,1,
 19797,20202,1,
@@ -4195,6 +4196,7 @@ sseid,aeid,confidence,name
 23616,24068,1,BGSRelationship::Load_*
 23617,24069,1,BGSRelationship::InitItemImpl_*
 23622,24074,3,int32_t GetRelationshipLevelFromRank(int32_t a_rank)
+23623,24075,3,"void TESNPC::SetRelationshipRank(TESNPC* a_other, int32_t a_level)"
 23629,24081,1,BGSRelationship::SaveGame_*
 23630,24082,1,BGSRelationship::LoadGame_*
 23631,24083,1,BGSRelationship::InitLoadGame_*
@@ -6076,6 +6078,8 @@ sseid,aeid,confidence,name
 33761,34545,1,MagicTarget::CheckAbsorb_*
 33762,34546,1,
 33763,34547,3,RE::MagicTarget::sub_14055470
+33764,34548,3,"void MagicTarget::RemoveActiveEffect(ActiveEffect* a_effect, bool a_remove)"
+33767,34552,3,void MagicTarget::ProcessPostUpdateDispelList()
 33768,34553,1,ActiveEffect::sub_*
 33769,34554,1,
 33770,34556,1,
@@ -6111,6 +6115,7 @@ sseid,aeid,confidence,name
 33865,34661,1,ModelReferenceEffect::SaveGame_*
 33870,34666,3,bool ModelReferenceEffect::AttachLoadedArt()
 33871,34667,3,void ModelReferenceEffect::DetachLoadedArt()
+33872,34668,3,void ModelReferenceEffect::ReattachArtOnPerspectiveChange()
 33874,34670,1,
 33875,34671,1,SimpleAnimationGraphManagerHolder::Func10_*
 33876,34672,1,
@@ -6134,6 +6139,7 @@ sseid,aeid,confidence,name
 33956,34750,3,enhanced_reanimation::Reanimate::Start
 33957,34746,1,
 33961,34761,1,
+33968,34768,3,Actor* ReferenceEffect::GetTargetActor()
 33970,34770,1,
 34047,34844,1,
 34048,34845,1,
@@ -6559,6 +6565,7 @@ sseid,aeid,confidence,name
 36605,37613,1,
 36621,37629,1,
 36631,37639,3,RE::Actor::Decapitate
+36637,37645,3,bool Actor::HideLimbNode(uint32_t a_limb)
 36658,37666,1,
 36668,37676,1,
 36678,37686,3,RE::Actor::AddToFaction
@@ -6885,7 +6892,7 @@ sseid,aeid,confidence,name
 37856,38810,1,Actor::GetCurrentShoutLevel_*
 37857,38811,1,
 37858,38812,1,Character::sub_*
-37859,38813,1,
+37859,38813,3,void Actor::StopCurrentVoice()
 37860,38815,1,Character::sub_*
 37861,38816,3,RE::Actor::GetSoulLevelValue
 37862,38817,3,RE::Actor::GetSoulSize
@@ -7455,6 +7462,7 @@ sseid,aeid,confidence,name
 39362,40434,1,
 39365,40437,3,RE::PlayerCharacter::CenterOnCell_Impl
 39371,40443,1,
+39377,40449,3,void PlayerCharacter::UpdateCameraAndAudioListener()
 39378,40450,3,"void PlayerCharacter::UpdateInFreeCamera(float a_delta, bool a_freezeTime)"
 39384,40456,1,
 39391,40466,1,
@@ -7493,6 +7501,7 @@ sseid,aeid,confidence,name
 40056,41067,3,RE::LocationDiscovery::GetEventSource
 40060,41071,3,RE::ShoutAttack::GetEventSource
 40230,41233,1,
+40235,41238,3,void PlayerCharacter::UpdateCombatState(float a_delta)
 40281,41290,1,
 40282,41291,1,
 40287,41296,3,ProcessLists::Update
@@ -7518,6 +7527,7 @@ sseid,aeid,confidence,name
 40394,41408,1,
 40396,41410,3,RE::ProcessLists::ClearCachedFactionFightReactions
 40398,41412,1,
+40434,41450,3,void InsertNearbyActorSortedByDistance(Actor* a_actor)
 40459,41476,3,BeginLowActorUpdate
 40478,41497,3,LockFreeRing2048Push
 40499,41507,3,LockFreeRing2048Pop
@@ -8057,9 +8067,10 @@ sseid,aeid,confidence,name
 42861,44036,1,MissileProjectile::LoadGame_*
 42862,44037,1,MissileProjectile::InitLoadGame_*
 42863,44038,1,
-42865,44040,1,ArrowProjectile::sub_*
+42865,44040,3,void ArrowProjectile::RestoreImpale()
 42866,44041,1,MissileProjectile::Func189_*
 42867,44042,1,MissileProjectile::Handle3DLoaded_*
+42882,44059,3,"void MuzzleFlash::Update(float a_delta, Actor* a_actor)"
 42884,44061,1,
 42885,44062,1,
 42886,44063,1,
@@ -8090,6 +8101,7 @@ sseid,aeid,confidence,name
 43008,44199,1,Projectile::sub_*
 43010,44201,1,TESObjectREFR::sub_*
 43014,44205,1,Projectile::sub_*
+43020,44211,3,"void Projectile::Update3DTransform(bool a_updateRotation, bool a_applyExtraRotation, NiAVObject* a_object)"
 43021,44212,1,FlameProjectile::sub_*
 43022,44213,3,papyrus_extender::events::game::weaponhit::projectile::target_0x38d
 43026,44217,1,TESObjectREFR::sub_*

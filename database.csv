@@ -1267,6 +1267,7 @@ id,sse,vr,status,name
 19760,0x1402a50e0,0x1402b6850,4,"BSResource::ErrorCode SaveStorageWrapper::EnsureCapacity (SaveStorageWrapper * a_this, uint64_t size)"
 19762,0x1402a5230,0x1402b69a0,2,"bool TESObjectREFR::IsFurnitureMarkerInUse(std::uint32_t a_markerIndex, bool a_ignoreReserved)"
 19771,0x1402a5cb0,0x1402b7420,2,bool TESObjectREFR::HasFurnitureBase()
+19776,0x1402a5f20,0x1402b7690,3,void TESObjectREFR::SetExtraHealth(float a_health)
 19789,0x1402a6670,0x1402b7de0,3,RE::TESObjectREFR::GetOwner
 19793,0x1402a6960,0x1402b80d0,4,void TESObjectREFR::SetOwner(TESForm* a_owner)
 19797,0x1402a6ca0,0x1402b8410,4,BGSEncounterZone * TESObjectREFR::GetEncounterZone_1402A6CA0 (TESObjectREFR * param_1)
@@ -1651,6 +1652,7 @@ id,sse,vr,status,name
 23616,0x140345610,0x140354ed0,2,bool BGSRelationship::Load(TESFile* a_mod)
 23617,0x140345800,0x1403550c0,2,void BGSRelationship::InitItemImpl()
 23622,0x140345b40,0x140355400,3,int32_t GetRelationshipLevelFromRank(int32_t a_rank)
+23623,0x140345b80,0x140355440,3,"void TESNPC::SetRelationshipRank(TESNPC* a_other, int32_t a_level)"
 23626,0x140345f50,0x140355810,3,powerof3tweaks::FactionStealing::GetFavorCost
 23629,0x140346000,0x1403558c0,2,void BGSRelationship::SaveGame(BGSSaveFormBuffer* a_buf)
 23630,0x140346090,0x140355950,2,void BGSRelationship::LoadGame(BGSLoadFormBuffer* a_buf)
@@ -3616,6 +3618,7 @@ id,sse,vr,status,name
 33745,0x140553e90,0x140557f80,4,MagicTarget::GetTargetAsActor
 33756,0x140554500,0x140558580,3,void MagicTarget::VisitEffects(ForEachActiveEffectVisitor& visitor)
 33763,0x140554700,0x140558740,3,RE::MagicTarget::sub_14055470
+33767,0x140554fb0,0x140558ec0,3,void MagicTarget::ProcessPostUpdateDispelList()
 33770,0x1405551d0,0x140559070,4,void ActiveEffectFactory::ReportAddTargetFailure(CheckTargetArgs& a_args)
 33781,0x140555830,0x140559DF0,4,"HasSameUsageEffect::Visit(HasSameUsageEffect *a1, void* a2)"
 33785,0x140555980,0x140559F40,4,"ResetElapsedTimeMatchingEffects::Visit(ActiveEffect* a1, ResetElapsedTimeMatchingEffects *a2, float a3)"
@@ -3635,6 +3638,7 @@ id,sse,vr,status,name
 33869,0x140558c00,0x14055E990,3,ModelReferenceEffect::DetachImpl
 33870,0x140558d20,0x14055eab0,3,bool ModelReferenceEffect::AttachLoadedArt()
 33871,0x140558e50,0x14055ebe0,3,void ModelReferenceEffect::DetachLoadedArt()
+33872,0x140558f20,0x14055ecb0,3,void ModelReferenceEffect::ReattachArtOnPerspectiveChange()
 33873,0x140558fc0,0x14055ED50,3,ModelReferenceEffect::sub_*
 33874,0x1405592e0,0x14055f070,2,"void ModelReferenceEffect::PostChangeAnimationManager(const BSTSmartPointer<BShkbAnimationGraph>& a_arg1, const BSTSmartPointer<BShkbAnimationGraph>& a_arg2)"
 33875,0x140559380,0x14055f110,2,bool ModelReferenceEffect::CreateAnimationChannels(void* animGraphChannels)
@@ -3654,6 +3658,7 @@ id,sse,vr,status,name
 33957,0x14055b9f0,0x140561c30,2,void ReanimateEffect::Update(float a_delta)
 33961,0x14055bc80,0x140561ec0,4,"void Start_14055BC80 (ActiveEffectReferenceEffectController * param_1, ReferenceEffect * * a_effectOut)"
 33963,0x14055bf90,0x1405621d0,2,bool ReferenceEffect::Update(float a_arg1)
+33968,0x14055c120,0x140562360,3,Actor* ReferenceEffect::GetTargetActor()
 33970,0x14055c1c0,0x140562400,2,void ReferenceEffect::UpdateParentCell(NiAVObject* a_object)
 34020,0x14055cbf0,0x140562e30,2,BGSArtObject* OwnedController::GetHitEffectArt()
 34021,0x14055cc00,0x140562e40,2,TESEffectShader* OwnedController::GetHitEffectShader()
@@ -4051,6 +4056,7 @@ id,sse,vr,status,name
 36610,0x1405ee910,0x1405f7020,3,Actor::InitActorLocationFromPackage
 36621,0x1405f1530,0x1405f9c40,4,RE::Actor::Func156_*
 36631,0x1405f2530,0x1405fac70,3,bool Actor::Decapitate()
+36637,0x1405f3740,0x1405fbe70,3,bool Actor::HideLimbNode(uint32_t a_limb)
 36641,0x1405f39a0,0x1405fc0d0,2,void Actor::SaveGame(BGSSaveFormBuffer* a_buf)
 36642,0x1405f4150,0x1405fc880,4,"void ReadFromSaveGame_1405F4150 (Actor * a_this, undefined8 param_2)"
 36643,0x1405f4b40,0x1405fd270,2,void Actor::InitLoadGame(BGSLoadFormBuffer* a_buf)
@@ -4258,6 +4264,7 @@ id,sse,vr,status,name
 37850,0x140634110,0x14063cfe0,2,"bool Character::CastShoutWord(TESShout* a_shout, std::uint32_t a_wordIndex, TESObjectREFR* a_target)"
 37854,0x1406345f0,0x14063d4c0,4,float Actor::GetVoiceRecoveryTime()
 37858,0x140634680,0x14063d550,4,bool Actor::IsCurrentShout(SpellItem* a_spell)
+37859,0x140634710,0x14063d5e0,3,void Actor::StopCurrentVoice()
 37861,0x140634830,0x14063d700,1,RE::Actor::GetSoulLevelValue
 37862,0x1406348a0,0x14063d770,3,SOUL_LEVEL Actor::GetSoulSize()
 37863,0x140634900,0x14063d7d0,3,RE::Actor::TrapSoul
@@ -4665,6 +4672,7 @@ id,sse,vr,status,name
 39372,0x14069d6e0,0x1406bde50,2,RE::Actor::CanFastTravel
 39373,0x14069d9a0,0x1406be070,3,void PlayerCharacter::ExecuteCellTransition()
 39375,0x14069e580,0x1406BEC10,3,"PlayerCharacter::Update(PlayerCharacter *a1, float* a2, float a3)"
+39377,0x14069f3e0,0x1406bfb20,3,void PlayerCharacter::UpdateCameraAndAudioListener()
 39378,0x14069f520,0x1406bfd00,3,"void PlayerCharacter::UpdateInFreeCamera(float a_delta, bool a_freezeTime)"
 39382,0x14069f910,0x1406c00f0,3,Actor::DropObject
 39384,0x14069fe60,0x1406c0640,3,"void PlayerCharacter::AddPlayerAddItemEvent(TESObject* a_object, TESForm* a_owner, TESObjectREFR* a_container, AQUIRE_TYPE a_type)"
@@ -4729,6 +4737,7 @@ id,sse,vr,status,name
 40060,0x1406c8120,0x1406ee740,3,BSTEventSource<ShoutAttack::Event>* ShoutAttack::GetEventSource()
 40230,0x1406ce720,0x1406f5bf0,3,"void Actor::ProcessVATSAttack(MagicCaster* a_caster, bool a_hasTargetAnim, TESObjectREFR* a_target, bool a_leftHand)"
 40232,0x1406cf690,0x1406f6020,2,DrawSheatheWeaponPC
+40235,0x1406cf960,0x1406f6340,3,void PlayerCharacter::UpdateCombatState(float a_delta)
 40281,0x1406d3480,0x1406fa320,2,"void ProcessLists::AddActorHandle(ActorHandle* a_handle, std::int32_t a_level)"
 40282,0x1406d3530,0x1406fa3d0,2,"void ProcessLists::RemoveActorHandle(ActorHandle* a_handle, std::int32_t a_level)"
 40287,0x1406d3ff0,0x1406fae90,3,void ProcessLists::Update()
@@ -4755,6 +4764,7 @@ id,sse,vr,status,name
 40394,0x1406de9a0,0x140705850,4,"std::int16_t ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* a_actor, std::uint32_t& a_LOSCount)"
 40396,0x1406dec50,0x140705b00,3,void ProcessLists::ClearCachedFactionFightReactions()
 40398,0x1406dedb0,0x140705c60,2,"static void BGSOpenCloseForm::NotifyActorsOfOpenedDoor(ProcessLists* a_processLists, TESObjectREFR* a_door)"
+40434,0x1406e1740,0x140708560,3,void InsertNearbyActorSortedByDistance(Actor* a_actor)
 40456,0x1406e3020,0x140709e50,4,"void PlayerCharacter::AddPlayerAddItemEvent(TESObject* a_object, TESForm* a_owner, TESObjectREFR* a_container, AQUIRE_TYPE a_type) src\RE\P/PlayerCharacter.cpp:32"
 40459,0x1406e33e0,0x14070a210,3,"void* BeginLowActorUpdate(void*, float, float, std::uint8_t, float, std::uint32_t)"
 40467,0x1406e38b0,0x14070a6e0,2,void BSTArray::DestructElement24()
@@ -4941,6 +4951,8 @@ id,sse,vr,status,name
 42860,0x140747600,0x140772730,2,void MissileProjectile::SaveGame(BGSSaveFormBuffer* a_buf)
 42861,0x140747650,0x140772780,2,void MissileProjectile::LoadGame(BGSLoadFormBuffer* a_buf)
 42863,0x1407476a0,0x1407727d0,2,void MissileProjectile::FinishLoadGame(BGSLoadFormBuffer* a_buf)
+42865,0x140747710,0x140772840,3,void ArrowProjectile::RestoreImpale()
+42882,0x1407480a0,0x1407731d0,3,"void MuzzleFlash::Update(float a_delta, Actor* a_actor)"
 42911,0x140749cc0,0x140774df0,2,void ProjectileManager::Update()
 42913,0x140749d50,0x140774e80,2,void ProjectileManager::UpdateImpl(void* a_updateData)
 42914,0x14074a3d0,0x140775650,2,void ProjectileManager::PruneFinishedProjectiles()
@@ -4960,6 +4972,7 @@ id,sse,vr,status,name
 42983,0x14074F650,0x14077A970,3,ProcessProjectileCollisions
 43009,0x1407516e0,0x14077CA00,3,Projectile::AutoAim
 43013,0x1407521f0,0x14077d510,4,ProjectileImpact
+43020,0x140752ed0,0x14077e1f0,3,"void Projectile::Update3DTransform(bool a_updateRotation, bool a_applyExtraRotation, NiAVObject* a_object)"
 43022,0x1407531c0,0x14077e4e0,2,papyrus_extender::events::game::weaponhit::projectile::target_0x38d
 43030,0x140754820,0x14077fbd0,3,po3tweaks::ProjectileRange::UpdateCombatThreat
 43035,0x140754dc0,0x140780150,3,void Projectile::QueueModelLoads()
