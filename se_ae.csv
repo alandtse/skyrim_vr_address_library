@@ -6572,6 +6572,10 @@ sseid,aeid,confidence,name
 36763,37779,1,
 36775,37791,3,RE::Actor::InitItemImpl
 36776,37792,2,
+36777,37793,3,void Actor::CreateMovementController()
+36778,37794,3,void Actor::ReleaseMovementController()
+36779,37795,3,void Actor::InitAnimationDrivenMovement()
+36780,37796,3,void Actor::InitMotionDrivenMovement()
 36784,37800,1,
 36785,37801,1,
 36786,37802,1,
@@ -6661,6 +6665,7 @@ sseid,aeid,confidence,name
 37019,38047,1,
 37026,38054,1,
 37030,38058,1,
+37037,38065,3,void Actor::UpdateMovementController(bool a_animationDriven)
 37038,38066,1,TESBoundObject::SendActorItemEquippedEvent_*
 37039,38067,1,
 37040,38068,1,
@@ -7515,6 +7520,9 @@ sseid,aeid,confidence,name
 40605,41634,2,
 40606,41635,1,
 40612,41642,1,
+40680,41691,3,MovementControllerNPC* MovementControllerNPC::ctor(std::uint32_t a_formID)
+40690,41701,3,void MovementControllerNPC::PrepareAnimationDrivenAgents()
+40691,41702,3,void MovementControllerNPC::PrepareMotionDrivenAgents()
 40708,41719,1,
 40723,41734,1,
 40741,41752,1,
