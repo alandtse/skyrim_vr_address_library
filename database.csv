@@ -3504,7 +3504,7 @@ id,sse,vr,status,name
 33360,0x140541ea0,0x140545750,2,void ActorMagicCaster::FinishCastImpl()
 33363,0x140542470,0x140546260,4,ActorMagicCaster::SpellCast
 33365,0x140542d70,0x140546b60,2,void ActorMagicCaster::SetCastingTimerForCharge()
-33370,0x140542f50,0x140546d40,3,void ActorMagicCaster::OnCastingArtAttached()
+33370,0x140542f50,0x140546d40,3,void ActorMagicCaster::FinishAttachCastingArt()
 33371,0x140542fe0,0x140546DD0,3,ActorMagicCaster::sub_*
 33373,0x140543110,0x140546F90,3,void ActorMagicCaster::CreateWeaponEnchantmentController()
 33375,0x1405433b0,0x140547230,3,ActorMagicCaster::ResetNodes
@@ -3766,7 +3766,7 @@ id,sse,vr,status,name
 34636,0x140579dd0,0x140581590,3,WriteFormIDArray
 34645,0x14057a950,0x140582120,3,void BGSSaveLoadGame::InitAndFinishLoadForms(bool a_flushIO)
 34647,0x14057aea0,0x140582670,3,"bool BGSSaveLoadGame::QueueReferenceLoad(TESObjectREFR* a_ref, BGSLoadGameBuffer* a_buffer)"
-34652,0x14057b570,0x140582d40,3,BGSSaveLoadGame::SyncCharacterFromSaveFile
+34652,0x14057b570,0x140582d40,3,"void BGSSaveLoadGame::SyncCharacterFromSaveFile(void* a_file, Actor* a_actor)"
 34655,0x14057b920,0x1405830f0,4,"bool BGSSaveLoadGame::GetChange(TESForm* a_form, std::uint32_t a_changes)"
 34657,0x14057b970,0x140583140,2,"void* BGSSaveLoadGame::FindChangesEntryForForm(void* a_outIterator, TESForm* a_form)"
 34670,0x14057cb90,0x140584360,3,bool BGSSaveLoadGame::IsFormIDInUse(FormID a_formID)
@@ -4233,7 +4233,7 @@ id,sse,vr,status,name
 37828,0x140632d10,0x14063bbe0,3,bool Actor::HasSpell(SpellItem* a_spell)
 37829,0x140632d50,0x14063bc20,4,bool Actor::HasShout(TESShout* a_shout)
 37830,0x140632D70,0x14063BC40,3,Character::SetHandCastingArt
-37831,0x140632e50,0x14063bd20,3,Character::UpdateByElapsedDays
+37831,0x140632e50,0x14063bd20,3,void Character::UpdateElapsedTime(float a_delta)
 37832,0x140633090,0x14063bf60,4,RE::MagicTarget::Func1_140633090
 37842,0x1406339b0,0x14063c880,3,Actor::PerformDefaultActionOrReapplyFollow
 37843,0x140633ae0,0x14063c9b0,3,Actor::ReapplyCommanderFollow
@@ -4720,7 +4720,7 @@ id,sse,vr,status,name
 40327,0x1406d9380,0x140700220,4,float ProcessLists::GetSystemTimeClock()
 40330,0x1406d9490,0x140700330,3,"void ProcessLists::StopCombatAndAlarmOnActor(Actor* a_actor, bool a_notAlarm)"
 40354,0x1406db820,0x1407026c0,3,"void ProcessLists::UpdateHighActors(float, bool, JobList*)"
-40359,0x1406dc160,0x140703000,3,ProcessLists::UpdateHighActorsByElapsedDays
+40359,0x1406dc160,0x140703000,3,void ProcessLists::UpdateHighActorsElapsedTime()
 40376,0x1406dd530,0x1407043e0,2,"void ProcessLists::UpdateGlobalTempEffects(float a_delta, void* a_unk1, void* a_unk2)"
 40377,0x1406dd670,0x140704520,2,"void ProcessLists::UpdateInterfaceEffects(float a_delta, void* a_unk1, void* a_unk2)"
 40388,0x1406de1a0,0x140705050,4,bool ProcessLists::AreHostileActorsNear(BSScrapArray<ActorHandle>* a_arrayOut)
@@ -10462,7 +10462,7 @@ id,sse,vr,status,name
 76027,0x140da7580,0x140dfc500,3,bool bhkWorld::PickObject(bhkPickData& a_pickData)
 76030,0x140da7af0,0x140dfca70,2,"bool bhkWorldM::InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root)"
 76033,0x140da81e0,0x140dfd160,3,RE::NiAVObject::SetMotionType
-76042,0x140da8780,0x140dfd700,3,"bool BSFadeNode::SetCollisionEnabled(NiAVObject* a_object, bool a_enable, std::uint8_t a_unused, bool a_ignoreBSXFlags)"
+76042,0x140da8780,0x140dfd700,3,"bool NiAVObject::SetCollisionEnabled(bool a_enable, bool a_recursive, bool a_ignoreBSXFlags)"
 76071,0x140da94e0,0x140dfe460,2,void bhkWorld::BeginDeferral()
 76072,0x140da94f0,0x140dfe470,2,void bhkWorld::EndDeferral(bool a_flag)
 76073,0x140da9570,0x140dfe4f0,2,bhkWorld::ProcessPendingAdds

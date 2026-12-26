@@ -6307,7 +6307,7 @@ sseid,aeid,confidence,name
 34630,35550,1,
 34645,35567,2,void BGSSaveLoadGame::InitAndFinishLoadForms(bool a_flushIO)
 34647,35569,2,"bool BGSSaveLoadGame::QueueReferenceLoad(TESObjectREFR* a_ref, BGSLoadGameBuffer* a_buffer)"
-34652,35574,3,BGSSaveLoadGame::SyncCharacterFromSaveFile
+34652,35574,3,"void BGSSaveLoadGame::SyncCharacterFromSaveFile(void* a_file, Actor* a_actor)"
 34655,35577,1,
 34657,35579,1,
 34670,35593,1,
@@ -6857,7 +6857,7 @@ sseid,aeid,confidence,name
 37828,38782,3,RE::Actor::HasSpell
 37829,38783,1,
 37830,38784,3,
-37831,38785,3,Character::UpdateByElapsedDays
+37831,38785,3,void Character::UpdateElapsedTime(float a_delta)
 37832,38786,3,RE::MagicTarget::Func1_140633090
 37833,38787,1,Character::sub_*
 37838,38792,1,Actor::SetMaximumWardPower_*
@@ -6937,6 +6937,7 @@ sseid,aeid,confidence,name
 38114,39070,1,Job_Update_low_list_helper_3_*
 38115,39071,1,Job_Low_messages_*
 38118,39074,1,Job_VM_update_*
+38119,39075,3,void SwapAndRunSkyrimVMTaskJobs()
 38122,39078,1,Job_Ref_movement_*
 38123,39079,1,Job_Path_update_*
 38124,39080,1,Job_Bounds_manager_*
@@ -7485,7 +7486,7 @@ sseid,aeid,confidence,name
 40327,41337,1,
 40330,41340,3,RE::ProcessLists::StopCombatAndAlarmOnActor
 40354,41367,3,ProcessLists::UpdateHighActors
-40359,41372,3,ProcessLists::UpdateHighActorsByElapsedDays
+40359,41372,3,void ProcessLists::UpdateHighActorsElapsedTime()
 40376,41390,2,
 40377,41391,2,
 40388,41402,1,
@@ -13725,7 +13726,7 @@ sseid,aeid,confidence,name
 76018,77851,1,
 76030,77863,1,
 76033,77866,1,
-76042,77875,3,"bool BSFadeNode::SetCollisionEnabled(NiAVObject* a_object, bool a_enable, std::uint8_t a_unused, bool a_ignoreBSXFlags)"
+76042,77875,3,"bool NiAVObject::SetCollisionEnabled(bool a_enable, bool a_recursive, bool a_ignoreBSXFlags)"
 76071,77905,2,
 76072,77906,2,
 76073,77907,1,
