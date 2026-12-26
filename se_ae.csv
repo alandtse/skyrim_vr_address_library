@@ -1695,7 +1695,7 @@ sseid,aeid,confidence,name
 11497,11643,1,
 11499,11645,1,
 11504,11650,1,
-11506,11652,1,
+11506,11652,3,void ExtraDataList::RemoveFollower()
 11508,11654,1,ExtraDataList::GetExtraTextDisplayData_*
 11509,11655,1,
 11510,11656,1,
@@ -2537,6 +2537,8 @@ sseid,aeid,confidence,name
 14808,14987,1,
 14809,14988,3,RE::TESForm::GetWeight
 14860,15029,3,bool RefAttachTechniqueInput::AttachArt()
+14861,15030,3,bool RefAttachTechniqueInput::DetachArt()
+14862,15032,3,bool RefAttachTechniqueInput::ForEachAttachTechnique(void* a_functor)
 15029,15203,1,
 15033,15207,2,
 15041,15215,2,
@@ -4192,6 +4194,7 @@ sseid,aeid,confidence,name
 23615,24067,1,
 23616,24068,1,BGSRelationship::Load_*
 23617,24069,1,BGSRelationship::InitItemImpl_*
+23622,24074,3,int32_t GetRelationshipLevelFromRank(int32_t a_rank)
 23629,24081,1,BGSRelationship::SaveGame_*
 23630,24082,1,BGSRelationship::LoadGame_*
 23631,24083,1,BGSRelationship::InitLoadGame_*
@@ -5904,6 +5907,7 @@ sseid,aeid,confidence,name
 33360,34141,1,
 33363,34144,1,ActorMagicCaster::Func9_*
 33365,34146,1,
+33371,34152,3,void ActorMagicCaster::DetachCastingArt(bool a_clear)
 33373,34154,1,void ActorMagicCaster::CreateWeaponEnchantmentController()
 33377,34158,1,ActorMagicCaster::Func18_140543540
 33379,34160,1,ActorMagicCaster::Func19_140543620
@@ -5927,6 +5931,7 @@ sseid,aeid,confidence,name
 33428,34206,1,
 33430,34208,1,
 33432,34210,1,
+33435,34212,3,void AttachTechniqueInput::SetAttachRoot(NiNode* a_root)
 33442,34220,1,
 33443,34221,1,BSTEventSink_ActorInventoryEvent_::Handle_*
 33444,34222,1,BoundItemEffect::Func8_*
@@ -6060,6 +6065,7 @@ sseid,aeid,confidence,name
 33740,34524,1,
 33741,34525,2,MagicTarget::AddTargetData::CheckAddEffect
 33742,34526,3,papyrus_extender::events::game::magictargetapply_0x1e8
+33743,34527,3,void MagicTarget::UpdateActiveEffects(float a_delta)
 33749,34533,1,MagicTarget::sub_*
 33751,34535,1,MagicTarget::sub_*
 33753,34537,1,MagicTarget::sub_*
@@ -6103,6 +6109,8 @@ sseid,aeid,confidence,name
 33863,34659,1,ModelReferenceEffect::Func58_*
 33864,34660,1,ModelReferenceEffect::Func60_*
 33865,34661,1,ModelReferenceEffect::SaveGame_*
+33870,34666,3,bool ModelReferenceEffect::AttachLoadedArt()
+33871,34667,3,void ModelReferenceEffect::DetachLoadedArt()
 33874,34670,1,
 33875,34671,1,SimpleAnimationGraphManagerHolder::Func10_*
 33876,34672,1,
@@ -6290,7 +6298,7 @@ sseid,aeid,confidence,name
 34607,35527,1,
 34610,35530,1,
 34611,35531,1,
-34612,35532,1,
+34612,35532,3,void BGSSaveLoadFileEntry::dtor()
 34614,35534,1,
 34615,35535,1,
 34618,35538,1,
@@ -6357,6 +6365,7 @@ sseid,aeid,confidence,name
 34861,35771,1,BGSSaveLoadManager::sub_*
 34862,35772,3,RE::BGSSaveLoadManager::ProcessEvents
 34874,35785,1,RegionalSaveNames::DoNameSave
+34884,35796,3,"void ClearSaveLoadFileEntryList(BSTArray<BGSSaveLoadFileEntry*>& a_list, bool a_freeBuffer)"
 34968,35877,1,
 34984,35890,1,
 34985,35891,1,
@@ -6734,12 +6743,14 @@ sseid,aeid,confidence,name
 37353,38302,1,
 37390,38338,3,RE::ActorKill::GetEventSource
 37392,38340,3,RE::DisarmedEvent::GetEventSource
+37454,43941,3,void NiPoint3::Unitize()
 37500,38447,1,BSResponse_gs_T1_T2_T3_T4_ge_::sub_140620070
 37507,38449,1,
 37508,38450,1,Character::sub_*
 37509,38451,1,void Actor::UpdateHealthRegen(float a_delta)
 37510,38452,3,void Actor::UpdateStaminaRegen(float a_delta)
 37511,38453,1,void Actor::UpdateMagickaRegen(float a_delta)
+37512,38454,3,void Actor::UpdateVoiceRecoveryTime(float a_delta)
 37513,38455,3,RE::Actor::RestoreActorValue_140620900
 37517,38462,1,
 37520,38465,1,ActorValueOwner::SetBaseActorValue_*
@@ -6816,6 +6827,7 @@ sseid,aeid,confidence,name
 37671,38625,1,
 37674,38628,3,papyrus_extender::events::game::weaponhit::static::target_0x6C7
 37677,38631,1,
+37678,38632,3,void Actor::UpdateBleedout(float a_delta)
 37726,38671,3,RE::CriticalHit::GetEventSource
 37752,38697,3,RE::Actor::StopInteractingQuick
 37757,38702,3,RE::Actor::GetMount
@@ -6842,6 +6854,7 @@ sseid,aeid,confidence,name
 37806,38755,1,Character::sub_*
 37808,38757,3,RE::Actor::InterruptCast
 37810,38759,3,RE::Actor::IsCasting
+37812,38761,3,bool Actor::CanRegenerateMagicka()
 37814,38763,1,Character::sub_*
 37815,38764,1,Actor::IsDualCasting_*
 37816,38765,1,PlayerCharacter::sub_*
@@ -7135,6 +7148,9 @@ sseid,aeid,confidence,name
 38510,39520,1,
 38511,39521,1,
 38512,39522,1,
+38514,39524,3,void AIProcess::StopVoice(bool a_clear)
+38515,39525,3,VOICE_STATE AIProcess::GetVoiceState()
+38516,39526,3,void AIProcess::SetVoiceState(VOICE_STATE a_state)
 38520,39530,1,
 38521,39531,1,
 38529,39539,2,
@@ -7299,6 +7315,7 @@ sseid,aeid,confidence,name
 38946,39998,1,
 38947,39999,1,
 38949,40002,1,
+38950,40003,3,float AIProcess::GetBleedoutParam2B0()
 38951,40004,1,
 38953,40006,1,
 38954,40007,1,
@@ -7431,9 +7448,14 @@ sseid,aeid,confidence,name
 39343,40414,1,
 39344,40415,1,
 39346,40417,1,
+39351,40423,3,bool Actor::IsOverlapping3D(NiAVObject* a_object)
+39352,40424,3,void HideTrackedRefs3D()
+39353,40425,3,void Actor::HideRefIfOverlapping(TESObjectREFR* a_ref)
+39355,40427,3,void Actor::RestoreHiddenRefsIfClear()
 39362,40434,1,
 39365,40437,3,RE::PlayerCharacter::CenterOnCell_Impl
 39371,40443,1,
+39378,40450,3,"void PlayerCharacter::UpdateInFreeCamera(float a_delta, bool a_freezeTime)"
 39384,40456,1,
 39391,40466,1,
 39397,40472,1,
@@ -7462,6 +7484,7 @@ sseid,aeid,confidence,name
 39578,40664,1,
 39612,40698,3,"TintMask* PlayerCharacter::GetTintMask(std::int32_t a_type, std::int32_t a_index)"
 39614,40700,1,
+39618,40704,3,void PlayerCharacter::UpdateActiveEffectsWhilePaused()
 39623,40709,3,PlayerCharacter::ClearCurrentPrisonFaction
 39637,40724,2,
 39666,40753,1,
@@ -7486,6 +7509,8 @@ sseid,aeid,confidence,name
 40327,41337,1,
 40330,41340,3,RE::ProcessLists::StopCombatAndAlarmOnActor
 40354,41367,3,ProcessLists::UpdateHighActors
+40356,41369,3,"void InitializeQueuedHighActor(ActorHandle& a_actor, float a_delta, bool a_skipUpdate)"
+40358,41371,3,void ProcessLists::UpdatePlayerAnimation()
 40359,41372,3,void ProcessLists::UpdateHighActorsElapsedTime()
 40376,41390,2,
 40377,41391,2,
@@ -8025,8 +8050,9 @@ sseid,aeid,confidence,name
 42837,44006,1,
 42842,44014,1,HitData::sub_*
 42845,44017,1,
-42854,44029,1,ArrowProjectile::sub_*
-42857,44032,1,ArrowProjectile::sub_*
+42854,44029,3,void ArrowProjectile::BounceOffImpact()
+42855,44030,3,void ArrowProjectile::AttachImpaledProjectile()
+42857,44032,3,void ArrowProjectile::UpdateCollisionFilter(NiAVObject* a_object)
 42860,44035,1,MissileProjectile::SaveGame_*
 42861,44036,1,MissileProjectile::LoadGame_*
 42862,44037,1,MissileProjectile::InitLoadGame_*
