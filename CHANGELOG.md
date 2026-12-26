@@ -1,3 +1,10 @@
+# [0.325.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.324.0...v0.325.0) (2026-12-26)
+
+
+### Features
+
+* add shadow scene and render pass ids ([#422](https://github.com/alandtse/skyrim_vr_address_library/issues/422)) ([ad621d6](https://github.com/alandtse/skyrim_vr_address_library/commit/ad621d6dd72e8c5237508b456685ef67ab385243))
+
 # [0.324.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.323.0...v0.324.0) (2026-12-23)
 
 
