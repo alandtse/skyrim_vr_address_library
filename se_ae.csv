@@ -1833,6 +1833,7 @@ sseid,aeid,confidence,name
 11952,12091,1,
 11953,12092,1,
 11954,12093,1,
+11956,12095,3,void ExtraDataList::LoadGame(BGSLoadFormBuffer* a_buffer)
 12079,12220,1,ExtraEnableStateParent::dtor_*
 12080,12221,1,ExtraEnchantment::dtor_*
 12081,12222,1,ExtraEncounterZone::dtor_*
@@ -1882,6 +1883,7 @@ sseid,aeid,confidence,name
 12176,12315,1,
 12193,12326,1,
 12194,12327,1,BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16__::Free_*
+12199,12329,3,BSExtraData* ExtraDataList::GetByType(ExtraDataTypes a_type)
 12203,12331,3,"bool BSPointerHandleManagerInterface::GetSmartPointer(RefHandle* a_handle, NiPointer<TESObjectREFR>* a_refrOut)"
 12204,12332,3,RE::LookupReferenceByHandle
 12215,12340,3,
@@ -1892,6 +1894,7 @@ sseid,aeid,confidence,name
 12225,12350,1,
 12227,12352,1,
 12229,12354,1,BSExtraDataList::RemoveExtraDataByType_140133580
+12233,12358,3,"void TESObjectREFR::Set3DLocked(NiAVObject* a_object, bool a_queue3DTasks)"
 12253,12380,1,
 12254,12381,1,ExtraAnimGraphManager::sub_*
 12258,12385,1,
@@ -1905,6 +1908,7 @@ sseid,aeid,confidence,name
 12270,12397,1,ExtraFollower::sub_*
 12272,12399,3,RE::ExtraLock::REFR_LOCK::GetLockLevel
 12279,12413,1,
+12281,12415,3,ExtraLeveledCreature* ExtraLeveledCreature::ctor()
 12289,12423,1,
 12296,12430,1,
 12298,12432,1,
@@ -2118,6 +2122,7 @@ sseid,aeid,confidence,name
 12930,13078,1,
 12931,13079,1,
 12932,13080,1,
+12935,13090,3,QueuedReferenceManager::CancelQueuedReferenceTask
 12937,13092,1,
 12941,13096,1,
 13125,13267,1,BSTaskThread::Func2_*
@@ -5881,6 +5886,7 @@ sseid,aeid,confidence,name
 33294,34069,1,
 33297,34072,1,
 33298,34073,1,
+33307,34082,3,void ActiveEffect::ForEachHitEffect(ForEachHitEffectVisitor* a_visitor)
 33309,34084,1,
 33316,34091,1,
 33318,34093,1,ActiveEffect::ApplySoundEffects_*
@@ -5903,6 +5909,9 @@ sseid,aeid,confidence,name
 33380,34161,1,ActorMagicCaster::sub_140543630
 33381,34162,1,ActorMagicCaster::sub_140543680
 33384,34165,1,ActorMagicCaster::Func26_*
+33387,34168,3,void ActorMagicCaster::ReAddCastingLight(ShadowSceneNode* a_sceneNode)
+33391,34151,3,void ActorMagicCaster::CreateCastingLight()
+33392,34174,3,void ActorMagicCaster::RemoveCastingLight()
 33393,34175,1,
 33397,34179,1,
 33398,34180,1,SimpleAnimationGraphManagerHolder::Func7_*
@@ -5999,11 +6008,15 @@ sseid,aeid,confidence,name
 33591,34367,1,
 33592,34368,1,
 33593,34369,1,
+33598,34374,3,"void LightEffect::SwitchAttachedRoot(NiNode* a_root, NiNode* a_attachRoot)"
 33600,34376,1,
 33601,34377,1,
 33602,34378,1,
+33604,34380,3,void LightEffect::RemoveLight()
+33605,34381,3,void LightEffect::AttachBestLight(MagicTarget* a_target)
 33607,34383,1,
 33610,34388,1,
+33614,34392,3,NiAVObject* ActiveEffect::GetAttachLightNode(NiAVObject* a_root)
 33617,34395,1,
 33622,34400,1,
 33627,34405,1,
@@ -6477,6 +6490,7 @@ sseid,aeid,confidence,name
 35991,36966,1,
 36010,36985,1,
 36174,37147,2,
+36199,37178,3,"void Actor::Set3D(NiAVObject* a_object, bool a_queue3DTasks)"
 36215,37195,1,
 36218,37198,1,
 36219,37199,1,
@@ -8025,10 +8039,13 @@ sseid,aeid,confidence,name
 42911,44091,2,
 42913,44093,2,
 42914,44094,2,
+42920,44100,3,Projectile* Projectile::ctor(LaunchData* a_data)
+42921,44101,3,void Projectile::~Projectile()
 42928,44108,1,
 42930,44110,1,
 42939,44119,1,
 42954,44135,1,
+42966,44149,3,void Projectile::RemoveLight()
 42983,44166,3,
 42993,44176,1,
 42997,44183,1,Projectile::GetLinearVelocity_*
@@ -13343,6 +13360,7 @@ sseid,aeid,confidence,name
 73875,75612,3,
 73876,75613,3,
 73897,75634,3,IOManager::NotifyTaskComplete
+73900,75637,3,IOManager::CancelTaskDirect
 73901,75638,3,IOManager::CancelTask
 73902,75639,3,IOManager::WaitForTask
 73914,75651,3,BSTaskManagerThread::Run
@@ -15947,6 +15965,7 @@ sseid,aeid,confidence,name
 99691,106325,1,
 99692,106326,1,
 99693,106327,1,
+99694,106328,3,BSLight* ShadowSceneNode::AddOrUpdateActiveLight(BSLight* a_light)
 99696,106330,1,
 99697,106331,1,
 99698,106332,1,
@@ -15958,6 +15977,8 @@ sseid,aeid,confidence,name
 99708,106342,1,
 99714,106351,3,
 99718,106355,1,
+99721,106358,3,BSLight* ShadowSceneNode::FindActiveLight(NiLight* a_light)
+99722,106359,3,BSLight* ShadowSceneNode::GetQueuedLight(NiLight* a_light)
 99724,106361,1,
 99728,106365,1,
 99730,106367,1,

@@ -182,6 +182,7 @@ id,sse,vr,status,name
 11932,0x140127480,0x140137a60,4,"void ExtraDataList::FUN_140127480 (BSExtraDataList * param_1, BSExtraData * param_2)"
 11933,0x1401275e0,0x140137bc0,4,"void BSExtraDataList::GetCellGrassData (BSExtraDataList * a_this, BSExtraData * * a_out)"
 11938,0x140127a70,0x140138050,3,"void FUN_140127a70 (ExtraDataList * a_extraDataList, BGSWaterCollisionManager::bhkPlaceableWater * a_water)"
+11956,0x140129a40,0x14013a020,3,void ExtraDataList::LoadGame(BGSLoadFormBuffer* a_buffer)
 11979,0x14012dc10,0x14013e1d0,3,BGSLoadGameBuffer::ReadFormPtr_BGSEncounterZone
 11980,0x14012dc70,0x14013e230,3,BGSLoadGameBuffer::ReadFormPtr_BGSScene
 11981,0x14012dcd0,0x14013e290,3,BGSLoadGameBuffer::ReadFormPtr_EnchantmentItem
@@ -192,13 +193,16 @@ id,sse,vr,status,name
 12006,0x14012e7e0,0x14013eee0,4,ExtraFactionChanges* ExtraFactionChanges::ExtraFactionChanges()
 12176,0x140131990,0x140142140,3,RE::ExtraDataList::Add
 12193,0x1401320f0,0x1401428a0,3,RE::CreateRefHandle
+12199,0x140132360,0x140142b10,4,BSExtraData* ExtraDataList::GetByType(ExtraDataTypes a_type)
 12203,0x1401328a0,0x140143050,3,"bool BSPointerHandleManagerInterface::GetSmartPointer(RefHandle* a_handle, NiPointer<TESObjectREFR>* a_refrOut)"
 12204,0x1401329d0,0x140143180,3,RE::LookupReferenceByHandle
 12210,0x140132bd0,0x140143380,4,DWORD Lock1_140132BD0 (Mutex * a_this)
 12215,0x140132d60,0x140143510,3,BSFixedString** GetStaticEmptyBSFixedString()
+12233,0x1401337a0,0x140144040,4,"void TESObjectREFR::Set3DLocked(NiAVObject* a_object, bool a_queue3DTasks)"
 12272,0x1401349d0,0x140145380,3,RE::ExtraLock::REFR_LOCK::GetLockLevel
 12274,0x140134af0,0x1401454a0,4,REFR_LOCK::SetLocked
 12279,0x140134ca0,0x140145650,2,bool ExtraLock::IsNotEqual(const BSExtraData* a_rhs)
+12281,0x140134d90,0x140145740,4,ExtraLeveledCreature* ExtraLeveledCreature::ctor()
 12289,0x140134eb0,0x140145860,2,bool ExtraTeleportName::IsNotEqual(const BSExtraData* a_rhs)
 12296,0x140134fd0,0x140145980,2,bool ExtraAction::IsNotEqual(const BSExtraData* a_rhs)
 12299,0x140135070,0x140145a20,2,bool ExtraStartingPosition::IsNotEqual(const BSExtraData* a_rhs)
@@ -273,6 +277,7 @@ id,sse,vr,status,name
 12863,0x140145300,0x140155d00,2,void AttachDistant3DTask::PostProcess()
 12873,0x140145a70,0x140156480,2,bool QueuedReference::Process()
 12910,0x140147bb0,0x1401585e0,3,SeasonsofSkyrim::FormSwap::model_loader_queue_ref
+12935,0x140149bb0,0x14015a5e0,4,QueuedReferenceManager::CancelQueuedReferenceTask
 12937,0x140149e50,0x14015a880,2,void QueuedHead::Run()
 12941,0x14014a1b0,0x14015abe0,2,void QueuedHead::DoOnChildrenFinished()
 13054,0x14014dc60,0x14015e690,3,RE::INISettingCollection::InsertSetting
@@ -3484,6 +3489,7 @@ id,sse,vr,status,name
 33294,0x14053e8c0,0x140541640,2,bool ActiveEffect::IsCausingHealthDamage()
 33297,0x14053eed0,0x140541c50,2,void ActiveEffect::FinishLoadGame(BGSLoadFormBuffer* a_buf)
 33298,0x14053ef50,0x140541cd0,2,void ActiveEffect::Revert(BGSLoadFormBuffer* a_buf)
+33307,0x14053f750,0x140542290,4,void ActiveEffect::ForEachHitEffect(ForEachHitEffectVisitor* a_visitor)
 33309,0x14053f8c0,0x140542400,2,bool ActiveEffect::ShouldDispelOnDeath()
 33316,0x14053fb20,0x140542660,2,bool ActiveEffect::CanFinish()
 33320,0x140540360,0x140542EA0,3,"ActiveEffect::SetEffectiveness(Skyrim::ActiveEffect* activeEffect, float effectiveness)"
@@ -3504,6 +3510,9 @@ id,sse,vr,status,name
 33378,0x1405435b0,0x140547430,2,void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* a_spell)
 33380,0x140543630,0x1405474b0,2,TESForm* ActorMagicCaster::GetCastingSourceDefaultObject()
 33381,0x140543680,0x140547500,2,const BSFixedString* ActorMagicCaster::GetSpellFireEventName()
+33387,0x140543ae0,0x140547960,4,void ActorMagicCaster::ReAddCastingLight(ShadowSceneNode* a_sceneNode)
+33391,0x140543bf0,0x140547a70,4,void ActorMagicCaster::CreateCastingLight()
+33392,0x140543cf0,0x140547b70,3,void ActorMagicCaster::RemoveCastingLight()
 33393,0x140543d70,0x140547bf0,2,"void ActorMagicCaster::AdjustActiveEffect(ActiveEffect* a_activeEffect, float a_power, bool a_arg3)"
 33397,0x140543f90,0x140547fc0,2,"void ActorMagicCaster::PostChangeAnimationManager(const BSTSmartPointer<BShkbAnimationGraph>& a_arg1, const BSTSmartPointer<BShkbAnimationGraph>& a_arg2)"
 33399,0x140544180,0x1405481b0,2,bool ActorMagicCaster::CreateAnimationChannels(void* animGraphChannels)
@@ -3558,11 +3567,16 @@ id,sse,vr,status,name
 33592,0x14054b200,0x14054f410,2,void InvisibilityEffect::Update(float a_delta)
 33593,0x14054b210,0x14054f420,2,void InvisibilityEffect::Start()
 33594,0x14054b2f0,0x14054f500,3,InvisibilityEffect::Finish
+33598,0x14054b5b0,0x14054f7c0,3,"void LightEffect::SwitchAttachedRoot(NiNode* a_root, NiNode* a_attachRoot)"
 33600,0x14054b730,0x14054f940,2,void LightEffect::Update(float a_delta)
 33601,0x14054b7f0,0x14054fa00,2,void LightEffect::Start()
 33602,0x14054b800,0x14054fa10,2,void LightEffect::Finish()
+33603,0x14054b8a0,0x14054fab0,4,void LightEffect::CreateLight()
+33604,0x14054b9a0,0x14054fbb0,3,void LightEffect::RemoveLight()
+33605,0x14054ba60,0x14054fc70,4,void LightEffect::AttachBestLight(MagicTarget* a_target)
 33607,0x14054baf0,0x14054fd00,2,void LightEffect::Revert(BGSLoadFormBuffer* a_buf)
-33610,0x14054bc60,0x14054fe70,2,po3tweaks::AttachLightCrash::AttachLightHitEffectVisitor
+33610,0x14054bc60,0x14054fe70,2,ForEachResult anonymous_namespace::AttachLightHitEffectVisitor::operator()(ReferenceEffect* a_effect)
+33614,0x14054bdc0,0x14054ffd0,4,NiAVObject* ActiveEffect::GetAttachLightNode(NiAVObject* a_root)
 33617,0x14054bf20,0x140550130,2,void LockEffect::Start()
 33622,0x14054c1a0,0x1405503e0,4,void MagicCaster::UpdateImpl(float a_delta) src\RE\M/MagicCaster.cpp:80
 33623,0x14054c300,0x140550540,4,MagicCaster::CastSpell
@@ -3926,6 +3940,7 @@ id,sse,vr,status,name
 36195,0x1405CDBF0,0x1405D61F0,2,"Actor* Actor::ctor(Actor *a1, uint8 a2)"
 36196,0x1405cdda0,0x1405d63a0,4,Actor::~Actor
 36198,0x1405ce240,0x1405d6840,4,po3tweaks::Spell::ReapplyOnDeath::Load3d
+36199,0x1405ce530,0x1405d6b30,3,"void Actor::Set3D(NiAVObject* a_object, bool a_queue3DTasks)"
 36215,0x1405cf780,0x1405d7d60,2,void Actor::UpdateLightingProperty(NiAVObject* a_object)
 36217,0x1405cf9b0,0x1405d7f90,3,"BGSSoundDescriptorForm* PlayerCharacter::GetPickupPutdownSound(TESBoundObject* a_object, bool a_pickup, bool a_use)"
 36218,0x1405cfac0,0x1405d80a0,4,void Actor::AddDeathItems()
@@ -4890,7 +4905,8 @@ id,sse,vr,status,name
 42911,0x140749cc0,0x140774df0,2,void ProjectileManager::Update()
 42913,0x140749d50,0x140774e80,2,void ProjectileManager::UpdateImpl(void* a_updateData)
 42914,0x14074a3d0,0x140775650,2,void ProjectileManager::PruneFinishedProjectiles()
-42920,0x14074A950,0x140775C20,4,FUN_14074A950
+42920,0x14074A950,0x140775C20,3,Projectile* Projectile::ctor(LaunchData* a_data)
+42921,0x14074ad10,0x140775fe0,3,void Projectile::~Projectile()
 42928,0x14074b170,0x140776440,3,"BSPointerHandle<Projectile>* Projectile::Launch(BSPointerHandle<Projectile>* a_result, LaunchData& a_data)"
 42930,0x14074bc00,0x140776f20,4,void Projectile::Kill()
 42939,0x14074c290,0x1407775b0,2,NiAVObject* Projectile::Load3D(bool a_backgroundLoading)
@@ -4900,6 +4916,8 @@ id,sse,vr,status,name
 42954,0x14074d870,0x140778b90,2,void Projectile::InitLoadGame(BGSLoadFormBuffer* a_buf)
 42955,0x14074d8f0,0x140778c10,2,void Projectile::FinishLoadGame(BGSLoadFormBuffer* a_buf)
 42956,0x14074d970,0x140778c90,2,void Projectile::Revert(BGSLoadFormBuffer* a_buf)
+42965,0x14074ddc0,0x1407790e0,4,void Projectile::CreateLight()
+42966,0x14074dec0,0x1407791e0,4,void Projectile::RemoveLight()
 42983,0x14074F650,0x14077A970,3,ProcessProjectileCollisions
 43009,0x1407516e0,0x14077CA00,3,Projectile::AutoAim
 43013,0x1407521f0,0x14077d510,4,ProjectileImpact
@@ -9902,6 +9920,7 @@ id,sse,vr,status,name
 73894,0x140d292e0,0x140d71200,3,void BSTaskManager::~BSTaskManager(BSTaskManager* a_this)
 73896,0x140d29490,0x140d713b0,3,void BSTaskManager::ResubmitTask(BSTask* a_task)
 73897,0x140d29580,0x140d714a0,3,void IOManager::NotifyTaskComplete(RE::BSTask* a_task)
+73900,0x140d29680,0x140d715a0,3,IOManager::CancelTaskDirect
 73901,0x140d297d0,0x140d71730,3,bool IOManager::CancelTask(BSTask* a_task)
 73902,0x140d29950,0x140d718b0,3,void IOManager::WaitForTask(BSTask* a_task)
 73914,0x140d2a220,0x140d723f0,3,void BSTaskManagerThread::Run(BSTaskManagerThread* a_this)
@@ -11999,9 +12018,10 @@ id,sse,vr,status,name
 99686,0x1412b8580,0x1412f5f80,3,"ShadowSceneNode* ShadowSceneNode::ctor(std::int32_t a_lightQueueAddSize, std::int32_t a_lightQueueRemoveSize, std::int32_t a_unk190Size, std::int32_t a_particleNodesSize, std::int32_t a_actorRootNodesSize, std::int32_t a_litGeometrySize)"
 99687,0x1412b8ab0,0x1412f64e0,3,ShadowSceneNode::~ShadowSceneNode()
 99688,0x1412b8d20,0x1412f6750,2,"void ShadowSceneNode::OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex)"
-99691,0x1412b92c0,0x1412f6cf0,4,void ShadowSceneNode::AddLight(NiLight* a_light)
+99691,0x1412b92c0,0x1412f6cf0,4,"BSLight* ShadowSceneNode::AddLight(NiLight* a_light, bool a_dynamic)"
 99692,0x1412b9320,0x1412f6d50,4,"BSLight* ShadowSceneNode::AddLight(NiLight* a_light, const LIGHT_CREATE_PARAMS& a_params)"
 99693,0x1412b9610,0x1412f7040,3,void ShadowSceneNode::AddLight(RE::BSLight* a_light)
+99694,0x1412b96b0,0x1412f70e0,3,BSLight* ShadowSceneNode::AddOrUpdateActiveLight(BSLight* a_light)
 99696,0x1412b99f0,0x1412f7420,4,"void ShadowSceneNode::AttachObject (ShadowSceneNode * a_this, NiAVObject * a_node)"
 99697,0x1412b9a10,0x1412f7440,4,void ShadowSceneNode::RemoveLight(NiLight* a_light) src\RE\S/ShadowSceneNode.cpp:45
 99698,0x1412b9b60,0x1412f7590,3,void ShadowSceneNode::RemoveLight(const NiPointer<BSLight>& a_light)
@@ -12016,6 +12036,8 @@ id,sse,vr,status,name
 99715,0x1412bb6b0,0x1412f9110,3,void BSGeometry::AttachNearbyLights()
 99717,0x1412bba50,0x1412f94d0,3,void BSTriShape::AttachToLights()
 99718,0x1412bbaf0,0x1412f9570,3,"void ShadowSceneNode::RequeueActiveLights(bool a_enable, bool a_skipRemoveAll)"
+99721,0x1412bbee0,0x1412f9960,3,BSLight* ShadowSceneNode::FindActiveLight(NiLight* a_light)
+99722,0x1412bbfb0,0x1412f9a30,3,BSLight* ShadowSceneNode::GetQueuedLight(NiLight* a_light)
 99724,0x1412bc0f0,0x1412f9b70,3,BSShadowLight* ShadowSceneNode::GetShadowCasterLightByIndex(std::int32_t a_index)
 99725,0x1412bc190,0x1412f9c10,4,"float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3* targetPosition, int* numHits, float sunLightLevel, float lightLevel, NiLight* refLight, int shadowBitMask) src\Features\LightLimitFix/ShadowCasterManager.cpp:3687"
 99728,0x1412bc770,0x1412fa1f0,4,"static void ShadowSceneNode::SetShadowCasterLightArrayEntry(RE::ShadowSceneNode* shadowSceneNode, RE::BSLight* light, uint32_t index, uint32_t unk4)"
