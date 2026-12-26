@@ -156,6 +156,7 @@ id,sse,vr,status,name
 11477,0x14010ed20,0x14011f300,3,void ExtraDataList::SetSoundHandle(const BSSoundHandle* a_handle)
 11483,0x14010f5c0,0x14011fba0,3,RE::ExtraDataList::SetInventoryChanges
 11484,0x14010f6e0,0x14011fcc0,2,"void ExtraDataList::SetPackageStartLocation(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_position, float a_rotationZ)"
+11506,0x140111240,0x140121820,3,void ExtraDataList::RemoveFollower()
 11530,0x140112700,0x140122ce0,3,void ExtraDataList::SetHeadingTargetRefHandle(ObjectRefHandle& a_handle)
 11565,0x140113ac0,0x1401240a0,3,void ExtraDataList::GetSoundHandle(BSSoundHandle* a_out)
 11632,0x1401171a0,0x140127780,2,TESObjectREFR* BSExtraDataList::GetLinkedRef(BGSKeyword* a_keyword)
@@ -516,6 +517,9 @@ id,sse,vr,status,name
 14800,0x1401a1590,0x1401b12d0,2,void TESValueForm::SetFormValue(std::int32_t a_value)
 14808,0x1401a16e0,0x1401b1420,2,void TESWeightForm::CopyComponent(BaseFormComponent* a_rhs)
 14809,0x1401a1730,0x1401b1470,3,RE::TESForm::GetWeight
+14860,0x1401a42b0,0x1401b3fe0,3,bool RefAttachTechniqueInput::AttachArt()
+14861,0x1401a4380,0x1401b40b0,3,bool RefAttachTechniqueInput::DetachArt()
+14862,0x1401a44b0,0x1401b41e0,3,bool RefAttachTechniqueInput::ForEachAttachTechnique(void* a_functor)
 15029,0x1401ad2f0,0x1401bd040,2,"void BGSDecalManager::ApplyDecal(DECAL_CREATION_DATA*, bool, BGSDecalGroup*)"
 15033,0x1401ad900,0x1401bd690,2,void BGSDecalManager::Update()
 15041,0x1401ae1c0,0x1401be040,2,void BGSDecalManager::ClearDecalRenderData()
@@ -1263,6 +1267,7 @@ id,sse,vr,status,name
 19760,0x1402a50e0,0x1402b6850,4,"BSResource::ErrorCode SaveStorageWrapper::EnsureCapacity (SaveStorageWrapper * a_this, uint64_t size)"
 19762,0x1402a5230,0x1402b69a0,2,"bool TESObjectREFR::IsFurnitureMarkerInUse(std::uint32_t a_markerIndex, bool a_ignoreReserved)"
 19771,0x1402a5cb0,0x1402b7420,2,bool TESObjectREFR::HasFurnitureBase()
+19776,0x1402a5f20,0x1402b7690,3,void TESObjectREFR::SetExtraHealth(float a_health)
 19789,0x1402a6670,0x1402b7de0,3,RE::TESObjectREFR::GetOwner
 19793,0x1402a6960,0x1402b80d0,4,void TESObjectREFR::SetOwner(TESForm* a_owner)
 19797,0x1402a6ca0,0x1402b8410,4,BGSEncounterZone * TESObjectREFR::GetEncounterZone_1402A6CA0 (TESObjectREFR * param_1)
@@ -1646,6 +1651,8 @@ id,sse,vr,status,name
 23615,0x1403455f0,0x140354eb0,2,void BGSRelationship::InitializeData()
 23616,0x140345610,0x140354ed0,2,bool BGSRelationship::Load(TESFile* a_mod)
 23617,0x140345800,0x1403550c0,2,void BGSRelationship::InitItemImpl()
+23622,0x140345b40,0x140355400,3,int32_t GetRelationshipLevelFromRank(int32_t a_rank)
+23623,0x140345b80,0x140355440,3,"void TESNPC::SetRelationshipRank(TESNPC* a_other, int32_t a_level)"
 23626,0x140345f50,0x140355810,3,powerof3tweaks::FactionStealing::GetFavorCost
 23629,0x140346000,0x1403558c0,2,void BGSRelationship::SaveGame(BGSSaveFormBuffer* a_buf)
 23630,0x140346090,0x140355950,2,void BGSRelationship::LoadGame(BGSLoadFormBuffer* a_buf)
@@ -3503,8 +3510,10 @@ id,sse,vr,status,name
 33360,0x140541ea0,0x140545750,2,void ActorMagicCaster::FinishCastImpl()
 33363,0x140542470,0x140546260,4,ActorMagicCaster::SpellCast
 33365,0x140542d70,0x140546b60,2,void ActorMagicCaster::SetCastingTimerForCharge()
-33371,0x140542fe0,0x140546DD0,3,ActorMagicCaster::sub_*
-33373,0x140543110,0x140546F90,3,ActorMagicCaster::sub_*
+33370,0x140542f50,0x140546d40,3,void ActorMagicCaster::FinishAttachCastingArt()
+33371,0x140542fe0,0x140546DD0,3,void ActorMagicCaster::DetachCastingArt(bool a_clear)
+33373,0x140543110,0x140546F90,3,void ActorMagicCaster::CreateWeaponEnchantmentController()
+33374,0x1405432e0,0x140547160,3,void ActorMagicCaster::RemoveWeaponEnchantmentController()
 33375,0x1405433b0,0x140547230,3,ActorMagicCaster::ResetNodes
 33377,0x140543540,0x1405473c0,2,void ActorMagicCaster::DeselectSpellImpl()
 33378,0x1405435b0,0x140547430,2,void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* a_spell)
@@ -3521,6 +3530,8 @@ id,sse,vr,status,name
 33420,0x140544e40,0x140548f10,2,void RefAttachTechniqueInput::Clear()
 33423,0x140544ea0,0x140548f70,4,"bool SourceActionMap::DoAction(Actor* a_actor, DEFAULT_OBJECT a_action)"
 33426,0x140544ff0,0x1405490c0,4,float MagicCaster::GetCurrentSpellCost()
+33433,0x140545430,0x140549500,3,void AttachTechniqueInput::SetAttachedArt(NiNode* a_art)
+33435,0x1405454d0,0x1405495a0,3,void AttachTechniqueInput::SetAttachRoot(NiNode* a_root)
 33439,0x140545650,0x140549720,2,void bhkTelekinesisListener::ContactPointCallback(const hkpContactPointEvent&)
 33445,0x1405459f0,0x140549ac0,2,void BoundItemEffect::LoadGame(BGSLoadFormBuffer* a_buf)
 33446,0x140545a60,0x140549b30,2,void BoundItemEffect::FinishLoadGame(BGSLoadFormBuffer* a_buf)
@@ -3603,9 +3614,11 @@ id,sse,vr,status,name
 33734,0x140553160,0x140557400,3,"bool MagicTarget::HasMagicEffectWithKeyword(BGSKeyword* a_keyword, std::uint64_t a_arg2)"
 33741,0x1405535c0,0x140557830,3,"bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTargetArgs& a_args, float a_resistance)"
 33742,0x140553750,0x1405579c0,2,papyrus_extender::events::game::magictargetapply_0x1e8
+33743,0x1405539d0,0x140557c40,3,void MagicTarget::UpdateActiveEffects(float a_delta)
 33745,0x140553e90,0x140557f80,4,MagicTarget::GetTargetAsActor
 33756,0x140554500,0x140558580,3,void MagicTarget::VisitEffects(ForEachActiveEffectVisitor& visitor)
 33763,0x140554700,0x140558740,3,RE::MagicTarget::sub_14055470
+33767,0x140554fb0,0x140558ec0,3,void MagicTarget::ProcessPostUpdateDispelList()
 33770,0x1405551d0,0x140559070,4,void ActiveEffectFactory::ReportAddTargetFailure(CheckTargetArgs& a_args)
 33781,0x140555830,0x140559DF0,4,"HasSameUsageEffect::Visit(HasSameUsageEffect *a1, void* a2)"
 33785,0x140555980,0x140559F40,4,"ResetElapsedTimeMatchingEffects::Visit(ActiveEffect* a1, ResetElapsedTimeMatchingEffects *a2, float a3)"
@@ -3623,6 +3636,9 @@ id,sse,vr,status,name
 33861,0x140557f80,0x14055dd10,2,bool ModelReferenceEffect::Update(float a_arg1)
 33863,0x140558900,0x14055e690,2,void ModelReferenceEffect::UpdateParentCell(NiAVObject* a_object)
 33869,0x140558c00,0x14055E990,3,ModelReferenceEffect::DetachImpl
+33870,0x140558d20,0x14055eab0,3,bool ModelReferenceEffect::AttachLoadedArt()
+33871,0x140558e50,0x14055ebe0,3,void ModelReferenceEffect::DetachLoadedArt()
+33872,0x140558f20,0x14055ecb0,3,void ModelReferenceEffect::ReattachArtOnPerspectiveChange()
 33873,0x140558fc0,0x14055ED50,3,ModelReferenceEffect::sub_*
 33874,0x1405592e0,0x14055f070,2,"void ModelReferenceEffect::PostChangeAnimationManager(const BSTSmartPointer<BShkbAnimationGraph>& a_arg1, const BSTSmartPointer<BShkbAnimationGraph>& a_arg2)"
 33875,0x140559380,0x14055f110,2,bool ModelReferenceEffect::CreateAnimationChannels(void* animGraphChannels)
@@ -3642,6 +3658,7 @@ id,sse,vr,status,name
 33957,0x14055b9f0,0x140561c30,2,void ReanimateEffect::Update(float a_delta)
 33961,0x14055bc80,0x140561ec0,4,"void Start_14055BC80 (ActiveEffectReferenceEffectController * param_1, ReferenceEffect * * a_effectOut)"
 33963,0x14055bf90,0x1405621d0,2,bool ReferenceEffect::Update(float a_arg1)
+33968,0x14055c120,0x140562360,3,Actor* ReferenceEffect::GetTargetActor()
 33970,0x14055c1c0,0x140562400,2,void ReferenceEffect::UpdateParentCell(NiAVObject* a_object)
 34020,0x14055cbf0,0x140562e30,2,BGSArtObject* OwnedController::GetHitEffectArt()
 34021,0x14055cc00,0x140562e40,2,TESEffectShader* OwnedController::GetHitEffectShader()
@@ -3759,11 +3776,13 @@ id,sse,vr,status,name
 34582,0x140577ef0,0x14057f650,4,BGSSaveLoadChangesMap::Find
 34602,0x1405790a0,0x140580800,4,GetSaveLengthSizeClass
 34604,0x1405790e0,0x140580840,4,Win32FileType::WriteData
+34612,0x140579470,0x140580bd0,3,void BGSSaveLoadFileEntry::dtor()
 34627,0x140579880,0x140580fe0,3,bool BGSSaveLoadFileEntry::PopulateFileEntryData()
 34634,0x140579b90,0x1405812f0,4,"uint BGSSaveLoadFormIDMap::InsertFormID (BGSSaveLoadFormIDMap * a_this, uint a_formID)"
 34636,0x140579dd0,0x140581590,3,WriteFormIDArray
 34645,0x14057a950,0x140582120,3,void BGSSaveLoadGame::InitAndFinishLoadForms(bool a_flushIO)
 34647,0x14057aea0,0x140582670,3,"bool BGSSaveLoadGame::QueueReferenceLoad(TESObjectREFR* a_ref, BGSLoadGameBuffer* a_buffer)"
+34652,0x14057b570,0x140582d40,3,"void BGSSaveLoadGame::SyncCharacterFromSaveFile(void* a_file, Actor* a_actor)"
 34655,0x14057b920,0x1405830f0,4,"bool BGSSaveLoadGame::GetChange(TESForm* a_form, std::uint32_t a_changes)"
 34657,0x14057b970,0x140583140,2,"void* BGSSaveLoadGame::FindChangesEntryForForm(void* a_outIterator, TESForm* a_form)"
 34670,0x14057cb90,0x140584360,3,bool BGSSaveLoadGame::IsFormIDInUse(FormID a_formID)
@@ -3794,6 +3813,7 @@ id,sse,vr,status,name
 34871,0x14058ac60,0x1405922d0,3,Win32FileType::ShowOutdatedSaveMessage
 34878,0x14058c1e0,0x1405937d0,3,BGSSaveLoadManager::GetCharacterEntry
 34879,0x14058c270,0x140593860,2,std::uint32_t BGSSaveLoadManager::Thread::ThreadProc()
+34884,0x14058c670,0x140593cc0,3,"void ClearSaveLoadFileEntryList(BSTArray<BGSSaveLoadFileEntry*>& a_list, bool a_freeBuffer)"
 35026,0x140592eb0,0x14059a570,4,FormID BGSNumericIDIndex::GetNumericID()
 35027,0x140592f10,0x14059a5d0,4,void BGSNumericIDIndex::SetNumericID(FormID a_formID)
 35041,0x1405942b0,0x14059b970,3,BGSSaveLoadManager::BuildSaveGameHistoryReport
@@ -3891,6 +3911,7 @@ id,sse,vr,status,name
 35572,0x1405b3d10,0x1405bb920,2,void Main::UpdateLODFadeMultipliers()
 35578,0x1405b3fd0,0x1405bbbe0,2,void Main::UpdatePlayerGridPosition()
 35581,0x1405b4330,0x1405bbf60,2,void Main::UpdateImageSpaceModifiers(bool a_flag)
+35582,0x1405b44c0,0x1405bc100,3,void DrainDeferredFormsAndTaskPool()
 35583,0x1405b4500,0x1405bc140,3,void EnrollFocusShadowActors()
 35585,0x1405b4830,0x1405bc470,2,void RunTestCameraPathCapture()
 35589,0x1405b5280,0x1405bcef0,3,void Main::FUN_1405b5280 (Main * a_this)
@@ -4036,6 +4057,7 @@ id,sse,vr,status,name
 36610,0x1405ee910,0x1405f7020,3,Actor::InitActorLocationFromPackage
 36621,0x1405f1530,0x1405f9c40,4,RE::Actor::Func156_*
 36631,0x1405f2530,0x1405fac70,3,bool Actor::Decapitate()
+36637,0x1405f3740,0x1405fbe70,3,bool Actor::HideLimbNode(uint32_t a_limb)
 36641,0x1405f39a0,0x1405fc0d0,2,void Actor::SaveGame(BGSSaveFormBuffer* a_buf)
 36642,0x1405f4150,0x1405fc880,4,"void ReadFromSaveGame_1405F4150 (Actor * a_this, undefined8 param_2)"
 36643,0x1405f4b40,0x1405fd270,2,void Actor::InitLoadGame(BGSLoadFormBuffer* a_buf)
@@ -4157,8 +4179,11 @@ id,sse,vr,status,name
 37356,0x140619ab0,0x1406226a0,3,sub_140619AB0
 37390,0x14061c880,0x140625470,3,BSTEventSource<ActorKill::Event>* ActorKill::GetEventSource()
 37392,0x14061ca60,0x140625650,3,BSTEventSource<DisarmedEvent::Event>* DisarmedEvent::GetEventSource()
-37509,0x140620610,0x1406293c0,4,undefined Actor::sub_140620610(Actor* a_this)
-37510,0x140620690,0x140629440,3,RE::Actor::sub_140620690
+37454,0x14061ea80,0x140627830,3,void NiPoint3::Unitize()
+37509,0x140620610,0x1406293c0,4,void Actor::UpdateHealthRegen(float a_delta)
+37510,0x140620690,0x140629440,3,void Actor::UpdateStaminaRegen(float a_delta)
+37511,0x140620820,0x1406295d0,3,void Actor::UpdateMagickaRegen(float a_delta)
+37512,0x1406208a0,0x140629650,3,void Actor::UpdateVoiceRecoveryTime(float a_delta)
 37513,0x140620900,0x1406296b0,3,RE::Actor::RestoreActorValue_140620900
 37515,0x140620a10,0x1406297c0,3,float Character::GetActorValueRegenRate(std::uint32_t a_actorValue)
 37516,0x140620cc0,0x140629a70,3,RE::Character::Update_RegenDelay__140620CC0
@@ -4198,6 +4223,7 @@ id,sse,vr,status,name
 37673,0x140628c20,0x140631af0,4,Character::HitData_140628C20
 37674,0x140629090,0x140631f60,2,papyrus_extender::events::game::weaponhit::static::target_0x6C7
 37677,0x14062a530,0x140633400,2,"bool Character::UpdateBleedoutOrKill(TESObjectREFR* a_attacker, float a_health)"
+37678,0x14062a820,0x1406336f0,3,void Actor::UpdateBleedout(float a_delta)
 37726,0x14062d050,0x140635f20,3,BSTEventSource<CriticalHit::Event>* CriticalHit::GetEventSource()
 37735,0x14062d7d0,0x1406366a0,3,"void ScriptEventSourceHolder::DispatchHitEventFromHitData(Actor** a_hitTarget, Actor** a_hitSource, std::uint32_t a_sourceFormID, std::uint32_t a_projectileFormID, HitData* a_hitData)"
 37752,0x14062e390,0x140637260,3,void Actor::StopInteractingQuick(bool a_unk02)
@@ -4223,6 +4249,7 @@ id,sse,vr,status,name
 37805,0x1406316b0,0x14063a580,3,po3tweaks::Spells::DispelAdded::GetAliasInstanceArray
 37808,0x140631c80,0x14063ab50,3,void Actor::InterruptCast(bool a_restoreMagicka)
 37810,0x140631d70,0x14063ac40,4,bool Actor::IsCasting(MagicItem* a_spell)
+37812,0x140631e80,0x14063ad50,3,bool Actor::CanRegenerateMagicka()
 37814,0x140632000,0x14063aed0,4,"void Actor::SetWantDualCasting(RE::Actor* a_actor, bool a_enable)"
 37816,0x140632080,0x14063af50,2,bool Actor::CanDualCast()
 37819,0x140632270,0x14063b140,4,"void Actor::SetSelectedSpell(RE::MagicSystem::CastingSource castingSource, MagicItem* selectedSpell)"
@@ -4234,6 +4261,7 @@ id,sse,vr,status,name
 37828,0x140632d10,0x14063bbe0,3,bool Actor::HasSpell(SpellItem* a_spell)
 37829,0x140632d50,0x14063bc20,4,bool Actor::HasShout(TESShout* a_shout)
 37830,0x140632D70,0x14063BC40,3,Character::SetHandCastingArt
+37831,0x140632e50,0x14063bd20,3,void Character::UpdateElapsedTime(float a_delta)
 37832,0x140633090,0x14063bf60,4,RE::MagicTarget::Func1_140633090
 37842,0x1406339b0,0x14063c880,3,Actor::PerformDefaultActionOrReapplyFollow
 37843,0x140633ae0,0x14063c9b0,3,Actor::ReapplyCommanderFollow
@@ -4242,6 +4270,7 @@ id,sse,vr,status,name
 37850,0x140634110,0x14063cfe0,2,"bool Character::CastShoutWord(TESShout* a_shout, std::uint32_t a_wordIndex, TESObjectREFR* a_target)"
 37854,0x1406345f0,0x14063d4c0,4,float Actor::GetVoiceRecoveryTime()
 37858,0x140634680,0x14063d550,4,bool Actor::IsCurrentShout(SpellItem* a_spell)
+37859,0x140634710,0x14063d5e0,3,void Actor::StopCurrentVoice()
 37861,0x140634830,0x14063d700,1,RE::Actor::GetSoulLevelValue
 37862,0x1406348a0,0x14063d770,3,SOUL_LEVEL Actor::GetSoulSize()
 37863,0x140634900,0x14063d7d0,3,RE::Actor::TrapSoul
@@ -4300,6 +4329,7 @@ id,sse,vr,status,name
 38109,0x140640250,0x140649560,3,void Job_Combat_and_magic()
 38112,0x1406403d0,0x1406496e0,2,void Job_Ragdoll_post_physics()
 38118,0x140640600,0x140649910,2,PapyrusTweaks::Job_VM_Update
+38119,0x1406406d0,0x140649a00,3,void SwapAndRunSkyrimVMTaskJobs()
 38123,0x140640820,0x140649b50,2,void Job_Path_update()
 38136,0x140640db0,0x14064a0e0,3,void Job_Post_process()
 38141,0x140640f80,0x14064a2b0,4,void Job_Update_grass_140640F80 (void)
@@ -4418,6 +4448,9 @@ id,sse,vr,status,name
 38510,0x14065a600,0x140663940,2,int AIProcess::GetReplacedItemType(std::uint32_t a_hand)
 38511,0x14065a630,0x140663970,2,"void AIProcess::SetReplacedItemType(std::uint32_t a_hand, std::uint16_t a_type)"
 38512,0x14065a670,0x1406639b0,2,void AIProcess::ClearReplacedItemTypes()
+38514,0x14065a6f0,0x140663a30,3,void AIProcess::StopVoice(bool a_clear)
+38515,0x14065a7a0,0x140663ae0,3,VOICE_STATE AIProcess::GetVoiceState()
+38516,0x14065a7c0,0x140663b00,3,void AIProcess::SetVoiceState(VOICE_STATE a_state)
 38520,0x14065a840,0x140663b80,2,float AIProcess::GetVoiceTimeElapsed()
 38521,0x14065a860,0x140663ba0,2,void AIProcess::SetVoiceTimeElapsed(float a_value)
 38529,0x14065aa20,0x140663d60,3,AIProcess::RequestFollowPathing
@@ -4569,6 +4602,7 @@ id,sse,vr,status,name
 38946,0x1406819a0,0x14068ae10,2,bool AIProcess::GetPreventCombat()
 38947,0x1406819c0,0x14068ae30,2,void AIProcess::SetPreventCombat(bool a_value)
 38949,0x140681a20,0x14068ae90,2,void AIProcess::SetBleedoutRate(float a_rate)
+38950,0x140681a40,0x14068aeb0,3,float AIProcess::GetBleedoutParam2B0()
 38951,0x140681a60,0x14068aed0,2,void AIProcess::SetBleedoutParam2B0(float a_value)
 38953,0x140681aa0,0x14068af10,2,void AIProcess::SetBleedoutParam2B8(float a_value)
 38954,0x140681ac0,0x14068af30,2,void AIProcess::SetBleedoutAttacker(std::uint32_t* a_handle)
@@ -4635,6 +4669,10 @@ id,sse,vr,status,name
 39343,0x14069a9d0,0x1406bae40,3,void Actor::StartSleeping(int32_t a_hours)
 39344,0x14069ab10,0x1406baf80,3,void PlayerCharacter::StartWaiting(int32_t a_hours)
 39346,0x14069abf0,0x1406bb060,2,PlayerCharacter::
+39351,0x14069b040,0x1406bb450,3,bool Actor::IsOverlapping3D(NiAVObject* a_object)
+39352,0x14069b380,0x1406bb790,3,void HideTrackedRefs3D()
+39353,0x14069b3f0,0x1406bb800,3,void Actor::HideRefIfOverlapping(TESObjectREFR* a_ref)
+39355,0x14069b660,0x1406bba80,3,void Actor::RestoreHiddenRefsIfClear()
 39362,0x14069be10,0x1406bc230,3,"void Actor::GetCarryWeightInfo(float* a_outInventoryWeight, float* a_outCarryWeight)"
 39365,0x14069c2a0,0x1406bc6c0,3,"bool PlayerCharacter::CenterOnCell_Impl(const char* a_cellName, RE::TESObjectCELL* a_cell)"
 39366,0x14069c540,0x1406bc970,3,char PlayerCharacter::UpdateCellTransition()
@@ -4642,6 +4680,8 @@ id,sse,vr,status,name
 39372,0x14069d6e0,0x1406bde50,2,RE::Actor::CanFastTravel
 39373,0x14069d9a0,0x1406be070,3,void PlayerCharacter::ExecuteCellTransition()
 39375,0x14069e580,0x1406BEC10,3,"PlayerCharacter::Update(PlayerCharacter *a1, float* a2, float a3)"
+39377,0x14069f3e0,0x1406bfb20,3,void PlayerCharacter::UpdateCameraAndAudioListener()
+39378,0x14069f520,0x1406bfd00,3,"void PlayerCharacter::UpdateInFreeCamera(float a_delta, bool a_freezeTime)"
 39382,0x14069f910,0x1406c00f0,3,Actor::DropObject
 39384,0x14069fe60,0x1406c0640,3,"void PlayerCharacter::AddPlayerAddItemEvent(TESObject* a_object, TESForm* a_owner, TESObjectREFR* a_container, AQUIRE_TYPE a_type)"
 39391,0x1406a0870,0x1406c11a0,3,void PlayerCharacter::SetParentCell(TESObjectCELL* a_cell)
@@ -4688,6 +4728,7 @@ id,sse,vr,status,name
 39584,0x1406b3a50,0x1406d6dc0,3,RE::PlayerCharacter::IsAllowedToTakeItemWithValue
 39612,0x1406b52a0,0x1406d8580,3,"TintMask* PlayerCharacter::GetTintMask(std::int32_t a_type, std::int32_t a_index)"
 39614,0x1406b5450,0x1406d8730,3,RE::PlayerCharacter::GetNumTints
+39618,0x1406b5780,0x1406d8a60,3,void PlayerCharacter::UpdateActiveEffectsWhilePaused()
 39623,0x1406b5870,0x1406d8b50,3,void PlayerCharacter::ClearCurrentPrisonFaction()
 39630,0x1406b5dc0,0x1406d90e0,3,bool TESObjectREFR::IsInMountBlockedWorldspace()
 39637,0x1406b6090,0x1406d93b0,2,NiPoint2 PlayerCharacter::GetGridUpdatePosition()
@@ -4704,6 +4745,7 @@ id,sse,vr,status,name
 40060,0x1406c8120,0x1406ee740,3,BSTEventSource<ShoutAttack::Event>* ShoutAttack::GetEventSource()
 40230,0x1406ce720,0x1406f5bf0,3,"void Actor::ProcessVATSAttack(MagicCaster* a_caster, bool a_hasTargetAnim, TESObjectREFR* a_target, bool a_leftHand)"
 40232,0x1406cf690,0x1406f6020,2,DrawSheatheWeaponPC
+40235,0x1406cf960,0x1406f6340,3,void PlayerCharacter::UpdateCombatState(float a_delta)
 40281,0x1406d3480,0x1406fa320,2,"void ProcessLists::AddActorHandle(ActorHandle* a_handle, std::int32_t a_level)"
 40282,0x1406d3530,0x1406fa3d0,2,"void ProcessLists::RemoveActorHandle(ActorHandle* a_handle, std::int32_t a_level)"
 40287,0x1406d3ff0,0x1406fae90,3,void ProcessLists::Update()
@@ -4721,12 +4763,16 @@ id,sse,vr,status,name
 40327,0x1406d9380,0x140700220,4,float ProcessLists::GetSystemTimeClock()
 40330,0x1406d9490,0x140700330,3,"void ProcessLists::StopCombatAndAlarmOnActor(Actor* a_actor, bool a_notAlarm)"
 40354,0x1406db820,0x1407026c0,3,"void ProcessLists::UpdateHighActors(float, bool, JobList*)"
+40356,0x1406dbac0,0x140702960,3,"void InitializeQueuedHighActor(ActorHandle& a_actor, float a_delta, bool a_skipUpdate)"
+40358,0x1406dc0f0,0x140702f90,3,void ProcessLists::UpdatePlayerAnimation()
+40359,0x1406dc160,0x140703000,3,void ProcessLists::UpdateHighActorsElapsedTime()
 40376,0x1406dd530,0x1407043e0,2,"void ProcessLists::UpdateGlobalTempEffects(float a_delta, void* a_unk1, void* a_unk2)"
 40377,0x1406dd670,0x140704520,2,"void ProcessLists::UpdateInterfaceEffects(float a_delta, void* a_unk1, void* a_unk2)"
 40388,0x1406de1a0,0x140705050,4,bool ProcessLists::AreHostileActorsNear(BSScrapArray<ActorHandle>* a_arrayOut)
 40394,0x1406de9a0,0x140705850,4,"std::int16_t ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* a_actor, std::uint32_t& a_LOSCount)"
 40396,0x1406dec50,0x140705b00,3,void ProcessLists::ClearCachedFactionFightReactions()
 40398,0x1406dedb0,0x140705c60,2,"static void BGSOpenCloseForm::NotifyActorsOfOpenedDoor(ProcessLists* a_processLists, TESObjectREFR* a_door)"
+40434,0x1406e1740,0x140708560,3,void InsertNearbyActorSortedByDistance(Actor* a_actor)
 40456,0x1406e3020,0x140709e50,4,"void PlayerCharacter::AddPlayerAddItemEvent(TESObject* a_object, TESForm* a_owner, TESObjectREFR* a_container, AQUIRE_TYPE a_type) src\RE\P/PlayerCharacter.cpp:32"
 40459,0x1406e33e0,0x14070a210,3,"void* BeginLowActorUpdate(void*, float, float, std::uint8_t, float, std::uint32_t)"
 40467,0x1406e38b0,0x14070a6e0,2,void BSTArray::DestructElement24()
@@ -4909,10 +4955,15 @@ id,sse,vr,status,name
 42836,0x140742ef0,0x14076daf0,3,"void HitData::PopulateFromPhysicalHit(Actor* a_src, Actor* a_target, float a_damage, bhkCharacterController::CollisionEvent& a_collisionEvent)"
 42842,0x140743510,0x14076e110,3,RE::HitData::sub_*
 42852,0x140744dd0,0x14076fd10,4,void MissileProjectile::UpdateImpl_140744DD0 (MissileProjectile * a_this)
+42854,0x140745640,0x140770580,3,void ArrowProjectile::BounceOffImpact()
+42855,0x140745ae0,0x140770a20,3,void ArrowProjectile::AttachImpaledProjectile()
 42856,0x140746d60,0x140771ca0,3,EnhancedInvisibility::MissileProjectile::sub_140746D60
+42857,0x140747520,0x140772650,3,void ArrowProjectile::UpdateCollisionFilter(NiAVObject* a_object)
 42860,0x140747600,0x140772730,2,void MissileProjectile::SaveGame(BGSSaveFormBuffer* a_buf)
 42861,0x140747650,0x140772780,2,void MissileProjectile::LoadGame(BGSLoadFormBuffer* a_buf)
 42863,0x1407476a0,0x1407727d0,2,void MissileProjectile::FinishLoadGame(BGSLoadFormBuffer* a_buf)
+42865,0x140747710,0x140772840,3,void ArrowProjectile::RestoreImpale()
+42882,0x1407480a0,0x1407731d0,3,"void MuzzleFlash::Update(float a_delta, Actor* a_actor)"
 42911,0x140749cc0,0x140774df0,2,void ProjectileManager::Update()
 42913,0x140749d50,0x140774e80,2,void ProjectileManager::UpdateImpl(void* a_updateData)
 42914,0x14074a3d0,0x140775650,2,void ProjectileManager::PruneFinishedProjectiles()
@@ -4932,6 +4983,7 @@ id,sse,vr,status,name
 42983,0x14074F650,0x14077A970,3,ProcessProjectileCollisions
 43009,0x1407516e0,0x14077CA00,3,Projectile::AutoAim
 43013,0x1407521f0,0x14077d510,4,ProjectileImpact
+43020,0x140752ed0,0x14077e1f0,3,"void Projectile::Update3DTransform(bool a_updateRotation, bool a_applyExtraRotation, NiAVObject* a_object)"
 43022,0x1407531c0,0x14077e4e0,2,papyrus_extender::events::game::weaponhit::projectile::target_0x38d
 43030,0x140754820,0x14077fbd0,3,po3tweaks::ProjectileRange::UpdateCombatThreat
 43035,0x140754dc0,0x140780150,3,void Projectile::QueueModelLoads()
@@ -10465,6 +10517,7 @@ id,sse,vr,status,name
 76027,0x140da7580,0x140dfc500,3,bool bhkWorld::PickObject(bhkPickData& a_pickData)
 76030,0x140da7af0,0x140dfca70,2,"bool bhkWorldM::InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root)"
 76033,0x140da81e0,0x140dfd160,3,RE::NiAVObject::SetMotionType
+76042,0x140da8780,0x140dfd700,3,"bool NiAVObject::SetCollisionEnabled(bool a_enable, bool a_recursive, bool a_ignoreBSXFlags)"
 76071,0x140da94e0,0x140dfe460,2,void bhkWorld::BeginDeferral()
 76072,0x140da94f0,0x140dfe470,2,void bhkWorld::EndDeferral(bool a_flag)
 76073,0x140da9570,0x140dfe4f0,2,bhkWorld::ProcessPendingAdds
@@ -11337,10 +11390,12 @@ id,sse,vr,status,name
 89391,0x1410fe270,0x14115afb0,3,void ObstacleBuildQueue::ctor()
 89392,0x1410fe2d0,0x14115b010,3,void ObstacleBuildQueue::dtor()
 89395,0x1410fe4c0,0x14115b200,3,void ObstacleBuildQueue::Process()
+89403,0x1410feb10,0x14115b850,3,MovementControllerAI* MovementControllerAI::ctor(std::uint32_t a_formID)
 89413,0x1410ff250,0x14115c160,2,bool MovementControllerNPC::AddAgentsAndArbiters(void* a_set)
 89414,0x1410ffc70,0x14115cb80,3,bool MovementControllerNPC::ApplyAgentConfig(MovementAgentConfig* a_config)
 89417,0x141100be0,0x14115db00,2,"bool MovementControllerNPC::GetDirectControlAgent(void* a_arg1, void* a_arg2)"
 89458,0x1411027d0,0x14115f6f0,2,"static std::int32_t MovementControllerAI::AttachAgent(void* a_context, MovementAgent** a_agent)"
+89474,0x141102d10,0x14115fc30,3,MovementControllerNullDataTracker* MovementControllerNullDataTracker::GetSingleton()
 89507,0x141103b40,0x141160a60,2,"MovementMessageWarpToLocation* MovementMessageWarpToLocation::ctor(const BSPathingLocation& a_location, const NiPoint3& a_position)"
 89559,0x141104ae0,0x141161a00,3,void MovementPlayIdleData::dtor()
 89560,0x141104af0,0x141161a10,3,MovementPlayIdleData* MovementPlayIdleData::CopyFrom(MovementPlayIdleData* a_other)
