@@ -1,3 +1,10 @@
+# [0.326.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.325.0...v0.326.0) (2026-12-26)
+
+
+### Features
+
+* add shadow light and extra data ids ([#423](https://github.com/alandtse/skyrim_vr_address_library/issues/423)) ([52650ab](https://github.com/alandtse/skyrim_vr_address_library/commit/52650ab1afd93945371c693658ef57bdeca04875))
+
 # [0.325.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.324.0...v0.325.0) (2026-12-26)
 
 
