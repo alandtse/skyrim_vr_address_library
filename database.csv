@@ -3939,6 +3939,7 @@ id,sse,vr,status,name
 36190,0x1405cce70,0x1405d5470,3,Character::UpdateWarHorseMode
 36195,0x1405CDBF0,0x1405D61F0,2,"Actor* Actor::ctor(Actor *a1, uint8 a2)"
 36196,0x1405cdda0,0x1405d63a0,4,Actor::~Actor
+36197,0x1405cdf80,0x1405d6580,3,void Actor::Predestroy()
 36198,0x1405ce240,0x1405d6840,4,po3tweaks::Spell::ReapplyOnDeath::Load3d
 36199,0x1405ce530,0x1405d6b30,3,"void Actor::Set3D(NiAVObject* a_object, bool a_queue3DTasks)"
 36215,0x1405cf780,0x1405d7d60,2,void Actor::UpdateLightingProperty(NiAVObject* a_object)
@@ -4072,6 +4073,10 @@ id,sse,vr,status,name
 36763,0x1405fe7d0,0x140606fe0,2,bool Actor::IsTakeOffPathRequestActive()
 36775,0x1405ff4b0,0x140607cc0,3,void Actor::InitItemImpl()
 36776,0x1405ff590,0x140607da0,2,BSTSmartPointer<MovementControllerNPC>* Actor::GetMovementControllerNPC()
+36777,0x1405ff5a0,0x140607db0,3,void Actor::CreateMovementController()
+36778,0x1405ff6f0,0x140607f00,3,void Actor::ReleaseMovementController()
+36779,0x1405ff730,0x140607f40,3,void Actor::InitAnimationDrivenMovement()
+36780,0x1405ff740,0x140607f50,3,void Actor::InitMotionDrivenMovement()
 36784,0x1405ff9a0,0x1406081b0,2,"void Character::PathToPathingLocation(BSPathingLocation* a_location, float a_distance, void* a_avoid)"
 36785,0x1405ffa90,0x1406082a0,2,bool Character::SetPathingGoalWithAvoidNode(void* a_request)
 36786,0x1405ffb90,0x1406083a0,2,"bool Character::PathToLocation(NiPoint3* a_point, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_distance, void* a_avoid)"
@@ -4139,6 +4144,7 @@ id,sse,vr,status,name
 37020,0x14060f240,0x140617e50,2,SendAnimation
 37026,0x14060f3a0,0x140617fb0,2,void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData& a_data)
 37030,0x14060f6d0,0x1406182e0,2,"bool Actor::PopulateGraphProjectsToLoad(NiNode* a_root, BSScrapArray<BSStaticStringT<260>>& a_projects)"
+37037,0x14060ff50,0x140618b60,3,void Actor::UpdateMovementController(bool a_animationDriven)
 37073,0x1406114d0,0x14061a0e0,3,void BSAnimationGraphManager::BSAnimationGraphManager_RemoveNonRagdollRigidBodiesFromWorld(bool* a_a1)
 37074,0x1406115d0,0x14061a1e0,3,void BSAnimationGraphManager::BSAnimationGraphManager_RemoveRagdollFromWorld(bool* a_a1)
 37075,0x1406116d0,0x14061a2e0,3,void BSAnimationGraphManager::BSAnimationGraphManager_DisableOrEnableSyncOnUpdate(bool* a_a1)
@@ -4291,9 +4297,11 @@ id,sse,vr,status,name
 38083,0x14063fa30,0x140648ac0,2,void RestoreThreadMaskBit(bool* a_prev)
 38085,0x14063fa50,0x140648ae0,3,void RenderFrame()
 38090,0x14063fd50,0x140649060,3,void Job_TES_animation()
+38109,0x140640250,0x140649560,3,void Job_Combat_and_magic()
 38112,0x1406403d0,0x1406496e0,2,void Job_Ragdoll_post_physics()
 38118,0x140640600,0x140649910,2,PapyrusTweaks::Job_VM_Update
 38123,0x140640820,0x140649b50,2,void Job_Path_update()
+38136,0x140640db0,0x14064a0e0,3,void Job_Post_process()
 38141,0x140640f80,0x14064a2b0,4,void Job_Update_grass_140640F80 (void)
 38150,0x140641460,0x14064a7b0,3,AIProcess::UpdatePackage
 38153,0x1406429d0,0x14064bd20,3,AIProcess::RunPackageProcedureTree
@@ -4760,6 +4768,9 @@ id,sse,vr,status,name
 40605,0x1406e9930,0x140710820,2,"bool ActorMover::GetClosestPathPoint(NiPoint3* a_pos, void* a_out)"
 40606,0x1406e9a30,0x140710920,2,"bool ActorMover::GetPathingDoor(std::uint32_t* a_outDoorHandle, BSPathingLocation* a_outLocation)"
 40612,0x1406e9fc0,0x140710eb0,2,"void Character::InitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)"
+40680,0x1406ecca0,0x140713b90,3,MovementControllerNPC* MovementControllerNPC::ctor(std::uint32_t a_formID)
+40690,0x1406edf30,0x140714e20,3,void MovementControllerNPC::PrepareAnimationDrivenAgents()
+40691,0x1406edfa0,0x140714e90,3,void MovementControllerNPC::PrepareMotionDrivenAgents()
 40708,0x1406ef720,0x140716610,3,bool MovementControllerNPC::RemoveMessagesByType(std::int32_t a_messageType)
 40723,0x1406f0050,0x140716f40,3,void MovementControllerNPC::SetKeepingOffset(bool a_keeping)
 40741,0x1406f0660,0x140717550,3,void MovementControllerNPC::ApplyMovementMode(std::int32_t a_mode)
