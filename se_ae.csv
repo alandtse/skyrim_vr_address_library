@@ -5911,6 +5911,8 @@ sseid,aeid,confidence,name
 33365,34146,1,
 33371,34152,3,void ActorMagicCaster::DetachCastingArt(bool a_clear)
 33373,34154,1,void ActorMagicCaster::CreateWeaponEnchantmentController()
+33370,34151,3,
+33373,34154,1,ActorMagicCaster::sub_*
 33377,34158,1,ActorMagicCaster::Func18_140543540
 33379,34160,1,ActorMagicCaster::Func19_140543620
 33380,34161,1,ActorMagicCaster::sub_140543630
@@ -6471,6 +6473,7 @@ sseid,aeid,confidence,name
 35554,36553,3,Main::InitGame
 35555,36554,1,
 35560,36559,3,RE::Main::Draw
+35565,36564,3,void Main::OnIdle()
 35566,36565,2,
 35569,36571,2,
 35570,36573,2,
@@ -6509,6 +6512,7 @@ sseid,aeid,confidence,name
 35991,36966,1,
 36010,36985,1,
 36174,37147,2,
+36197,37176,3,void Actor::Predestroy()
 36199,37178,3,"void Actor::Set3D(NiAVObject* a_object, bool a_queue3DTasks)"
 36215,37195,1,
 36218,37198,1,
@@ -6591,6 +6595,10 @@ sseid,aeid,confidence,name
 36763,37779,1,
 36775,37791,3,RE::Actor::InitItemImpl
 36776,37792,2,
+36777,37793,3,void Actor::CreateMovementController()
+36778,37794,3,void Actor::ReleaseMovementController()
+36779,37795,3,void Actor::InitAnimationDrivenMovement()
+36780,37796,3,void Actor::InitMotionDrivenMovement()
 36784,37800,1,
 36785,37801,1,
 36786,37802,1,
@@ -6680,6 +6688,7 @@ sseid,aeid,confidence,name
 37019,38047,1,
 37026,38054,1,
 37030,38058,1,
+37037,38065,3,void Actor::UpdateMovementController(bool a_animationDriven)
 37038,38066,1,TESBoundObject::SendActorItemEquippedEvent_*
 37039,38067,1,
 37040,38068,1,
@@ -6964,6 +6973,7 @@ sseid,aeid,confidence,name
 38126,39082,1,Job_Script_clear_*
 38127,39083,1,Job_Sleep_manager_*
 38128,39084,1,Job_IO_*
+38136,39092,3,void Job_Post_process()
 38144,39101,1,Job_ClonePools_Update_*
 38146,39104,1,
 38148,39106,1,TESObjectREFR::sub_*
@@ -7556,6 +7566,9 @@ sseid,aeid,confidence,name
 40605,41634,2,
 40606,41635,1,
 40612,41642,1,
+40680,41691,3,MovementControllerNPC* MovementControllerNPC::ctor(std::uint32_t a_formID)
+40690,41701,3,void MovementControllerNPC::PrepareAnimationDrivenAgents()
+40691,41702,3,void MovementControllerNPC::PrepareMotionDrivenAgents()
 40708,41719,1,
 40723,41734,1,
 40741,41752,1,
@@ -12207,6 +12220,7 @@ sseid,aeid,confidence,name
 69309,70682,1,
 69310,70683,1,
 69311,70684,1,
+69315,70689,3,"float NiFastATan2(float a_y, float a_x)"
 69321,70703,3,
 69322,70704,3,
 69331,70713,1,
