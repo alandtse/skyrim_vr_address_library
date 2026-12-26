@@ -1,3 +1,12 @@
+# [0.327.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.326.0...v0.327.0) (2026-12-26)
+
+
+### Features
+
+* add frontier walk function ids ([#425](https://github.com/alandtse/skyrim_vr_address_library/issues/425)) ([1734c9f](https://github.com/alandtse/skyrim_vr_address_library/commit/1734c9f9378701cc7a23c73542c7455a8bcd8ab7))
+* add movement controller function ids ([#424](https://github.com/alandtse/skyrim_vr_address_library/issues/424)) ([8139ade](https://github.com/alandtse/skyrim_vr_address_library/commit/8139ade3a35eb9dde860809c8f7f6920607f1b05))
+* add terrain texture function ids ([#426](https://github.com/alandtse/skyrim_vr_address_library/issues/426)) ([3591a95](https://github.com/alandtse/skyrim_vr_address_library/commit/3591a95be2dc2dbe7ed03a4b15465665044ef144))
+
 # [0.326.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.325.0...v0.326.0) (2026-12-26)
 
 
