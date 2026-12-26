@@ -2536,6 +2536,7 @@ sseid,aeid,confidence,name
 14800,14979,1,
 14808,14987,1,
 14809,14988,3,RE::TESForm::GetWeight
+14860,15029,3,bool RefAttachTechniqueInput::AttachArt()
 15029,15203,1,
 15033,15207,2,
 15041,15215,2,
@@ -5903,7 +5904,7 @@ sseid,aeid,confidence,name
 33360,34141,1,
 33363,34144,1,ActorMagicCaster::Func9_*
 33365,34146,1,
-33373,34154,1,ActorMagicCaster::sub_*
+33373,34154,1,void ActorMagicCaster::CreateWeaponEnchantmentController()
 33377,34158,1,ActorMagicCaster::Func18_140543540
 33379,34160,1,ActorMagicCaster::Func19_140543620
 33380,34161,1,ActorMagicCaster::sub_140543630
@@ -6306,6 +6307,7 @@ sseid,aeid,confidence,name
 34630,35550,1,
 34645,35567,2,void BGSSaveLoadGame::InitAndFinishLoadForms(bool a_flushIO)
 34647,35569,2,"bool BGSSaveLoadGame::QueueReferenceLoad(TESObjectREFR* a_ref, BGSLoadGameBuffer* a_buffer)"
+34652,35574,3,BGSSaveLoadGame::SyncCharacterFromSaveFile
 34655,35577,1,
 34657,35579,1,
 34670,35593,1,
@@ -6461,6 +6463,7 @@ sseid,aeid,confidence,name
 35572,36575,2,
 35578,36581,2,
 35581,36587,2,
+35582,36588,3,void DrainDeferredFormsAndTaskPool()
 35583,36589,3,
 35585,36591,3,RunTestCameraPathCapture
 35593,36601,3,RE::Main::ReloadFormData
@@ -6734,9 +6737,9 @@ sseid,aeid,confidence,name
 37500,38447,1,BSResponse_gs_T1_T2_T3_T4_ge_::sub_140620070
 37507,38449,1,
 37508,38450,1,Character::sub_*
-37509,38451,1,Actor::sub_*
-37510,38452,3,RE::Actor::sub_140620690
-37511,38453,1,Actor::sub_*
+37509,38451,1,void Actor::UpdateHealthRegen(float a_delta)
+37510,38452,3,void Actor::UpdateStaminaRegen(float a_delta)
+37511,38453,1,void Actor::UpdateMagickaRegen(float a_delta)
 37513,38455,3,RE::Actor::RestoreActorValue_140620900
 37517,38462,1,
 37520,38465,1,ActorValueOwner::SetBaseActorValue_*
@@ -6854,6 +6857,7 @@ sseid,aeid,confidence,name
 37828,38782,3,RE::Actor::HasSpell
 37829,38783,1,
 37830,38784,3,
+37831,38785,3,Character::UpdateByElapsedDays
 37832,38786,3,RE::MagicTarget::Func1_140633090
 37833,38787,1,Character::sub_*
 37838,38792,1,Actor::SetMaximumWardPower_*
@@ -7481,6 +7485,7 @@ sseid,aeid,confidence,name
 40327,41337,1,
 40330,41340,3,RE::ProcessLists::StopCombatAndAlarmOnActor
 40354,41367,3,ProcessLists::UpdateHighActors
+40359,41372,3,ProcessLists::UpdateHighActorsByElapsedDays
 40376,41390,2,
 40377,41391,2,
 40388,41402,1,
@@ -13720,6 +13725,7 @@ sseid,aeid,confidence,name
 76018,77851,1,
 76030,77863,1,
 76033,77866,1,
+76042,77875,3,"bool BSFadeNode::SetCollisionEnabled(NiAVObject* a_object, bool a_enable, std::uint8_t a_unused, bool a_ignoreBSXFlags)"
 76071,77905,2,
 76072,77906,2,
 76073,77907,1,
@@ -14807,6 +14813,7 @@ sseid,aeid,confidence,name
 89391,91859,3,RE::ObstacleBuildQueue::ctor
 89392,91860,3,RE::ObstacleBuildQueue::dtor
 89395,91863,3,RE::ObstacleBuildQueue::Process
+89403,91873,3,MovementControllerAI* MovementControllerAI::ctor(std::uint32_t a_formID)
 89413,91884,2,
 89414,91885,1,
 89421,91892,1,IMovementInterface::sub_*
