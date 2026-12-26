@@ -5903,6 +5903,7 @@ sseid,aeid,confidence,name
 33360,34141,1,
 33363,34144,1,ActorMagicCaster::Func9_*
 33365,34146,1,
+33370,34151,3,
 33373,34154,1,ActorMagicCaster::sub_*
 33377,34158,1,ActorMagicCaster::Func18_140543540
 33379,34160,1,ActorMagicCaster::Func19_140543620
@@ -6454,6 +6455,7 @@ sseid,aeid,confidence,name
 35554,36553,3,Main::InitGame
 35555,36554,1,
 35560,36559,3,RE::Main::Draw
+35565,36564,3,void Main::OnIdle()
 35566,36565,2,
 35569,36571,2,
 35570,36573,2,
@@ -6491,6 +6493,7 @@ sseid,aeid,confidence,name
 35991,36966,1,
 36010,36985,1,
 36174,37147,2,
+36197,37176,3,void Actor::Predestroy()
 36199,37178,3,"void Actor::Set3D(NiAVObject* a_object, bool a_queue3DTasks)"
 36215,37195,1,
 36218,37198,1,
@@ -6944,6 +6947,7 @@ sseid,aeid,confidence,name
 38126,39082,1,Job_Script_clear_*
 38127,39083,1,Job_Sleep_manager_*
 38128,39084,1,Job_IO_*
+38136,39092,3,void Job_Post_process()
 38144,39101,1,Job_ClonePools_Update_*
 38146,39104,1,
 38148,39106,1,TESObjectREFR::sub_*
@@ -12171,6 +12175,7 @@ sseid,aeid,confidence,name
 69309,70682,1,
 69310,70683,1,
 69311,70684,1,
+69315,70689,3,"float NiFastATan2(float a_y, float a_x)"
 69321,70703,3,
 69322,70704,3,
 69331,70713,1,

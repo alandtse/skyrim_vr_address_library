@@ -3939,6 +3939,7 @@ id,sse,vr,status,name
 36190,0x1405cce70,0x1405d5470,3,Character::UpdateWarHorseMode
 36195,0x1405CDBF0,0x1405D61F0,2,"Actor* Actor::ctor(Actor *a1, uint8 a2)"
 36196,0x1405cdda0,0x1405d63a0,4,Actor::~Actor
+36197,0x1405cdf80,0x1405d6580,3,void Actor::Predestroy()
 36198,0x1405ce240,0x1405d6840,4,po3tweaks::Spell::ReapplyOnDeath::Load3d
 36199,0x1405ce530,0x1405d6b30,3,"void Actor::Set3D(NiAVObject* a_object, bool a_queue3DTasks)"
 36215,0x1405cf780,0x1405d7d60,2,void Actor::UpdateLightingProperty(NiAVObject* a_object)
@@ -4296,9 +4297,11 @@ id,sse,vr,status,name
 38083,0x14063fa30,0x140648ac0,2,void RestoreThreadMaskBit(bool* a_prev)
 38085,0x14063fa50,0x140648ae0,3,void RenderFrame()
 38090,0x14063fd50,0x140649060,3,void Job_TES_animation()
+38109,0x140640250,0x140649560,3,void Job_Combat_and_magic()
 38112,0x1406403d0,0x1406496e0,2,void Job_Ragdoll_post_physics()
 38118,0x140640600,0x140649910,2,PapyrusTweaks::Job_VM_Update
 38123,0x140640820,0x140649b50,2,void Job_Path_update()
+38136,0x140640db0,0x14064a0e0,3,void Job_Post_process()
 38141,0x140640f80,0x14064a2b0,4,void Job_Update_grass_140640F80 (void)
 38150,0x140641460,0x14064a7b0,3,AIProcess::UpdatePackage
 38153,0x1406429d0,0x14064bd20,3,AIProcess::RunPackageProcedureTree
