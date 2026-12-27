@@ -433,6 +433,8 @@ id,sse,vr,status,name
 14220,0x14018adc0,0x14019aaf0,2,void BGSPickupPutdownSounds::CopyComponent(BaseFormComponent* a_rhs)
 14221,0x14018ae10,0x14019ab40,2,void BGSPickupPutdownSounds::InitComponent(TESForm* a_owner)
 14228,0x14018af90,0x14019acc0,2,void BGSSkinForm::CopyComponent(BaseFormComponent* a_rhs)
+14240,0x14018b810,0x14019b540,3,"void CollectFactionsWithChanges(BSTSmallArray<TESFaction*, 128>* a_out, BSTArray<FACTION_RANK>* a_factions, BSTArray<FACTION_RANK>* a_changes)"
+14241,0x14018b980,0x14019b6b0,3,"void CollectFactions(BSTSmallArray<TESFaction*, 128>* a_out, BSTArray<FACTION_RANK>* a_factions)"
 14245,0x14018bbd0,0x14019b900,2,void TESActorBaseData::ClearDataComponent()
 14246,0x14018bc00,0x14019b930,2,void TESActorBaseData::CopyComponent(BaseFormComponent* a_rhs)
 14254,0x14018c080,0x14019bdb0,4,bool TESActorBaseData::HasLeveledTemplate()
@@ -440,6 +442,10 @@ id,sse,vr,status,name
 14261,0x14018c680,0x14019c3b0,4,"void TESActorBaseData::SetActorBaseFlag(ACTOR_BASE_DATA::Flag a_flag, bool a_set, bool a_notify)"
 14262,0x14018c750,0x14019c480,4,std::uint16_t TESActorBaseData::GetLevel()
 14272,0x14018cb00,0x14019c830,4,"void TESActorBaseData::SetFactionRank(TESFaction* a_faction, std::int8_t a_rank)"
+14280,0x14018d120,0x14019ce50,3,"void TESActorBaseData::MarkFactionsAgainstPlayer(TESActorBaseData* this, std::uint32_t a_type)"
+14284,0x14018d430,0x14019d160,3,void TESFaction::SetFactionAttackCallback(TESFaction* this)
+14285,0x14018d450,0x14019d180,3,void TESFaction::SetFactionMurderCallback(TESFaction* this)
+14286,0x14018d470,0x14019d1a0,3,void TESFaction::SetPlayerEnemyCallback(TESFaction* this)
 14315,0x14018dc20,0x14019d950,2,void TESAIForm::ClearDataComponent()
 14316,0x14018dc30,0x14019d960,2,void TESAIForm::CopyComponent(BaseFormComponent* a_rhs)
 14341,0x14018e4b0,0x14019e1e0,2,void TESAttackDamageForm::CopyComponent(BaseFormComponent* a_rhs)
@@ -1711,11 +1717,16 @@ id,sse,vr,status,name
 23995,0x1403545f0,0x140363eb0,2,void TESFaction::ClearData()
 23996,0x140354670,0x140363f30,2,bool TESFaction::Load(TESFile* a_mod)
 23997,0x140354de0,0x1403646a0,2,void TESFaction::InitItemImpl()
+24003,0x140355500,0x140364dc0,3,"void TESFaction::SetPlayerEnemyFlag(TESFaction* this, bool a_enemy)"
+24004,0x1403555b0,0x140364e70,3,"bool TESFaction::IgnoresCrimeType(TESFaction* this, std::int32_t a_crimeType)"
+24006,0x140355690,0x140364f50,3,"void TESFaction::AddMinorCrime(TESFaction* this, std::int32_t a_amount)"
+24007,0x1403556d0,0x140364f90,3,"void TESFaction::AddMajorCrime(TESFaction* this, std::int32_t a_amount)"
 24012,0x140355940,0x140365200,3,"void TESFaction::SetFactionFightReaction(TESFaction* a_faction, FIGHT_REACTION a_fightReaction)"
 24013,0x140355980,0x140365240,2,void TESFaction::SaveGame(BGSSaveFormBuffer* a_buf)
 24014,0x140355a50,0x140365310,2,void TESFaction::LoadGame(BGSLoadFormBuffer* a_buf)
 24015,0x140355b00,0x1403653c0,2,void TESFaction::Revert(BGSLoadFormBuffer* a_buf)
 24022,0x140355fa0,0x140365860,2,void TESDataHandler::InitFactionReactions()
+24023,0x140356030,0x1403658f0,3,"void TESFaction::SetFactionFlag(TESFaction* this, FACTION_DATA::Flag a_flag, bool a_set)"
 24027,0x140356480,0x140365d40,2,std::int32_t TESFaction::InitReactions()
 24045,0x140356dc0,0x140366680,2,"const char* ConcreteFormFactory<TESFaction,11>::GetFormName()"
 24048,0x140356e40,0x140366700,2,"const char* ConcreteObjectFormFactory<TESFaction,11,53,5>::GetObjectName()"
@@ -4076,8 +4087,11 @@ id,sse,vr,status,name
 36642,0x1405f4150,0x1405fc880,4,"void ReadFromSaveGame_1405F4150 (Actor * a_this, undefined8 param_2)"
 36643,0x1405f4b40,0x1405fd270,2,void Actor::InitLoadGame(BGSLoadFormBuffer* a_buf)
 36645,0x1405f5cd0,0x1405fe440,2,void Actor::Revert(BGSLoadFormBuffer* a_buf)
+36654,0x1405f6cd0,0x1405ff440,3,std::int32_t Actor::GetMinorCrimeTotal(Actor* this)
+36655,0x1405f6df0,0x1405ff560,3,std::int32_t Actor::GetMajorCrimeTotal(Actor* this)
 36658,0x1405f7170,0x1405ff8e0,4,FIGHT_REACTION Actor::GetFactionReaction(Actor* a_other) src\RE\A/Actor.cpp:441
 36663,0x1405f77c0,0x1405FFF30,3,"Actor::GetAgression(Actor *a1, float a2)"
+36666,0x1405f7850,0x1405fffc0,3,"void Character::UpdateFactionOwnerFriends(Character* this, bool a_add, std::int32_t a_level)"
 36668,0x1405f7a20,0x140600190,4,"std::int32_t Actor::GetFactionRank(TESFaction* a_faction, bool a_isPlayer)"
 36669,0x1405f7ab0,0x140600220,4,Actor::SetFactionRank
 36678,0x1405f8430,0x140600ba0,3,"void Actor::AddToFaction(TESFaction* a_faction, std::int8_t a_rank)"
@@ -4739,6 +4753,8 @@ id,sse,vr,status,name
 39574,0x1406b3110,0x1406d6480,4,"void PlayerCharacter::SetEscaping(bool a_flag, bool a_escaped)"
 39577,0x1406b34e0,0x1406d6850,4,RE::PlayerCharacter::WeaponSwingCallBack_1406B34E0
 39578,0x1406b35c0,0x1406d6930,2,NiPoint3 PlayerCharacter::GetLookingAtLocation()
+39581,0x1406b3730,0x1406d6aa0,3,"void PlayerCharacter::AddFactionOwnerFriend(PlayerCharacter* this, TESFaction* a_faction, std::int32_t a_level)"
+39582,0x1406b3850,0x1406d6bc0,3,"void PlayerCharacter::RemoveFactionOwnerFriend(PlayerCharacter* this, TESFaction* a_faction, std::int32_t a_level)"
 39584,0x1406b3a50,0x1406d6dc0,3,RE::PlayerCharacter::IsAllowedToTakeItemWithValue
 39612,0x1406b52a0,0x1406d8580,3,"TintMask* PlayerCharacter::GetTintMask(std::int32_t a_type, std::int32_t a_index)"
 39614,0x1406b5450,0x1406d8730,3,RE::PlayerCharacter::GetNumTints

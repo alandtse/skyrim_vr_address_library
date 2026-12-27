@@ -2411,9 +2411,15 @@ sseid,aeid,confidence,name
 14220,14332,1,
 14221,14333,1,
 14228,14340,1,
+14240,14356,3,CollectFactionsWithChanges
+14241,14357,3,CollectFactions
 14254,14371,3,RE::TESActorBaseData::HasLeveledTemplate
 14261,14383,1,
 14262,14384,1,
+14280,14412,3,TESActorBaseData::MarkFactionsAgainstPlayer
+14284,14416,3,TESFaction::SetFactionAttackCallback
+14285,14417,3,TESFaction::SetFactionMurderCallback
+14286,14418,3,TESFaction::SetPlayerEnemyCallback
 14316,14447,1,
 14341,14481,1,
 14344,14484,1,
@@ -4288,9 +4294,11 @@ sseid,aeid,confidence,name
 23997,24494,1,
 24000,24502,1,
 24002,24504,1,TESFaction::sub_*
-24003,24505,1,TESFaction::sub_*
+24003,24505,1,TESFaction::SetPlayerEnemyFlag
+24004,24508,3,TESFaction::IgnoresCrimeType
 24005,24509,1,
-24006,24510,1,TESFaction::sub_*
+24006,24510,1,TESFaction::AddMinorCrime
+24007,24511,3,TESFaction::AddMajorCrime
 24008,24512,1,
 24010,24514,1,
 24011,24515,1,
@@ -4298,7 +4306,7 @@ sseid,aeid,confidence,name
 24013,24518,1,TESFaction::SaveGame_*
 24015,24520,1,
 24022,24527,1,
-24023,24528,1,
+24023,24528,1,TESFaction::SetFactionFlag
 24024,24529,1,TESFaction::sub_*
 24025,24530,1,
 24027,24537,1,TESFaction::sub_*
@@ -6582,7 +6590,10 @@ sseid,aeid,confidence,name
 36621,37629,1,
 36631,37639,3,RE::Actor::Decapitate
 36637,37645,3,bool Actor::HideLimbNode(uint32_t a_limb)
+36654,37662,3,Actor::GetMinorCrimeTotal
+36655,37663,3,Actor::GetMajorCrimeTotal
 36658,37666,1,
+36666,37674,3,Character::UpdateFactionOwnerFriends
 36668,37676,1,
 36678,37686,3,RE::Actor::AddToFaction
 36680,37688,1,
@@ -7512,6 +7523,8 @@ sseid,aeid,confidence,name
 39573,40659,3,PlayerCharacter::PayFine
 39574,40660,1,
 39578,40664,1,
+39581,40667,3,PlayerCharacter::AddFactionOwnerFriend
+39582,40668,3,PlayerCharacter::RemoveFactionOwnerFriend
 39612,40698,3,"TintMask* PlayerCharacter::GetTintMask(std::int32_t a_type, std::int32_t a_index)"
 39614,40700,1,
 39618,40704,3,void PlayerCharacter::UpdateActiveEffectsWhilePaused()
