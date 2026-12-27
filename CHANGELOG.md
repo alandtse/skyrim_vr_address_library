@@ -1,3 +1,15 @@
+# [0.328.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.327.0...v0.328.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* correct VR address of id 22790 ([#428](https://github.com/alandtse/skyrim_vr_address_library/issues/428)) ([232fb5c](https://github.com/alandtse/skyrim_vr_address_library/commit/232fb5c9bfc4db0ca087d361561d0e493b0271af))
+
+
+### Features
+
+* add faction function ids ([#427](https://github.com/alandtse/skyrim_vr_address_library/issues/427)) ([f209f22](https://github.com/alandtse/skyrim_vr_address_library/commit/f209f22748028d26ab91ce506c196a90fb506594))
+
 # [0.327.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.326.0...v0.327.0) (2026-12-26)
 
 
