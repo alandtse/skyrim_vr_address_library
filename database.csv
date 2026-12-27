@@ -6569,7 +6569,7 @@ id,sse,vr,status,name
 49876,0x14084b720,0x140876880,2,void PlayerCamera::ToggleFreeCameraMode(bool a_freezeTime)
 49899,0x14084c870,0x140876ff0,3,"bool PlayerCamera::CheckCameraCollision(NiPoint3& a_pos, bool a_fadeCharacter)"
 49908,0x14084d630,0x140877db0,3,RE::PlayerCamera::UpdateThirdPerson
-49947,0x14084ea70,0x14072c030,3,void PlayerCamera::PushCameraState(CameraState a_state)
+49947,0x14084ea70,0x14072c030,0,void PlayerCamera::PushCameraState(CameraState a_state)
 49958,0x14084f2b0,0x140879660,2,void ThirdPersonState::Begin()
 49959,0x14084f3f0,0x1408797a0,2,void ThirdPersonState::End()
 49960,0x14084f490,0x140879840,3,void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
@@ -10455,7 +10455,7 @@ id,sse,vr,status,name
 75398,0x140d661d0,0x140db09c0,2,NiObject* BSNiNode::CreateClone(NiCloningProcess& a_cloning)
 75438,0x140d68a70,0x140db51b0,3,void BSTableCurve::LoadBinary(NiStream* a_stream)
 75439,0x140d68b60,0x140db52a0,3,void BSTableCurve::SaveBinary(NiStream* a_stream)
-75445,0x140d68dd0,0x1405be850,3,"void Renderer::Init(RendererInitOSData* a_data, ApplicationWindowProperties* windowProps, WinAPI::HWND window)"
+75445,0x140d68dd0,0x140dba850,3,"void Renderer::Init(RendererInitOSData* a_data, ApplicationWindowProperties* windowProps, WinAPI::HWND window)"
 75447,0x140d69140,0x140dbabc0,4,void Renderer::Shutdown()
 75448,0x140d69590,0x140dbb010,4,"void Renderer::SetWindowPosition(std::uint32_t windowID, std::int32_t x, std::int32_t y)"
 75449,0x140d695b0,0x140dbb030,4,"void Renderer::ResizeWindow(std::uint32_t a_windowID, std::uint32_t a_width, std::uint32_t a_height, bool a_fullscreen, bool a_borderless)"
