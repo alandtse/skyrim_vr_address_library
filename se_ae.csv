@@ -2239,6 +2239,7 @@ sseid,aeid,confidence,name
 13593,13689,1,
 13594,13690,3,FDGE::Skyrim::LoadWorldData
 13597,13693,1,
+13613,13711,3,TESDataHandler::CreateInteriorCell
 13618,13716,1,
 13623,13721,3,TESDataHandler::UnloadCell
 13625,13723,3,RE::TESDataHandler::CreateReferenceAtLocation
@@ -2286,6 +2287,7 @@ sseid,aeid,confidence,name
 13742,13687,1,
 13743,13858,1,Projectile::LaunchData::Func0_*
 13749,13861,1,
+13752,19314,3,NavMeshArray::AddNavMesh
 13774,13872,1,
 13786,13875,1,BGSStoryManagerBranchNode::GetChild_*
 13787,13876,1,BGSStoryManagerTreeForm::GetChild_*
@@ -2464,6 +2466,7 @@ sseid,aeid,confidence,name
 14468,14624,1,
 14469,14625,1,
 14470,14626,1,
+14471,14627,3,TESForm::RemoveFromDataStructures
 14482,14639,1,
 14485,14642,1,
 14494,14652,1,
@@ -3312,20 +3315,30 @@ sseid,aeid,confidence,name
 18330,18746,1,TESObjectLAND::sub_*
 18331,18747,1,TESObjectLAND::sub_*
 18332,18748,1,TESObjectLAND::sub_*
-18333,18749,1,TESObjectLAND::sub_*
+18333,18749,3,TESObjectLAND::UnloadLoadedData
 18339,18755,1,TESObjectLAND::sub_*
 18340,18756,1,TESObjectLAND::sub_*
 18341,18757,1,TESObjectLAND::sub_140257770
 18345,18764,1,TESObjectLAND::sub_*
-18346,18765,1,
-18347,18766,1,TESObjectLAND::sub_*
+18346,18765,3,TESObjectLAND::GetQuadMinHeight
+18347,18766,3,TESObjectLAND::GetQuadHeightExtents
 18348,18767,1,TESObjectLAND::sub_*
 18349,18768,1,TESObjectLAND::sub_*
 18362,18785,3,TESObjectLAND::GetCellCenter
+18363,18786,3,TESObjectLAND::InitializeStatics
+18364,18787,3,TESObjectLAND::DestroyStatics
+18365,18788,3,TESObjectLAND::AllocateLoadedData
 18366,18789,1,
 18367,18790,3,TESObjectLAND::MergeQuadBlendWeights
 18368,18791,3,SeasonsofSkyrim::TESObjectLAND::create_land_geometry
 18369,18792,3,TESObjectLAND::RebuildQuadMeshes
+18370,18793,3,TESObjectLAND::GetNiPointHeight
+18374,18800,3,TESObjectLAND::CreateStaticData
+18375,18801,3,TESObjectLAND::FreeStaticData
+18376,18802,3,TESObjectLAND::AcquireLoadedLandData
+18377,18803,3,TESObjectLAND::ReleaseLoadedLandData
+18378,18804,3,TESObjectLAND::LoadedLandData::ctor
+18379,18821,2,TESObjectLAND::LoadedLandData::~LoadedLandData (AE is a deleting destructor that takes a flags argument)
 18380,18806,3,BuildQuadTriShape
 18381,18807,3,TESObjectLAND::RemoveQuadTextureLayer
 18402,18696,1,
@@ -3335,6 +3348,7 @@ sseid,aeid,confidence,name
 18412,18843,1,
 18431,18831,1,
 18433,18834,1,
+18445,18876,3,TESObjectCELL::ctor
 18447,18878,1,
 18448,18879,1,
 18449,18880,1,
@@ -3373,9 +3387,11 @@ sseid,aeid,confidence,name
 18504,18959,1,TESObjectCELL::sub_*
 18507,18962,1,TESObjectCELL::sub_*
 18508,18963,1,TESObjectCELL::sub_*
-18509,18964,1,TESObjectCELL::sub_*
+18509,18964,3,TESObjectCELL::SetCellCoordinates
 18510,18965,1,TESObjectCELL::sub_*
 18513,18970,1,TESObjectCELL::sub_*
+18516,18974,3,TESObjectCELL::SetNavMeshes
+18517,18975,3,TESObjectCELL::ReplaceNavMesh
 18520,18978,3,TESObjectCELL::GetOrCreateCell3D
 18523,18981,3,TESObjectCELL::Unload
 18524,18982,1,TESObjectCELL::GetOwner_*
@@ -3390,6 +3406,7 @@ sseid,aeid,confidence,name
 18541,19000,1,
 18542,19001,1,TESObjectCELL::sub_*
 18543,19002,3,RE::TESObjectCELL::GetWaterHeight
+18553,19013,3,TESObjectCELL::SetInterior
 18554,19014,1,
 18555,19015,1,TESObjectCELL::sub_140266030
 18556,19016,1,
@@ -3422,8 +3439,11 @@ sseid,aeid,confidence,name
 18617,19086,1,
 18618,19087,1,
 18619,19088,1,
+18628,19100,3,TESObjectCELL::IsFormCellChild
 18631,19103,1,
 18637,19111,3,TESObjectCELL::LoadTempData
+18638,19112,3,TESObjectCELL::LoadTempDataImpl
+18641,19115,3,TESObjectCELL::SetHasTempData
 18642,19116,1,
 18650,19124,3,WriteRTFCellStatsLog
 18651,19125,3,WriteRTFRefStatsLog
@@ -3447,6 +3467,7 @@ sseid,aeid,confidence,name
 18720,19211,1,
 18722,19212,1,
 18795,19247,1,
+18796,19248,3,NavMeshArray::~NavMeshArray
 18797,19249,1,
 18798,19250,1,
 18801,19253,1,
@@ -3470,6 +3491,7 @@ sseid,aeid,confidence,name
 18861,19297,1,NiTMapBase_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6___NiNode____BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6___NiNode__::dtor_*
 18862,19298,1,NiTMapBase_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6___NiPointer_BSMultiBoundNode____BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6___NiPointer_BSMultiBoundNode__::dtor_*
 18925,18862,1,
+18926,19341,3,NavMeshArray::FindNavMesh
 18947,19362,3,void BSTEventSource<TESCellAttachDetachEvent>::SendEvent(const TESCellAttachDetachEvent* a_event)
 18949,19364,1,
 18971,19383,1,
@@ -5371,6 +5393,9 @@ sseid,aeid,confidence,name
 29486,30334,1,
 29488,30336,1,
 29489,30337,1,
+29497,30348,3,NavMeshArray::RemoveNavMesh
+29499,30350,3,NavMeshArray::RemoveNavMeshAt
+29500,30351,3,NavMeshArray::Clear
 29529,30378,1,
 29530,30379,1,NavMeshInfoMap::SetAltered_*
 29531,30380,1,NavMeshInfoMap::InitItemImpl_*
@@ -5394,7 +5419,7 @@ sseid,aeid,confidence,name
 29621,30453,1,
 29624,30456,1,
 29626,30458,1,
-29627,30459,1,
+29627,30459,3,NavMeshObstacleManager::AddObstaclesForPendingRefs
 29628,30460,1,NavMeshObstacleManager::sub_*
 29629,30461,1,
 29630,30462,1,
@@ -13773,6 +13798,10 @@ sseid,aeid,confidence,name
 75580,77386,1,
 75639,77446,1,
 75640,77447,1,
+75641,77448,3,BSGraphics::RenderTargetManager::GetCurrentRenderTargetWidth
+75642,77449,3,BSGraphics::RenderTargetManager::GetCurrentRenderTargetHeight
+75644,77452,3,BSGraphics::RenderTargetManager::GetCurrentCubeMapWidth
+75645,77451,3,BSGraphics::RenderTargetManager::GetCurrentCubeMapHeight
 75647,77454,1,
 75648,77455,1,
 75654,77453,1,
@@ -14180,6 +14209,7 @@ sseid,aeid,confidence,name
 80061,82169,1,
 80087,82411,3,RE::BSScaleformManager::FileExists
 80176,82196,3,GRefCountNTSImpl::GetWeakProxy
+80193,82214,3,GFxMovieRoot::ASValue2Value
 80196,82216,3,GASRefCountCollector::AddRoot
 80197,82219,1,
 80199,82221,3,GASRefCountCollector::Collect
@@ -14190,6 +14220,7 @@ sseid,aeid,confidence,name
 80205,82228,3,GFxMovieRoot::CreateString
 80206,82229,3,GFxMovieRoot::CreateStringW
 80207,82230,1,
+80210,82233,3,GFxMovieRoot::Value2ASValue
 80214,82237,1,
 80215,82238,1,
 80216,82239,1,
@@ -14235,6 +14266,8 @@ sseid,aeid,confidence,name
 80795,82901,3,GASValue::SetAsCharacter
 80805,82911,3,GASValue::ToCharacter
 80806,82912,3,GASValue::ToBool
+80810,82916,3,GASValue::ToNumber
+80812,82918,3,GASValue::ToObjectInterface
 80815,82921,3,GASValue::ToString
 80817,82923,3,GASValue::ToUInt32
 80905,83005,3,GASObject::GASObjectInterface_Func4
@@ -14242,6 +14275,8 @@ sseid,aeid,confidence,name
 80929,83029,3,SetMemberFallback
 80930,83030,2,GASObject::SetMemberFlags
 80931,83031,3,GASObject::GASObjectInterface_Func10
+80934,83034,3,GASObjectInterface::ToASCharacter
+80936,83036,3,GASObjectInterface::ToASObject
 80941,83041,2,GASObject::Unwatch
 80943,83043,2,GASObject::VisitMembers
 80944,83044,2,GASObject::Watch
@@ -15071,10 +15106,10 @@ sseid,aeid,confidence,name
 90046,92534,1,MovementAgentPathFollowerVirtual::Func10_*
 90047,92535,1,MovementAgentPathFollowerVirtual::Func1_*
 90048,92536,1,
-90053,92541,1,
+90053,92541,3,MovementAgentPathFollowerVirtual::UpdateLargeDelta
 90066,92554,1,
 90067,92555,1,MovementAgentPathFollowerVirtual::Func12_*
-90068,92556,1,MovementAgentPathFollowerVirtual::sub_*
+90068,92556,3,MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath
 90070,92560,1,IMovementPathManagerAgent::Func0_*
 90071,92561,1,IMovementQueryPathFollowing::dtor_*
 90072,92562,1,IMovementSetPathFollowing::dtor_*
@@ -16131,6 +16166,7 @@ sseid,aeid,confidence,name
 100077,106784,3,RE::BSLightingShaderMaterialFacegen::Ctor
 100081,106788,1,
 100087,106794,3,RE::BSLightingShaderMaterialFacegenTint::Ctor
+100088,106795,3,BSLightingShaderMaterialFacegenTint::~BSLightingShaderMaterialFacegenTint
 100091,106798,1,
 100095,106802,3,RE::BSLightingShaderMaterialHairTint::Ctor
 100098,106805,1,
@@ -16211,6 +16247,9 @@ sseid,aeid,confidence,name
 100537,107267,1,
 100566,107301,1,
 100583,107323,3,SetLODBlendOffsetConstant
+100587,107329,3,BSLightingShader::SetupTexture
+100589,107346,3,BSLightingShader::SetupTextureSlot4
+100590,107347,3,BSLightingShader::SetupTextureSlot5
 100599,107360,1,
 100601,107362,1,
 100605,107366,1,
@@ -16227,6 +16266,7 @@ sseid,aeid,confidence,name
 100665,107446,1,
 100668,107449,1,
 100669,107450,1,
+100703,107482,3,ImageSpaceTexture::GetRenderTarget
 100717,107497,1,
 100718,107498,1,
 100732,107512,1,
@@ -27096,6 +27136,7 @@ sseid,aeid,confidence,name
 315057,290569,1,??_R4BSSocket@@6B@
 500623,358289,1,
 501008,359120,1,
+501603,360426,3,gLandDataFreeListTail
 501789,361120,1,
 501797,365650,1,
 502187,369210,1,
@@ -27172,7 +27213,12 @@ sseid,aeid,confidence,name
 514727,400885,3,LoadedReferenceCollection* GetSingleton()
 514738,400896,3,RE::BSMusicManager::GetSingleton
 514741,400899,1,
+514764,400924,3,gLandDataFreeCount
+514765,400925,3,gLandDataUsedCount
+514766,400926,3,gLandDataFreeListHead
+514767,400922,3,gLandStaticsInitialized
 514783,400936,1,
+514786,400939,3,gLandDataPoolLock
 514893,401037,1,
 514959,401099,3,RE::MenuTopicManager::GetSingleton
 514977,401117,1,
@@ -27187,6 +27233,7 @@ sseid,aeid,confidence,name
 515517,401656,1,
 515518,401657,1,
 515519,401658,1,
+515948,402045,3,gNavMeshObstacleManagerLock
 516086,402199,1,
 516108,402259,1,
 516111,402262,1,
@@ -27574,6 +27621,7 @@ sseid,aeid,confidence,name
 524965,411446,1,
 524967,411448,1,
 524970,411451,1,
+524995,411476,3,gRendererResetRenderTargetsCallback
 524998,411479,3,RE::BSGraphics::State::GetSingleton?
 525058,411534,1,
 525059,411535,1,
