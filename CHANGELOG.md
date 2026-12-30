@@ -1,3 +1,18 @@
+# [0.329.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.328.0...v0.329.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* correct id 75445 and withdraw id 49947 ([#430](https://github.com/alandtse/skyrim_vr_address_library/issues/430)) ([41b3de5](https://github.com/alandtse/skyrim_vr_address_library/commit/41b3de55d9ab2b5d578ba38c546a3f756ebd29b8))
+
+
+### Features
+
+* add facegen, renderer and cell ids ([#433](https://github.com/alandtse/skyrim_vr_address_library/issues/433)) ([f17c385](https://github.com/alandtse/skyrim_vr_address_library/commit/f17c385e46579071ee432ba8a30c0ffeb4aaee93))
+* add land data pool ids ([#434](https://github.com/alandtse/skyrim_vr_address_library/issues/434)) ([2721f63](https://github.com/alandtse/skyrim_vr_address_library/commit/2721f63338d84c2ede9fd321b86f82375d174e04))
+* add Scaleform value converter VR ids ([#431](https://github.com/alandtse/skyrim_vr_address_library/issues/431)) ([ef277dc](https://github.com/alandtse/skyrim_vr_address_library/commit/ef277dc0e8b4e8fbec5e6f5e316c02dcc7330910))
+* add TESObjectCELL temp data file loader ([#432](https://github.com/alandtse/skyrim_vr_address_library/issues/432)) ([6ebd6c7](https://github.com/alandtse/skyrim_vr_address_library/commit/6ebd6c74e5e04bfad02cfe952863f341d305b501))
+
 # [0.328.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.327.0...v0.328.0) (2026-12-27)
 
 
