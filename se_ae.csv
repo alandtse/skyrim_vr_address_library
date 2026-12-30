@@ -3335,7 +3335,7 @@ sseid,aeid,confidence,name
 18376,18802,3,TESObjectLAND::AcquireLoadedLandData
 18377,18803,3,TESObjectLAND::ReleaseLoadedLandData
 18378,18804,3,TESObjectLAND::LoadedLandData::ctor
-18379,18821,3,TESObjectLAND::LoadedLandData::~LoadedLandData
+18379,18821,2,TESObjectLAND::LoadedLandData::~LoadedLandData (AE is a deleting destructor that takes a flags argument)
 18380,18806,3,BuildQuadTriShape
 18381,18807,3,TESObjectLAND::RemoveQuadTextureLayer
 18402,18696,1,
