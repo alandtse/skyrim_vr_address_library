@@ -2241,8 +2241,15 @@ sseid,aeid,confidence,name
 13597,13693,1,
 13613,13711,3,TESDataHandler::CreateInteriorCell
 13618,13716,1,
+13622,13720,3,TESDataHandler::UnloadExteriorCell
 13623,13721,3,TESDataHandler::UnloadCell
 13625,13723,3,RE::TESDataHandler::CreateReferenceAtLocation
+13626,13724,3,TESDataHandler::GetOrCreateExteriorCellAtPosition
+13627,13725,3,TESDataHandler::AttachReferenceToExteriorCell
+13628,13726,3,TESDataHandler::AttachReferenceAtPosition
+13629,13728,3,TESDataHandler::CreateProjectileAtLocation
+13630,13729,3,TESDataHandler::CreateExplosionAtLocation
+13631,13730,3,TESDataHandler::CreateHazardAtLocation
 13633,13736,1,
 13635,13740,1,
 13640,13745,3,RE::TESDataHandler::SortESMsByMasters
@@ -3419,6 +3426,7 @@ sseid,aeid,confidence,name
 18566,19030,1,
 18567,19031,1,TESObjectCELL::sub_140266580
 18569,19033,1,TESObjectCELL::sub_*
+18570,19037,3,TESObjectCELL::GetMaxHeightAt
 18577,19046,1,
 18580,19049,1,
 18582,19051,1,TESObjectCELL::sub_*
@@ -3450,6 +3458,9 @@ sseid,aeid,confidence,name
 18651,19125,3,WriteRTFRefStatsLog
 18658,19133,1,
 18659,19134,1,
+18665,19141,3,UpdateSeenDataAtPosition
+18666,19142,3,TESObjectCELL::UpdateSeenData
+18667,19143,3,TESObjectCELL::GetIntSeenData
 18669,19145,3,TESObjectCELL::IsReferenceListLocked
 18691,19177,1,TESObjectCELL::sub_*
 18694,19180,1,TESObjectCELL::UpdateGrassFade_*
@@ -3467,6 +3478,7 @@ sseid,aeid,confidence,name
 18719,19210,1,
 18720,19211,1,
 18722,19212,1,
+18735,19219,3,AttachReferencesToCells
 18795,19247,1,
 18796,19248,3,NavMeshArray::~NavMeshArray
 18797,19249,1,
@@ -3497,6 +3509,7 @@ sseid,aeid,confidence,name
 18949,19364,1,
 18971,19383,1,
 18993,19405,1,
+19001,19412,3,TESObjectCELL::AttachReferenceHandle
 19021,19434,1,TESObjectCELL::sub_*
 19023,19436,1,
 19024,19437,1,
@@ -3624,7 +3637,7 @@ sseid,aeid,confidence,name
 19387,19814,1,TESObjectREFR::sub_*
 19389,19816,1,TESObjectREFR::GetWorldSpace_*
 19390,19817,1,TESObjectREFR::GetSaveParentCell_*
-19392,19819,1,
+19392,19819,3,TESObjectREFR::UpdateParentCellFromPosition
 19396,19823,1,
 19400,19827,3,RE::TESObjectREFR::IsCrimeToActivate
 19401,19828,3,void TESObjectREFR::SetLoopingSoundPlaying(bool a_play)
@@ -3633,6 +3646,7 @@ sseid,aeid,confidence,name
 19405,19832,3,"void TESObjectREFR::UpdateAddonNodeSounds(NiAVObject* a_node, bool a_stop)"
 19409,19837,3,void TESObjectREFR::AddToWaterSystem()
 19410,19838,3,void TESObjectREFR::RemoveFromWaterSystem()
+19416,19844,3,TESObjectREFR::GetOverlappedExteriorCells
 19437,19865,2,
 19446,19872,3,RE::TESObjectREFR::InstantiateHitShader
 19457,19880,3,bhkRigidBody::Ctor
@@ -3700,6 +3714,7 @@ sseid,aeid,confidence,name
 20095,20543,3,RE::TESWorldSpace::GetSkyCell
 20096,20544,1,
 20103,20551,1,
+20104,20552,3,TESWorldSpace::GetMaxHeightInRadius
 20110,20559,3,TESWorldSpace::GetOffsetData
 20162,20443,1,
 20190,20621,1,
@@ -6545,6 +6560,11 @@ sseid,aeid,confidence,name
 35754,36755,3,
 35869,36840,3,SceneGraph::SetNearDistance
 35871,36842,3,SceneGraph::SetFarDistance
+35891,36862,3,SeenData::IsSeen
+35892,36865,3,SeenData::UpdateSeenBits
+35893,36868,3,SeenData::SnapToGrid
+35894,36870,3,SeenData::GetGridIndices
+35895,36871,3,SeenData::SaveGame
 35906,36881,1,
 35907,36880,1,
 35910,36879,1,
