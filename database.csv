@@ -1069,20 +1069,33 @@ id,sse,vr,status,name
 18330,0x140255560,0x140266910,2,void TESObjectLAND::SetLandFade(float a_fade)
 18331,0x140255660,0x140266a10,4,"void TESObjectLAND::LoadLand(int a_arg1, int a_arg2)"
 18332,0x140255760,0x140266b10,3,void TESObjectLAND::ReadLandDataFromFile()
+18333,0x140256770,0x140267b20,3,bool TESObjectLAND::UnloadLoadedData()
 18334,0x1402567f0,0x140267ba0,4,void TESObjectLAND::BuildLand3D(TESObjectLAND*)
 18338,0x140256f40,0x1402682f0,4,"bool TESObjectLAND::GetLandCoordData(void* a_coordData, const NiPoint3* a_position, std::uint32_t a_flags)"
 18342,0x140257b00,0x140268eb0,4,"ulonglong TESObjectLAND::GatherGrassParams(int a_x, int a_y, GrassParam* a_out, std::uint32_t a_flags)"
+18343,0x140258380,0x140269730,3,"bool TESObjectLAND::InterpolateHeight(void* a_coordData, float* a_out)"
+18346,0x140258590,0x140269940,3,float TESObjectLAND::GetQuadMinHeight(std::int32_t a_quad)
+18347,0x140258660,0x140269a10,3,"NiPoint2* TESObjectLAND::GetQuadHeightExtents(NiPoint2* a_out, std::int32_t a_quad)"
 18350,0x1402588b0,0x140269c60,3,"bool TESObjectLAND::GetColorAtPosition(const NiPoint3* a_position, NiColorA* a_color)"
 18353,0x140258f90,0x14026a340,4,"void TESObjectLAND::GetLandData(void* a_coordData, float* a_height, NiPoint3* a_interpolatedNormal, NiPoint3* a_normal, NiColorA* a_color)"
 18354,0x140259b60,0x14026af10,4,"void TESObjectLAND::GetNormalAtPosition(const NiPoint3* a_position, NiPoint3* a_interpolatedNormal, NiPoint3* a_normal)"
 18355,0x140259bd0,0x14026af80,3,"void TESObjectLAND::ComputeNormalAtPosition(const NiPoint3* a_position, NiPoint3* a_interpolatedNormal, NiPoint3* a_normal)"
 18359,0x14025a7c0,0x14026bb70,4,const std::uint16_t* GetLandIndexList()
 18362,0x14025a930,0x14026bd70,3,NiPoint3* TESObjectLAND::GetCellCenter(NiPoint3* a_center)
-18365,0x14025aa40,0x14026be80,3,std::uint64_t TESObjectLAND::AllocateLoadedData()
+18363,0x14025a9f0,0x14026be30,3,void TESObjectLAND::InitializeStatics()
+18364,0x14025aa10,0x14026be50,3,void TESObjectLAND::DestroyStatics()
+18365,0x14025aa40,0x14026be80,3,bool TESObjectLAND::AllocateLoadedData()
 18366,0x14025ac20,0x14026c060,2,void TESObjectLAND::UpdateDistantTextureBlend()
 18367,0x14025afd0,0x14026c410,3,"void TESObjectLAND::MergeQuadBlendWeights(TESLandTexture* a_baseTexture, TESLandTexture** a_layers, std::uint8_t* a_weights)"
 18368,0x14025b350,0x14026c790,4,SeasonsofSkyrim::TESObjectLAND::create_land_geometry
 18369,0x14025b710,0x14026cb50,4,BSTriShape* TESObjectLAND::RebuildQuadMeshes(std::uint8_t a_quad)
+18370,0x14025b830,0x14026cc70,3,"void TESObjectLAND::GetNiPointHeight(std::int32_t a_quad, std::int32_t a_vertex, NiPoint3* a_out)"
+18374,0x14025bca0,0x14026d140,2,void TESObjectLAND::CreateStaticData()
+18375,0x14025c3a0,0x14026d850,3,void TESObjectLAND::FreeStaticData()
+18376,0x14025c620,0x14026dad0,3,TESObjectLAND::LoadedLandData* TESObjectLAND::AcquireLoadedLandData()
+18377,0x14025c760,0x14026dc10,3,void TESObjectLAND::ReleaseLoadedLandData(LoadedLandData* a_data)
+18378,0x14025c8f0,0x14026dda0,3,TESObjectLAND::LoadedLandData* TESObjectLAND::LoadedLandData::ctor()
+18379,0x14025ca10,0x14026dec0,3,void TESObjectLAND::LoadedLandData::~LoadedLandData()
 18380,0x14025cba0,0x14026e050,4,"BSTriShape* BuildQuadTriShape(TESObjectLAND::LoadedLandData*, std::uint32_t)"
 18381,0x14025d800,0x14026ecb0,3,"void TESObjectLAND::RemoveQuadTextureLayer(std::uint8_t a_quad, std::uint16_t a_layer, TESObjectLAND::LoadedLandData* a_data)"
 18402,0x14025dec0,0x14026f370,2,"const char* ConcreteFormFactory<TESObjectLAND,72>::GetFormName()"
@@ -19853,6 +19866,7 @@ id,sse,vr,status,name
 501244,0x141db3e28,0x141e70d58,4,gIni_uGridsToLoad_General_*
 501401,0x141db4b98,0x141e71c08,3,po3tweaks::EffectShaderZbuffer
 501554,0x141db5590,0x141e72608,4,gIniPref_uLargeRefLODGridSize_General_*
+501603,0x141db5768,0x141e727e8,3,TESObjectLAND::LoadedLandData** gLandDataFreeListTail
 501615,0x141db5800,0x141e72878,4,gIni_iMaxGrassTypesPerTexure_Grass_*
 501789,0x141db8910,0x141e75a00,2,RE::SCRIPT_FUNCTION::FirstScriptCommand
 501797,0x141dc6f60,0x141e83fb0,2,RE::SCRIPT_FUNCTION::FirstConsoleCommand
@@ -20210,7 +20224,12 @@ id,sse,vr,status,name
 514741,0x142ec5cf8,0x142f8abc8,4,RWMutex*
 514743,0x142ec5d08,0x142f8abd8,3,ImageSpaceModifierInstanceForm* gImageSpaceCrossFadeCurrent
 514744,0x142ec5d10,0x142f8abe0,3,ImageSpaceModifierInstanceForm* gImageSpaceCrossFadePrevious
+514764,0x142eff3b8,0x142fc4310,3,std::int32_t gLandDataFreeCount
+514765,0x142eff3bc,0x142fc4314,3,std::int32_t gLandDataUsedCount
+514766,0x142eff3c0,0x142fc4318,3,TESObjectLAND::LoadedLandData* gLandDataFreeListHead
+514767,0x142eff3c8,0x142fc4308,3,bool gLandStaticsInitialized
 514783,0x142eff440,0x142fc42f8,4,TESLandTexture* GetDefaultLandTexture()
+514786,0x142eff458,0x142fc4328,3,BSSpinLock gLandDataPoolLock
 514893,0x142eff768,0x142fc4658,4,static Pathing* GetSingleton()
 514923,0x142eff868,0x142fc4758,4,RE::ActorState::UnarmedWeap
 514959,0x142eff988,0x142fc4878,3,MenuTopicManager* GetSingleton()
