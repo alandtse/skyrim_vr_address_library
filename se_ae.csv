@@ -2466,6 +2466,7 @@ sseid,aeid,confidence,name
 14468,14624,1,
 14469,14625,1,
 14470,14626,1,
+14471,14627,3,TESForm::RemoveFromDataStructures
 14482,14639,1,
 14485,14642,1,
 14494,14652,1,
@@ -14198,6 +14199,7 @@ sseid,aeid,confidence,name
 80061,82169,1,
 80087,82411,3,RE::BSScaleformManager::FileExists
 80176,82196,3,GRefCountNTSImpl::GetWeakProxy
+80193,82214,3,GFxMovieRoot::ASValue2Value
 80196,82216,3,GASRefCountCollector::AddRoot
 80197,82219,1,
 80199,82221,3,GASRefCountCollector::Collect
@@ -14208,6 +14210,7 @@ sseid,aeid,confidence,name
 80205,82228,3,GFxMovieRoot::CreateString
 80206,82229,3,GFxMovieRoot::CreateStringW
 80207,82230,1,
+80210,82233,3,GFxMovieRoot::Value2ASValue
 80214,82237,1,
 80215,82238,1,
 80216,82239,1,
@@ -14253,6 +14256,8 @@ sseid,aeid,confidence,name
 80795,82901,3,GASValue::SetAsCharacter
 80805,82911,3,GASValue::ToCharacter
 80806,82912,3,GASValue::ToBool
+80810,82916,3,GASValue::ToNumber
+80812,82918,3,GASValue::ToObjectInterface
 80815,82921,3,GASValue::ToString
 80817,82923,3,GASValue::ToUInt32
 80905,83005,3,GASObject::GASObjectInterface_Func4
@@ -14260,6 +14265,8 @@ sseid,aeid,confidence,name
 80929,83029,3,SetMemberFallback
 80930,83030,2,GASObject::SetMemberFlags
 80931,83031,3,GASObject::GASObjectInterface_Func10
+80934,83034,3,GASObjectInterface::ToASCharacter
+80936,83036,3,GASObjectInterface::ToASObject
 80941,83041,2,GASObject::Unwatch
 80943,83043,2,GASObject::VisitMembers
 80944,83044,2,GASObject::Watch
