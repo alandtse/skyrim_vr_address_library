@@ -3315,20 +3315,30 @@ sseid,aeid,confidence,name
 18330,18746,1,TESObjectLAND::sub_*
 18331,18747,1,TESObjectLAND::sub_*
 18332,18748,1,TESObjectLAND::sub_*
-18333,18749,1,TESObjectLAND::sub_*
+18333,18749,3,TESObjectLAND::UnloadLoadedData
 18339,18755,1,TESObjectLAND::sub_*
 18340,18756,1,TESObjectLAND::sub_*
 18341,18757,1,TESObjectLAND::sub_140257770
 18345,18764,1,TESObjectLAND::sub_*
-18346,18765,1,
-18347,18766,1,TESObjectLAND::sub_*
+18346,18765,3,TESObjectLAND::GetQuadMinHeight
+18347,18766,3,TESObjectLAND::GetQuadHeightExtents
 18348,18767,1,TESObjectLAND::sub_*
 18349,18768,1,TESObjectLAND::sub_*
 18362,18785,3,TESObjectLAND::GetCellCenter
+18363,18786,3,TESObjectLAND::InitializeStatics
+18364,18787,3,TESObjectLAND::DestroyStatics
+18365,18788,3,TESObjectLAND::AllocateLoadedData
 18366,18789,1,
 18367,18790,3,TESObjectLAND::MergeQuadBlendWeights
 18368,18791,3,SeasonsofSkyrim::TESObjectLAND::create_land_geometry
 18369,18792,3,TESObjectLAND::RebuildQuadMeshes
+18370,18793,3,TESObjectLAND::GetNiPointHeight
+18374,18800,3,TESObjectLAND::CreateStaticData
+18375,18801,3,TESObjectLAND::FreeStaticData
+18376,18802,3,TESObjectLAND::AcquireLoadedLandData
+18377,18803,3,TESObjectLAND::ReleaseLoadedLandData
+18378,18804,3,TESObjectLAND::LoadedLandData::ctor
+18379,18821,2,TESObjectLAND::LoadedLandData::~LoadedLandData (AE is a deleting destructor that takes a flags argument)
 18380,18806,3,BuildQuadTriShape
 18381,18807,3,TESObjectLAND::RemoveQuadTextureLayer
 18402,18696,1,
@@ -27126,6 +27136,7 @@ sseid,aeid,confidence,name
 315057,290569,1,??_R4BSSocket@@6B@
 500623,358289,1,
 501008,359120,1,
+501603,360426,3,gLandDataFreeListTail
 501789,361120,1,
 501797,365650,1,
 502187,369210,1,
@@ -27202,7 +27213,12 @@ sseid,aeid,confidence,name
 514727,400885,3,LoadedReferenceCollection* GetSingleton()
 514738,400896,3,RE::BSMusicManager::GetSingleton
 514741,400899,1,
+514764,400924,3,gLandDataFreeCount
+514765,400925,3,gLandDataUsedCount
+514766,400926,3,gLandDataFreeListHead
+514767,400922,3,gLandStaticsInitialized
 514783,400936,1,
+514786,400939,3,gLandDataPoolLock
 514893,401037,1,
 514959,401099,3,RE::MenuTopicManager::GetSingleton
 514977,401117,1,
