@@ -342,6 +342,7 @@ id,sse,vr,status,name
 13594,0x140167220,0x140177940,3,FDGE::Skyrim::LoadWorldData
 13597,0x140167400,0x140177b20,4,bool TESDataHandler::AddFormToDataHandler(TESForm* a_form)
 13602,0x140167bc0,0x1401782e0,3,void TESDataHandler::CreateHardcodedForms()
+13613,0x14016b430,0x14017bbf0,3,TESObjectCELL* TESDataHandler::CreateInteriorCell(char const* a_editorID)
 13618,0x14016b840,0x14017c000,3,"TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* a_cellID, std::int32_t& a_outX, std::int32_t& a_outY)"
 13620,0x14016bac0,0x14017c4e0,4,"TESObjectCELL* TESDataHandler::CreateCellAt(int a_x, int a_y, TESWorldSpace* a_world, bool a_arg4)"
 13623,0x14016bda0,0x14017c7c0,4,void TESDataHandler::UnloadCell(TESObjectCELL* a_cell)
@@ -1113,6 +1114,7 @@ id,sse,vr,status,name
 18509,0x140263550,0x140274af0,3,"void TESObjectCELL::SetCellCoordinates(std::int32_t a_x, std::int32_t a_y)"
 18513,0x140263920,0x140274ec0,4,TESObjectLAND* TESObjectCELL::GetLand()
 18516,0x140263a80,0x140275020,3,void TESObjectCELL::SetNavMeshes(NavMeshArray* a_navMeshes)
+18517,0x140263af0,0x140275090,3,"bool TESObjectCELL::ReplaceNavMesh(BSTSmartPointer<NavMesh> const& a_old, BSTSmartPointer<NavMesh> const& a_new)"
 18518,0x140263be0,0x140275180,3,void TESObjectCELL::Attach(NiNode* a_parent)
 18519,0x140263e90,0x140275430,3,void TESObjectCELL::RegisterWithPortalGraph()
 18520,0x1402640b0,0x140275650,3,NiNode* TESObjectCELL::GetOrCreateCell3D()
@@ -3058,7 +3060,10 @@ id,sse,vr,status,name
 29486,0x14045d910,0x14046d8c0,2,"void NavMesh::CreateGroupData(FORM* a_form, FORM_GROUP* a_group)"
 29488,0x14045d9f0,0x14046d9a0,2,void NavMesh::InitItemImpl()
 29489,0x14045dcf0,0x14046dcb0,2,"void NavMesh::GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen)"
+29497,0x14045df70,0x14046df30,3,void NavMeshArray::RemoveNavMesh(BSTSmartPointer<NavMesh> a_navMesh)
+29499,0x14045e020,0x14046dfe0,3,void NavMeshArray::RemoveNavMeshAt(std::uint32_t a_index)
 29500,0x14045e0a0,0x14046e060,3,void NavMeshArray::Clear()
+29508,0x14045e7c0,0x14046e780,3,std::int32_t NavMeshArray::FindNavMeshIndex(BSTSmartPointer<NavMesh> a_navMesh)
 29529,0x14045fcb0,0x14046fc70,2,bool NavMeshInfoMap::Load(TESFile* a_mod)
 29531,0x140460350,0x140470310,4,"void NavMeshInfoMap::InitializeAfterAllFormsAreReadFromFile_140460350 (NavMeshInfoMap * a_this, undefined8 param_2, ulonglong param_3, char * param_4)"
 29536,0x140461020,0x140470fe0,2,void NavMeshInfoMap::GetAllNavMeshInfo(BSTArray<BSNavmeshInfo*>& a_results)
@@ -10518,6 +10523,10 @@ id,sse,vr,status,name
 75628,0x140d74090,0x140dc6eb0,3,ZeroDepthStencilData
 75639,0x140d74bb0,0x140dc79d0,3,"void RenderTargetManager::CreateDepthStencilTarget(RENDER_TARGET_DEPTHSTENCIL a_renderTarget, const DepthStencilTargetProperties& a_properties)"
 75640,0x140d74be0,0x140dc7a20,3,"void RenderTargetManager::CreateCubeMapRenderTarget(RENDER_TARGET_CUBEMAP a_renderTarget, const CubeMapRenderTargetProperties& a_properties)"
+75641,0x140d74c20,0x140dc7a60,3,std::uint32_t BSGraphics::RenderTargetManager::GetCurrentRenderTargetWidth()
+75642,0x140d74c60,0x140dc7aa0,3,std::uint32_t BSGraphics::RenderTargetManager::GetCurrentRenderTargetHeight()
+75644,0x140d74cb0,0x140dc7af0,3,std::uint32_t BSGraphics::RenderTargetManager::GetCurrentCubeMapWidth()
+75645,0x140d74cd0,0x140dc7b10,3,std::uint32_t BSGraphics::RenderTargetManager::GetCurrentCubeMapHeight()
 75647,0x140d74d10,0x140dc7b50,4,"void RenderTargetManager::SetCurrentDepthStencilTarget(RENDER_TARGET_DEPTHSTENCIL a_renderTarget, SetRenderTargetMode a_mode, std::uint32_t a_slice)"
 75648,0x140d74d60,0x140dc7ba0,4,"void RenderTargetManager::SetCurrentCubeMapRenderTarget(RENDER_TARGET_CUBEMAP a_renderTarget, SetRenderTargetMode a_mode, std::uint32_t a_faceIndex, bool a_updateViewport)"
 75654,0x140d74ec0,0x140dc7d10,3,"void Renderer::SetRenderTarget(std::uint32_t a_renderTargetSlot, RENDER_TARGET a_renderTarget, SetRenderTargetMode a_mode, bool a_updateViewport)"
@@ -12370,8 +12379,10 @@ id,sse,vr,status,name
 100565,0x1412f2bb0,0x141338f60,3,"void BSLightingShader::Func6_1412F2BB0 (BSLightingShader * a_this, undefined8 param_2, undefined8 param_3, undefined8 param_4)"
 100566,0x1412f3870,0x141339cb0,2,"void BSLightingShader::RestoreGeometry(BSRenderPass* a_currentPass, std::uint32_t a_renderFlags)"
 100583,0x1412f4e20,0x14133b930,3,"void SetLODBlendOffsetConstant(void* a_constants, float* a_origin, float a_value0, float a_value1)"
-100587,0x1412f5590,0x14133c1c0,3,"void BSLightingShader::SetupTexture(unsigned int a_slot, RE::NiPointer<RE::NiSourceTexture> const& a_texture, RE::BSLightingShaderMaterialBase * a_material)"
-100588,0x1412f5630,0x14133c260,3,void BSLightingShaderMaterialLandscape::sub_1412F5630 (BSLightingShaderMaterialLandscape * a_this)
+100587,0x1412f5590,0x14133c1c0,3,"void BSLightingShader::SetupTexture(std::uint32_t a_slot, NiSourceTexture* a_texture, BSLightingShaderMaterialBase* a_material)"
+100588,0x1412f5630,0x14133c260,3,void BSLightingShader::SetupLandscapeTextures(BSLightingShaderMaterialLandscape* a_material)
+100589,0x1412f57e0,0x14133c410,3,"void BSLightingShader::SetupTextureSlot4(NiSourceTexture* a_texture, BSLightingShaderMaterialBase* a_material)"
+100590,0x1412f5840,0x14133c470,3,"void BSLightingShader::SetupTextureSlot5(NiSourceTexture* a_texture, BSLightingShaderMaterialBase* a_material)"
 100599,0x1412f5df0,0x141332dc0,2,void BSWaterShader::RestoreTechnique(std::uint32_t a_technique)
 100601,0x1412f6000,0x141333000,2,"bool BSWaterShader::SetupTechnique(std::uint32_t a_technique, std::uint32_t a_vrRenderFlags)"
 100602,0x1412f63d0,0x141333470,3,"void BSWaterShader::Func4_1412F63D0 (BSWaterShader * a_this, undefined8 param_2)"

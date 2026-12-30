@@ -2239,6 +2239,7 @@ sseid,aeid,confidence,name
 13593,13689,1,
 13594,13690,3,FDGE::Skyrim::LoadWorldData
 13597,13693,1,
+13613,13711,3,TESDataHandler::CreateInteriorCell
 13618,13716,1,
 13623,13721,3,TESDataHandler::UnloadCell
 13625,13723,3,RE::TESDataHandler::CreateReferenceAtLocation
@@ -3336,6 +3337,7 @@ sseid,aeid,confidence,name
 18412,18843,1,
 18431,18831,1,
 18433,18834,1,
+18445,18876,3,TESObjectCELL::ctor
 18447,18878,1,
 18448,18879,1,
 18449,18880,1,
@@ -3378,6 +3380,7 @@ sseid,aeid,confidence,name
 18510,18965,1,TESObjectCELL::sub_*
 18513,18970,1,TESObjectCELL::sub_*
 18516,18974,3,TESObjectCELL::SetNavMeshes
+18517,18975,3,TESObjectCELL::ReplaceNavMesh
 18520,18978,3,TESObjectCELL::GetOrCreateCell3D
 18523,18981,3,TESObjectCELL::Unload
 18524,18982,1,TESObjectCELL::GetOwner_*
@@ -5379,6 +5382,8 @@ sseid,aeid,confidence,name
 29486,30334,1,
 29488,30336,1,
 29489,30337,1,
+29497,30348,3,NavMeshArray::RemoveNavMesh
+29499,30350,3,NavMeshArray::RemoveNavMeshAt
 29500,30351,3,NavMeshArray::Clear
 29529,30378,1,
 29530,30379,1,NavMeshInfoMap::SetAltered_*
@@ -13782,6 +13787,10 @@ sseid,aeid,confidence,name
 75580,77386,1,
 75639,77446,1,
 75640,77447,1,
+75641,77448,3,BSGraphics::RenderTargetManager::GetCurrentRenderTargetWidth
+75642,77449,3,BSGraphics::RenderTargetManager::GetCurrentRenderTargetHeight
+75644,77452,3,BSGraphics::RenderTargetManager::GetCurrentCubeMapWidth
+75645,77451,3,BSGraphics::RenderTargetManager::GetCurrentCubeMapHeight
 75647,77454,1,
 75648,77455,1,
 75654,77453,1,
@@ -16221,6 +16230,9 @@ sseid,aeid,confidence,name
 100537,107267,1,
 100566,107301,1,
 100583,107323,3,SetLODBlendOffsetConstant
+100587,107329,3,BSLightingShader::SetupTexture
+100589,107346,3,BSLightingShader::SetupTextureSlot4
+100590,107347,3,BSLightingShader::SetupTextureSlot5
 100599,107360,1,
 100601,107362,1,
 100605,107366,1,
