@@ -473,7 +473,7 @@ id,sse,vr,status,name
 14467,0x140194640,0x1401a4370,3,void TESForm::SetFile(TESFile* a_file)
 14468,0x140194720,0x1401a4450,2,static std::uint32_t TESForm::GetFormTypeFromRecordType(std::uint32_t a_recordType)
 14470,0x1401947a0,0x1401a44d0,2,"void TESForm::GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen)"
-14471,0x1401947f0,0x1401a4520,4,"void TESForm::sub_1401947F0 (TESForm * a_this, bool param_2)"
+14471,0x1401947f0,0x1401a4520,4,void TESForm::RemoveFromDataStructures(bool a_force)
 14482,0x140194c20,0x1401a4950,4,void TESForm::SetPlayerKnows(bool a_known)
 14485,0x140194d20,0x1401a4a50,4,void TESForm::MakeTemporary_140194D20 (TESForm * a_this)
 14496,0x140195070,0x1401a4da0,2,void TESForm::LoadVMData(TESFile* a_mod)
@@ -10976,6 +10976,7 @@ id,sse,vr,status,name
 80087,0x140ec4420,0x140f20ef0,3,bool BSScaleformManager::FileExists(const char* a_fileName)
 80176,0x140ec7930,0x140f24480,4,void * GRefCountNTSImpl::GetWeakProxy (GRefCountNTSImpl * a_this)
 80178,0x140ec79c0,0x140f24510,4,GRefCountNTSImpl::Release
+80193,0x140ec7eb0,0x140f24a00,4,"void GFxMovieRoot::ASValue2Value(GASEnvironment* a_env, const GASValue& a_value, GFxValue* a_out)"
 80196,0x140ec8210,0x140f24d60,4,void GASRefCountCollector::AddRoot(GRefCountBaseGC<323>* a_obj)
 80197,0x140ec83a0,0x140f24ef0,3,RE::GFxValue::ObjectInterface::AttachMovie
 80199,0x140ec8750,0x140f252a0,4,bool GASRefCountCollector::Collect(std::uint32_t* a_outCounts)
@@ -10986,6 +10987,7 @@ id,sse,vr,status,name
 80205,0x140ec9330,0x140f25e80,4,"void GFxMovieRoot::CreateString (GFxMovieRoot * a_this, GFxValue * a_value, char * a_string)"
 80206,0x140ec93d0,0x140f25f20,4,"void GFxMovieRoot::CreateStringW (GFxMovieRoot * a_this, GFxValue * a_value, wchar_t * a_string)"
 80207,0x140ec9490,0x140f25fe0,3,RE::GFxValue::ObjectInterface::DeleteMember
+80210,0x140ec95a0,0x140f260f0,4,"void GFxMovieRoot::Value2ASValue(const GFxValue& a_value, GASValue* a_out)"
 80214,0x140ec9bd0,0x140f26720,3,RE::GFxValue::ObjectInterface::GetArraySize
 80215,0x140ec9be0,0x140f26730,4,"bool GFxValue::ObjectInterface::GetCxform(void* a_data, GRenderer::Cxform* a_cx) const"
 80216,0x140ec9c20,0x140f26770,3,RE::GFxValue::ObjectInterface::GetDisplayInfo
@@ -11040,6 +11042,8 @@ id,sse,vr,status,name
 80795,0x140ee4620,0x140f41320,4,"void GASValue::SetAsCharacter (GASValue * a_this, void * a_character)"
 80805,0x140ee4ce0,0x140f419e0,4,"void * GASValue::ToCharacter (GASValue * a_this, void * a_env)"
 80806,0x140ee4d20,0x140f41a20,4,"bool GASValue::ToBool (GASValue * a_this, void * a_env)"
+80810,0x140ee4fe0,0x140f41ce0,4,double GASValue::ToNumber(GASEnvironment* a_env) const
+80812,0x140ee54d0,0x140f421d0,4,GASObjectInterface* GASValue::ToObjectInterface(GASEnvironment* a_env) const
 80815,0x140ee59b0,0x140f426b0,4,"void * GASValue::ToString (GASValue * a_this, void * a_out, void * a_env, int a_radix, bool a_flag)"
 80817,0x140ee5ec0,0x140f42bc0,4,uint GASValue::ToUInt32 (GASValue * a_this)
 80905,0x140ee98f0,0x140f465f0,3,GASObject::GASObjectInterface_Func4
@@ -11047,6 +11051,8 @@ id,sse,vr,status,name
 80929,0x140eeada0,0x140f47aa0,3,SetMemberFallback
 80930,0x140eeb340,0x140f48040,2,GASObject::SetMemberFlags
 80931,0x140eeb3b0,0x140f480b0,3,GASObject::GASObjectInterface_Func10
+80934,0x140eeb810,0x140f48510,4,GASCharacter* GASObjectInterface::ToASCharacter()
+80936,0x140eeb870,0x140f48570,4,GASObject* GASObjectInterface::ToASObject()
 80941,0x140eeb950,0x140f48650,2,GASObject::Unwatch
 80943,0x140eeba70,0x140f48770,2,GASObject::VisitMembers
 80944,0x140eebc80,0x140f48980,2,GASObject::Watch
