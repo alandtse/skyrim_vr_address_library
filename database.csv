@@ -338,7 +338,7 @@ id,sse,vr,status,name
 13541,0x140165660,0x140175da0,3,
 13542,0x140165680,0x140175dc0,3,void* BSTDefaultScatterTable::GetBegin_140165680(void* a_outRange)
 13547,0x140165730,0x140175e70,3,void* BSTDefaultScatterTable::GetEnd_140165730(void* a_outRange)
-13549,0x140165770,0x140175eb0,4,longlong TESWorldSpace::GetCellByCoordinateMask_140165770 (TESWorldSpace * a_this)
+13549,0x140165770,0x140175eb0,4,TESObjectCELL* TESWorldSpace::GetCellFromMap(std::uint32_t a_cellID)
 13594,0x140167220,0x140177940,3,FDGE::Skyrim::LoadWorldData
 13597,0x140167400,0x140177b20,4,bool TESDataHandler::AddFormToDataHandler(TESForm* a_form)
 13602,0x140167bc0,0x1401782e0,3,void TESDataHandler::CreateHardcodedForms()
@@ -1019,6 +1019,7 @@ id,sse,vr,status,name
 18105,0x140248570,0x140259c50,2,void BGSShaderParticleGeometryData::ClearData()
 18121,0x140249dd0,0x14025b4b0,2,"const char* ConcreteFormFactory<BGSShaderParticleGeometryData,56>::GetFormName()"
 18123,0x140249df0,0x14025b4d0,2,"const char* ConcreteObjectFormFactory<BGSShaderParticleGeometryData,56,88,7>::GetObjectName()"
+18128,0x140249f60,0x14025b640,3,TESObjectCELL* BGSWorldLocation::GetCell()
 18133,0x14024a0e0,0x14025b7c0,4,sub_14024A0E0
 18135,0x14024a210,0x14025b8f0,2,void BGSWorldLocation::SaveGame(BGSSaveGameBuffer* a_buf)
 18136,0x14024a260,0x14025b940,2,void BGSWorldLocation::LoadGame(BGSLoadGameBuffer* a_buf)
@@ -1359,7 +1360,9 @@ id,sse,vr,status,name
 20025,0x1402b2050,0x1402c37c0,2,bool TESWorldSpace::FindInFileFast(TESFile* a_mod)
 20026,0x1402b20e0,0x1402c3850,4,"TESObjectCELL* TESWorldSpace::GetOrCreateCell(int a_x, int a_y)"
 20028,0x1402b2470,0x1402c3be0,3,"bool TESWorldSpace::GetCellCoordsFromFileByEditorID(const char* a_cellID, std::int32_t& a_outX, std::int32_t& a_outY)"
-20029,0x1402b27a0,0x1402c3f10,3,void TES::DestroySkyCell(TES* a_tes)
+20029,0x1402b27a0,0x1402c3f10,3,void TESWorldSpace::UnloadSkyCellAndMaxHeightData()
+20064,0x1402b3990,0x1402c5100,3,bool TESWorldSpace::AddCell(TESObjectCELL* a_cell)
+20065,0x1402b3bd0,0x1402c5340,3,void TESWorldSpace::RemoveCell(TESObjectCELL* a_cell)
 20070,0x1402b4600,0x1402c5d70,3,BSPortalGraph* TESWorldSpace::GetPortalGraph()
 20077,0x1402b4e90,0x1402c6600,3,void TESWorldSpace::AddPersistentRef(TESObjectREFR* a_ref)
 20078,0x1402b50b0,0x1402c6820,3,void TESWorldSpace::RemovePersistentRef(TESObjectREFR* a_ref)
@@ -1371,6 +1374,7 @@ id,sse,vr,status,name
 20103,0x1402b6eb0,0x1402c8620,4,"bool TESWorldSpace::GetMaxHeightAt(const NiPoint3& xy, float& outHeight)"
 20109,0x1402b79b0,0x1402c9120,3,bool TESWorldSpace::IsPositionWithinBorders(const NiPoint3* a_position)
 20110,0x1402b7aa0,0x1402c9210,3,OFFSET_DATA* TESWorldSpace::GetOffsetData(TESFile* a_file)
+20121,0x1402b8500,0x1402c9c70,3,"std::uint32_t TESWorldSpace::DuplicateCells(void* a_cellMap, void* a_context)"
 20162,0x1402b9950,0x1402cb0c0,2,"const char* ConcreteFormFactory<TESWorldSpace,71>::GetFormName()"
 20190,0x1402bade0,0x1402cc550,2,void BGSAcousticSpace::InitializeData()
 20191,0x1402bae00,0x1402cc570,2,bool BGSAcousticSpace::Load(TESFile* a_mod)

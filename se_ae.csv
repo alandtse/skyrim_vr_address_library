@@ -2218,7 +2218,7 @@ sseid,aeid,confidence,name
 13527,13629,1,
 13530,13631,1,
 13548,13640,1,
-13549,13641,1,TESWorldSpace::GetCellByCoordinateMask_140165770
+13549,13641,3,TESWorldSpace::GetCellFromMap
 13550,13642,1,BSTempNodeManager::GetRTTI_*
 13551,13668,1,InitializeSkyrimINIPrefSettingCollection_*
 13556,13647,1,NiObject::AsBhkRigidBody_*
@@ -3254,6 +3254,7 @@ sseid,aeid,confidence,name
 18109,18503,1,
 18121,18488,1,
 18123,18491,1,
+18128,18513,3,BGSWorldLocation::GetCell
 18135,18521,1,
 18136,18522,1,
 18139,18529,1,
@@ -3690,6 +3691,9 @@ sseid,aeid,confidence,name
 20022,20456,1,
 20025,20459,1,
 20026,20460,1,
+20029,20463,3,TESWorldSpace::UnloadSkyCellAndMaxHeightData
+20064,20507,3,TESWorldSpace::AddCell
+20065,20508,3,TESWorldSpace::RemoveCell
 20077,20520,1,
 20078,20521,1,
 20089,20536,3,TESWorldSpace::CollectMapMarkerHandles
