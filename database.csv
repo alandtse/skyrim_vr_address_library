@@ -1156,6 +1156,7 @@ id,sse,vr,status,name
 18702,0x140270b10,0x140282120,3,"void TESObjectCELL::DetachReference(void* a_context, std::uint32_t* a_handle, std::uint8_t* a_outFlag, void* a_refsOut, void* a_doorsOut)"
 18711,0x140271be0,0x140283200,3,TESObjectCELL::sub_140271BE0
 18755,0x140273ED0,0x1402854C0,4,"void CallsMapMarkerData (int64 a1, int64 **a2)"
+18796,0x1402761f0,0x1402877f0,3,void NavMeshArray::~NavMeshArray(NavMeshArray* a_this)
 18843,0x140278920,0x140289f20,4,TESObjectREFR::HandleReferenceReset
 18925,0x14027aad0,0x14028c0d0,2,"const char* ConcreteFormFactory<TESObjectCELL,60>::GetFormName()"
 18926,0x14027aae0,0x14028c0e0,3,BSTSmartPointer<NavMesh> NavMeshArray::FindNavMesh(FormID a_formID)
@@ -3057,6 +3058,7 @@ id,sse,vr,status,name
 29486,0x14045d910,0x14046d8c0,2,"void NavMesh::CreateGroupData(FORM* a_form, FORM_GROUP* a_group)"
 29488,0x14045d9f0,0x14046d9a0,2,void NavMesh::InitItemImpl()
 29489,0x14045dcf0,0x14046dcb0,2,"void NavMesh::GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen)"
+29500,0x14045e0a0,0x14046e060,3,void NavMeshArray::Clear()
 29529,0x14045fcb0,0x14046fc70,2,bool NavMeshInfoMap::Load(TESFile* a_mod)
 29531,0x140460350,0x140470310,4,"void NavMeshInfoMap::InitializeAfterAllFormsAreReadFromFile_140460350 (NavMeshInfoMap * a_this, undefined8 param_2, ulonglong param_3, char * param_4)"
 29536,0x140461020,0x140470fe0,2,void NavMeshInfoMap::GetAllNavMeshInfo(BSTArray<BSNavmeshInfo*>& a_results)
