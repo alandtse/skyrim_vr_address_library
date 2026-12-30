@@ -12250,6 +12250,7 @@ id,sse,vr,status,name
 100083,0x1412d2420,0x141311330,2,void BSLightingShaderMaterialFacegen::ClearTextures()
 100085,0x1412d25e0,0x1413114f0,2,uint32_t BSLightingShaderMaterialFacegen::GetTextures(NiSourceTexture** textures)
 100087,0x1412d2690,0x1413115a0,3,BSLightingShaderMaterialFacegenTint* BSLightingShaderMaterialFacegenTint::Ctor()
+100088,0x1412d26d0,0x1413115e0,4,void BSLightingShaderMaterialFacegenTint::~BSLightingShaderMaterialFacegenTint(BSLightingShaderMaterialFacegenTint* a_this)
 100091,0x1412d27d0,0x1413116e0,2,std::uint32_t BSLightingShaderMaterialFacegenTint::ComputeCRC32(uint32_t srcHash)
 100095,0x1412d28b0,0x1413117c0,3,BSLightingShaderMaterialHairTint* BSLightingShaderMaterialHairTint::Ctor()
 100098,0x1412d29e0,0x1413118f0,2,std::uint32_t BSLightingShaderMaterialHairTint::ComputeCRC32(uint32_t srcHash)
@@ -20638,6 +20639,7 @@ id,sse,vr,status,name
 524970,0x14302bb20,0x143185600,4,RenderTargetManager* GetSingleton()
 524978,0x14302bd18,0x1431858d0,4,static int viewHeight
 524979,0x14302bd1c,0x1431858d4,4,static int viewWidth
+524995,0x14302c868,0x143186be8,3,void (*g_RendererResetRenderTargetsCallback)()
 524998,0x14302c890,0x143186c10,3,State* GetSingleton()
 525002,0x14302c8b4,0x143186c34,4,ScreenSize GetScreenSize() src\RE\R/Renderer.cpp:128
 525008,0x14302c8dc,0x143186c5c,3,gFrameCounter
