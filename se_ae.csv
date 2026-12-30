@@ -2286,6 +2286,7 @@ sseid,aeid,confidence,name
 13742,13687,1,
 13743,13858,1,Projectile::LaunchData::Func0_*
 13749,13861,1,
+13752,19314,3,NavMeshArray::AddNavMesh
 13774,13872,1,
 13786,13875,1,BGSStoryManagerBranchNode::GetChild_*
 13787,13876,1,BGSStoryManagerTreeForm::GetChild_*
@@ -3373,9 +3374,10 @@ sseid,aeid,confidence,name
 18504,18959,1,TESObjectCELL::sub_*
 18507,18962,1,TESObjectCELL::sub_*
 18508,18963,1,TESObjectCELL::sub_*
-18509,18964,1,TESObjectCELL::sub_*
+18509,18964,3,TESObjectCELL::SetCellCoordinates
 18510,18965,1,TESObjectCELL::sub_*
 18513,18970,1,TESObjectCELL::sub_*
+18516,18974,3,TESObjectCELL::SetNavMeshes
 18520,18978,3,TESObjectCELL::GetOrCreateCell3D
 18523,18981,3,TESObjectCELL::Unload
 18524,18982,1,TESObjectCELL::GetOwner_*
@@ -3390,6 +3392,7 @@ sseid,aeid,confidence,name
 18541,19000,1,
 18542,19001,1,TESObjectCELL::sub_*
 18543,19002,3,RE::TESObjectCELL::GetWaterHeight
+18553,19013,3,TESObjectCELL::SetInterior
 18554,19014,1,
 18555,19015,1,TESObjectCELL::sub_140266030
 18556,19016,1,
@@ -3422,9 +3425,11 @@ sseid,aeid,confidence,name
 18617,19086,1,
 18618,19087,1,
 18619,19088,1,
+18628,19100,3,TESObjectCELL::IsFormCellChild
 18631,19103,1,
 18637,19111,3,TESObjectCELL::LoadTempData
 18638,19112,3,TESObjectCELL::LoadTempDataImpl
+18641,19115,3,TESObjectCELL::SetHasTempData
 18642,19116,1,
 18650,19124,3,WriteRTFCellStatsLog
 18651,19125,3,WriteRTFRefStatsLog
@@ -3471,6 +3476,7 @@ sseid,aeid,confidence,name
 18861,19297,1,NiTMapBase_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6___NiNode____BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6___NiNode__::dtor_*
 18862,19298,1,NiTMapBase_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6___NiPointer_BSMultiBoundNode____BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6___NiPointer_BSMultiBoundNode__::dtor_*
 18925,18862,1,
+18926,19341,3,NavMeshArray::FindNavMesh
 18947,19362,3,void BSTEventSource<TESCellAttachDetachEvent>::SendEvent(const TESCellAttachDetachEvent* a_event)
 18949,19364,1,
 18971,19383,1,
@@ -27576,7 +27582,7 @@ sseid,aeid,confidence,name
 524965,411446,1,
 524967,411448,1,
 524970,411451,1,
-524995,411476,3,g_RendererResetRenderTargetsCallback
+524995,411476,3,gRendererResetRenderTargetsCallback
 524998,411479,3,RE::BSGraphics::State::GetSingleton?
 525058,411534,1,
 525059,411535,1,
