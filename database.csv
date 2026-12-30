@@ -1149,10 +1149,9 @@ id,sse,vr,status,name
 18631,0x14026a3e0,0x14027b9b0,3,bool TESFile::SeekLandscapeForCurrentCell(TESFile* a_file)
 18636,0x14026a790,0x14027bd60,2,bool TESObjectCELL::FindInFileFast(TESFile* a_mod)
 18637,0x14026a840,0x14027be10,4,void TESObjectCELL::LoadTempData (TESObjectCELL * a_this)
-18642,0x14026b160,0x14027c730,3,TESObjectCELL::ResetRefFadeNodeUnk144
 18638,0x14026a9b0,0x14027bf80,3,bool TESObjectCELL::LoadTempDataFromFile(TESFile* a_file)
 18641,0x14026b140,0x14027c710,3,void TESObjectCELL::SetHasTempData(bool a_hasTempData)
-18642,0x14026b160,0x14027c730,3,po3tweaks::QueuedRefCrash::SetFadeNode
+18642,0x14026b160,0x14027c730,3,TESObjectCELL::ResetRefFadeNodeUnk144
 18643,0x14026b1a0,0x14027c770,3,bool TESObjectCELL::QCanHideLOD()
 18644,0x14026b1d0,0x14027c7a0,3,static void TESObjectCELL::SkipVisibleDistantFadeForLoadedCells()
 18650,0x14026bc90,0x14027d260,3,void WriteRTFCellStatsLog(void* a_stats)
