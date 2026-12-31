@@ -532,6 +532,7 @@ id,sse,vr,status,name
 15033,0x1401ad900,0x1401bd690,2,void BGSDecalManager::Update()
 15041,0x1401ae1c0,0x1401be040,2,void BGSDecalManager::ClearDecalRenderData()
 15045,0x1401ae520,0x1401be3e0,2,void BGSDecalManager::UpdateSimpleDecals()
+15060,0x1401afb10,0x1401bfb20,3,uint32_t NiAVObject::FindEligibleAttachNode(BGSDecalManager::AdditionData* a_data)
 15073,0x1401b02a0,0x1401c02b0,4,void hkpAllRayHitTempCollector::Reset()
 15118,0x1401b13f0,0x1401c1400,3,RE::BGSDecalManager::RemoveItem
 15122,0x1401b16d0,0x1401c16e0,2,"void BGSDecalNode::OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex)"
@@ -1574,6 +1575,7 @@ id,sse,vr,status,name
 22339,0x140310e60,0x140322370,3,ConsoleFunc::handler::ToggleGodMode
 22340,0x140310ec0,0x1403223d0,3,ConsoleFunc::handler::ToggleImmortalMode
 22350,0x140311250,0x140322760,3,powerof3tweaks::ToggleCollisionFix::ToggleCollision
+22391,0x140313600,0x140324a80,3,bool ConsoleFunc::handler::ToggleGrass()
 22465,0x140316e60,0x140328370,3,Cmd_SaveGame_Execute
 22754,0x1403232e0,0x140332a90,3,void TESQuest::CompleteAllStages()
 22764,0x140323ca0,0x140333450,3,DumpSaveGameState
