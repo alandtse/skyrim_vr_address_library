@@ -4733,7 +4733,7 @@ id,sse,vr,status,name
 39365,0x14069c2a0,0x1406bc6c0,3,"bool PlayerCharacter::CenterOnCell_Impl(const char* a_cellName, RE::TESObjectCELL* a_cell)"
 39366,0x14069c540,0x1406bc970,3,char PlayerCharacter::UpdateCellTransition()
 39371,0x14069d2c0,0x1406bd770,3,Actor::CanSleepWait
-39372,0x14069d6e0,0x1406bde50,2,RE::Actor::CanFastTravel
+39372,0x14069d6e0,0x1406bdb90,3,RE::Actor::CanFastTravel
 39373,0x14069d9a0,0x1406be070,3,void PlayerCharacter::ExecuteCellTransition()
 39375,0x14069e580,0x1406BEC10,3,"PlayerCharacter::Update(PlayerCharacter *a1, float* a2, float a3)"
 39377,0x14069f3e0,0x1406bfb20,3,void PlayerCharacter::UpdateCameraAndAudioListener()
@@ -11065,7 +11065,7 @@ id,sse,vr,status,name
 80291,0x140ecdd70,0x140f2aa60,3,"void* IMenu::deleting_dtor(IMenu* a_this, std::uint8_t a_flags)"
 80294,0x140ecdee0,0x140f2abd0,4,void BSScaleformExternalTexture::ReleaseTexture()
 80295,0x140ecdf50,0x140f2ac40,4,bool BSScaleformExternalTexture::SetTexture(NiTexture* a_texture)
-80298,0x140ece010,0x140f2ab20,3,bool BSScaleformExternalTexture::LoadPNG(const BSFixedString& a_path)
+80298,0x140ece010,0x140f2ad00,4,bool BSScaleformExternalTexture::LoadPNG(const BSFixedString& a_path)
 80300,0x140ece0d0,0x140f2adc0,3,ScaleformTranslationpp::BSScaleformMovieLoaderEx::Ctor
 80302,0x140ece790,0x140f2b480,3,"bool BSScaleformManager::LoadMovie(IMenu* a_menu, GPtr<GFxMovieView>& a_viewOut, const char* a_fileName, ScaleModeType a_mode, float a_backGroundAlpha)"
 80307,0x140ecee30,0x140f2bb20,4,bool BSScaleformManager::IsValidName(const char* a_name)
