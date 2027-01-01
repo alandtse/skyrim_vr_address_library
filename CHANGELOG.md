@@ -1,3 +1,18 @@
+# [0.332.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.331.0...v0.332.0) (2027-01-01)
+
+
+### Bug Fixes
+
+* correct id 49750 and replace hook names ([#445](https://github.com/alandtse/skyrim_vr_address_library/issues/445)) ([be3c220](https://github.com/alandtse/skyrim_vr_address_library/commit/be3c22014dc642772b60fa2ffd98f26221578c90))
+
+
+### Features
+
+* add cell map and seen data ids ([#435](https://github.com/alandtse/skyrim_vr_address_library/issues/435)) ([e644fc0](https://github.com/alandtse/skyrim_vr_address_library/commit/e644fc068c7860102b50afc3a333593ec4b0f41e))
+* add ConeProjectile HandleHits id ([#444](https://github.com/alandtse/skyrim_vr_address_library/issues/444)) ([16b8423](https://github.com/alandtse/skyrim_vr_address_library/commit/16b8423c2b65e59ead8fa7f0761a3c24826642f0))
+* add powerof3 sync ids ([#437](https://github.com/alandtse/skyrim_vr_address_library/issues/437)) ([3ac690f](https://github.com/alandtse/skyrim_vr_address_library/commit/3ac690f3657b417a52778e8f1f840d06ee20501a))
+* add weapon damage id ([#436](https://github.com/alandtse/skyrim_vr_address_library/issues/436)) ([8e768e0](https://github.com/alandtse/skyrim_vr_address_library/commit/8e768e00fd1fbd12f6a2e079014992e2777a1252))
+
 # [0.331.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.330.0...v0.331.0) (2027-01-01)
 
 
