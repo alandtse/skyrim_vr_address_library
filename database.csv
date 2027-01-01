@@ -366,7 +366,7 @@ id,sse,vr,status,name
 13657,0x1401713d0,0x140181b80,3,RE::TESDataHandler::LoadScripts
 13664,0x140171ff0,0x1401827a0,2,void TESDataHandler::UnregisterArchive(const BSFixedString& a_name)
 13671,0x1401726a0,0x140182df0,4,void DataHandler::sub_1401726A0 (TESNPC * param_1)
-13752,0x140176b20,0x140186b50,3,void NavMeshArray::AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh)
+13752,0x140176b20,0x140186b50,3,std::uint32_t NavMeshArray::AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh)
 13755,0x140176c80,0x140186bd0,4,"void FUN_140176c80 (IMemoryHeap__VFTable * param_1, IMemoryHeap__VFTable * * param_2, undefined * param_3, undefined8 param_4)"
 13777,0x1401774e0,0x1401873f0,3,void BSPointerHandleManager::FreeHandle(std::uint32_t* a_handle)
 13787,0x140177770,0x140187680,2,BGSStoryManagerTreeForm* BGSStoryManagerTreeForm::GetChild(std::uint32_t a_idx)
@@ -444,10 +444,10 @@ id,sse,vr,status,name
 14261,0x14018c680,0x14019c3b0,4,"void TESActorBaseData::SetActorBaseFlag(ACTOR_BASE_DATA::Flag a_flag, bool a_set, bool a_notify)"
 14262,0x14018c750,0x14019c480,4,std::uint16_t TESActorBaseData::GetLevel()
 14272,0x14018cb00,0x14019c830,4,"void TESActorBaseData::SetFactionRank(TESFaction* a_faction, std::int8_t a_rank)"
-14280,0x14018d120,0x14019ce50,3,"void TESActorBaseData::MarkFactionsAgainstPlayer(TESActorBaseData* this, std::uint32_t a_type)"
-14284,0x14018d430,0x14019d160,3,void TESFaction::SetFactionAttackCallback(TESFaction* this)
-14285,0x14018d450,0x14019d180,3,void TESFaction::SetFactionMurderCallback(TESFaction* this)
-14286,0x14018d470,0x14019d1a0,3,void TESFaction::SetPlayerEnemyCallback(TESFaction* this)
+14280,0x14018d120,0x14019ce50,3,void TESActorBaseData::MarkFactionsAgainstPlayer(std::uint32_t a_type)
+14284,0x14018d430,0x14019d160,3,void TESFaction::SetFactionAttackCallback()
+14285,0x14018d450,0x14019d180,3,void TESFaction::SetFactionMurderCallback()
+14286,0x14018d470,0x14019d1a0,3,void TESFaction::SetPlayerEnemyCallback()
 14315,0x14018dc20,0x14019d950,2,void TESAIForm::ClearDataComponent()
 14316,0x14018dc30,0x14019d960,2,void TESAIForm::CopyComponent(BaseFormComponent* a_rhs)
 14341,0x14018e4b0,0x14019e1e0,2,void TESAttackDamageForm::CopyComponent(BaseFormComponent* a_rhs)
@@ -871,7 +871,7 @@ id,sse,vr,status,name
 17213,0x14021fbb0,0x1402314a0,2,"bool TESObjectLIGH::Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount)"
 17215,0x14021fd40,0x140231630,2,void TESObjectLIGH::SaveGame(BGSSaveFormBuffer* a_buf)
 17216,0x14021fd80,0x140231670,2,void TESObjectLIGH::LoadGame(BGSLoadFormBuffer* a_buf)
-17224,0x1402200e0,0x1402319d0,4,void NiPointLight::SetLightAttenuation(float a_radius)
+17224,0x1402200e0,0x1402319d0,3,void NiPointLight::SetLightAttenuation(std::uint32_t a_radius)
 17241,0x140220680,0x140231fa0,2,"const char* ConcreteFormFactory<TESObjectLIGH,31>::GetFormName()"
 17243,0x1402206a0,0x140231fc0,2,"const char* ConcreteObjectFormFactory<TESObjectLIGH,31,6,3>::GetObjectName()"
 17248,0x140220750,0x140232070,2,"NiAVObject* TESObject::Clone3D(TESObjectREFR* a_ref, bool a_arg3)"
@@ -1099,7 +1099,7 @@ id,sse,vr,status,name
 18377,0x14025c760,0x14026dc10,3,void TESObjectLAND::ReleaseLoadedLandData(LoadedLandData* a_data)
 18378,0x14025c8f0,0x14026dda0,3,TESObjectLAND::LoadedLandData* TESObjectLAND::LoadedLandData::ctor()
 18379,0x14025ca10,0x14026dec0,3,void TESObjectLAND::LoadedLandData::~LoadedLandData()
-18380,0x14025cba0,0x14026e050,4,"BSTriShape* BuildQuadTriShape(TESObjectLAND::LoadedLandData*, std::uint32_t)"
+18380,0x14025cba0,0x14026e050,3,"BSTriShape* BuildQuadTriShape(TESObjectLAND::LoadedLandData* a_data, std::uint32_t a_quad)"
 18381,0x14025d800,0x14026ecb0,3,"void TESObjectLAND::RemoveQuadTextureLayer(std::uint8_t a_quad, std::uint16_t a_layer, TESObjectLAND::LoadedLandData* a_data)"
 18402,0x14025dec0,0x14026f370,2,"const char* ConcreteFormFactory<TESObjectLAND,72>::GetFormName()"
 18409,0x14025e090,0x14026f540,2,void TESLandTexture::InitializeData()
@@ -1173,7 +1173,7 @@ id,sse,vr,status,name
 18702,0x140270b10,0x140282120,3,"void TESObjectCELL::DetachReference(void* a_context, std::uint32_t* a_handle, std::uint8_t* a_outFlag, void* a_refsOut, void* a_doorsOut)"
 18711,0x140271be0,0x140283200,3,TESObjectCELL::sub_140271BE0
 18755,0x140273ED0,0x1402854C0,4,"void CallsMapMarkerData (int64 a1, int64 **a2)"
-18796,0x1402761f0,0x1402877f0,3,void NavMeshArray::~NavMeshArray(NavMeshArray* a_this)
+18796,0x1402761f0,0x1402877f0,3,void NavMeshArray::~NavMeshArray()
 18843,0x140278920,0x140289f20,4,TESObjectREFR::HandleReferenceReset
 18925,0x14027aad0,0x14028c0d0,2,"const char* ConcreteFormFactory<TESObjectCELL,60>::GetFormName()"
 18926,0x14027aae0,0x14028c0e0,3,BSTSmartPointer<NavMesh> NavMeshArray::FindNavMesh(FormID a_formID)
@@ -1698,7 +1698,7 @@ id,sse,vr,status,name
 23616,0x140345610,0x140354ed0,2,bool BGSRelationship::Load(TESFile* a_mod)
 23617,0x140345800,0x1403550c0,2,void BGSRelationship::InitItemImpl()
 23622,0x140345b40,0x140355400,3,int32_t GetRelationshipLevelFromRank(int32_t a_rank)
-23623,0x140345b80,0x140355440,3,"void TESNPC::SetRelationshipRank(TESNPC* a_other, int32_t a_level)"
+23623,0x140345b80,0x140355440,3,"BGSRelationship* TESNPC::SetRelationshipRank(TESNPC* a_other, std::int32_t a_level)"
 23626,0x140345f50,0x140355810,3,powerof3tweaks::FactionStealing::GetFavorCost
 23629,0x140346000,0x1403558c0,2,void BGSRelationship::SaveGame(BGSSaveFormBuffer* a_buf)
 23630,0x140346090,0x140355950,2,void BGSRelationship::LoadGame(BGSLoadFormBuffer* a_buf)
@@ -1743,16 +1743,16 @@ id,sse,vr,status,name
 23995,0x1403545f0,0x140363eb0,2,void TESFaction::ClearData()
 23996,0x140354670,0x140363f30,2,bool TESFaction::Load(TESFile* a_mod)
 23997,0x140354de0,0x1403646a0,2,void TESFaction::InitItemImpl()
-24003,0x140355500,0x140364dc0,3,"void TESFaction::SetPlayerEnemyFlag(TESFaction* this, bool a_enemy)"
-24004,0x1403555b0,0x140364e70,3,"bool TESFaction::IgnoresCrimeType(TESFaction* this, std::int32_t a_crimeType)"
-24006,0x140355690,0x140364f50,3,"void TESFaction::AddMinorCrime(TESFaction* this, std::int32_t a_amount)"
-24007,0x1403556d0,0x140364f90,3,"void TESFaction::AddMajorCrime(TESFaction* this, std::int32_t a_amount)"
+24003,0x140355500,0x140364dc0,3,void TESFaction::SetPlayerEnemyFlag(bool a_enemy)
+24004,0x1403555b0,0x140364e70,3,bool TESFaction::IgnoresCrimeType(std::int32_t a_crimeType)
+24006,0x140355690,0x140364f50,3,void TESFaction::AddMinorCrime(std::int32_t a_amount)
+24007,0x1403556d0,0x140364f90,3,void TESFaction::AddMajorCrime(std::int32_t a_amount)
 24012,0x140355940,0x140365200,3,"void TESFaction::SetFactionFightReaction(TESFaction* a_faction, FIGHT_REACTION a_fightReaction)"
 24013,0x140355980,0x140365240,2,void TESFaction::SaveGame(BGSSaveFormBuffer* a_buf)
 24014,0x140355a50,0x140365310,2,void TESFaction::LoadGame(BGSLoadFormBuffer* a_buf)
 24015,0x140355b00,0x1403653c0,2,void TESFaction::Revert(BGSLoadFormBuffer* a_buf)
 24022,0x140355fa0,0x140365860,2,void TESDataHandler::InitFactionReactions()
-24023,0x140356030,0x1403658f0,3,"void TESFaction::SetFactionFlag(TESFaction* this, FACTION_DATA::Flag a_flag, bool a_set)"
+24023,0x140356030,0x1403658f0,3,"void TESFaction::SetFactionFlag(FACTION_DATA::Flag a_flag, bool a_set)"
 24027,0x140356480,0x140365d40,2,std::int32_t TESFaction::InitReactions()
 24045,0x140356dc0,0x140366680,2,"const char* ConcreteFormFactory<TESFaction,11>::GetFormName()"
 24048,0x140356e40,0x140366700,2,"const char* ConcreteObjectFormFactory<TESFaction,11,53,5>::GetObjectName()"
@@ -3245,7 +3245,7 @@ id,sse,vr,status,name
 30945,0x1404adf70,0x1404bdfd0,2,static void BGSTerrainChunk::ReleaseNoiseTexture(bool a_release)
 30946,0x1404adfb0,0x1404be010,2,static NiTexture* BGSTerrainChunk::GetNoiseTexture()
 30947,0x1404ae090,0x1404be0f0,3,void BGSTerrainChunk::Prepare()
-30978,0x1404af910,0x1404bf970,4,"uint32_t AddOrRemoveLODWater(bool* a_add, void* a_object, void** a_objectHolder)"
+30978,0x1404af910,0x1404bf970,3,"uint32_t AddOrRemoveLODWater(bool* a_add, void* a_object, void** a_objectHolder)"
 31017,0x1404b2960,0x1404c2a30,3,"void BGSTerrainManager::Update(const NiPoint3& a_viewPos, const std::int32_t& a_updateType)"
 31018,0x1404b2da0,0x1404c2e70,3,NiNode* BGSTerrainManager::GetLODLandRootForLevel(std::uint32_t a_level)
 31022,0x1404b2fd0,0x1404c30a0,2,"BGSTerrainChunk* BGSTerrainManager::GetTerrainChunkForPoint(const NiPoint3& a_pos, bool a_mapTerrain)"
@@ -3975,7 +3975,7 @@ id,sse,vr,status,name
 35598,0x1405b5ef0,0x1405bdb80,4,void Main::SetActive(bool a_active)
 35601,0x1405b6060,0x1405bdcf0,4,NiCamera* Main::WorldRootCamera()
 35605,0x1405b6320,0x1405bdfb0,2,void Main::UpdateSceneComplexCounter()
-35608,0x1405b6470,0x1405be100,4,bool Main::IsRoomVisible(NiNode* a_room)
+35608,0x1405b6470,0x1405be100,3,bool Main::IsRoomVisible(NiNode* a_room)
 35620,0x1405b6dc0,0x1405bee40,3,void Main::SetupPlayerBaseForm()
 35622,0x1405b7050,0x1405befa0,2,void Main::RegisterEventSinks()
 35631,0x1405b85e0,0x1405c05f0,2,std::uint32_t InitTESThread::ThreadProc()
@@ -4016,7 +4016,7 @@ id,sse,vr,status,name
 36195,0x1405CDBF0,0x1405D61F0,2,"Actor* Actor::ctor(Actor *a1, uint8 a2)"
 36196,0x1405cdda0,0x1405d63a0,4,Actor::~Actor
 36197,0x1405cdf80,0x1405d6580,3,void Actor::Predestroy()
-36198,0x1405ce240,0x1405d6840,4,Actor::Load3D
+36198,0x1405ce240,0x1405d6840,3,Actor::Load3D
 36199,0x1405ce530,0x1405d6b30,3,"void Actor::Set3D(NiAVObject* a_object, bool a_queue3DTasks)"
 36215,0x1405cf780,0x1405d7d60,2,void Actor::UpdateLightingProperty(NiAVObject* a_object)
 36217,0x1405cf9b0,0x1405d7f90,3,"BGSSoundDescriptorForm* PlayerCharacter::GetPickupPutdownSound(TESBoundObject* a_object, bool a_pickup, bool a_use)"
@@ -4117,11 +4117,11 @@ id,sse,vr,status,name
 36642,0x1405f4150,0x1405fc880,4,"void ReadFromSaveGame_1405F4150 (Actor * a_this, undefined8 param_2)"
 36643,0x1405f4b40,0x1405fd270,2,void Actor::InitLoadGame(BGSLoadFormBuffer* a_buf)
 36645,0x1405f5cd0,0x1405fe440,2,void Actor::Revert(BGSLoadFormBuffer* a_buf)
-36654,0x1405f6cd0,0x1405ff440,3,std::int32_t Actor::GetMinorCrimeTotal(Actor* this)
-36655,0x1405f6df0,0x1405ff560,3,std::int32_t Actor::GetMajorCrimeTotal(Actor* this)
+36654,0x1405f6cd0,0x1405ff440,3,std::int32_t Actor::GetMinorCrimeTotal()
+36655,0x1405f6df0,0x1405ff560,3,std::int32_t Actor::GetMajorCrimeTotal()
 36658,0x1405f7170,0x1405ff8e0,4,FIGHT_REACTION Actor::GetFactionReaction(Actor* a_other)
 36663,0x1405f77c0,0x1405FFF30,3,"Actor::GetAgression(Actor *a1, float a2)"
-36666,0x1405f7850,0x1405fffc0,3,"void Character::UpdateFactionOwnerFriends(Character* this, bool a_add, std::int32_t a_level)"
+36666,0x1405f7850,0x1405fffc0,3,"void Character::UpdateFactionOwnerFriends(bool a_add, std::int32_t a_level)"
 36668,0x1405f7a20,0x140600190,4,"std::int32_t Actor::GetFactionRank(TESFaction* a_faction, bool a_isPlayer)"
 36669,0x1405f7ab0,0x140600220,4,Actor::SetFactionRank
 36678,0x1405f8430,0x140600ba0,3,"void Actor::AddToFaction(TESFaction* a_faction, std::int8_t a_rank)"
@@ -4735,7 +4735,7 @@ id,sse,vr,status,name
 39365,0x14069c2a0,0x1406bc6c0,3,"bool PlayerCharacter::CenterOnCell_Impl(const char* a_cellName, RE::TESObjectCELL* a_cell)"
 39366,0x14069c540,0x1406bc970,3,char PlayerCharacter::UpdateCellTransition()
 39371,0x14069d2c0,0x1406bd770,3,Actor::CanSleepWait
-39372,0x14069d6e0,0x1406bdb90,3,RE::Actor::CanFastTravel
+39372,0x14069d6e0,0x1406bdb90,3,PlayerCharacter::CanFastTravel
 39373,0x14069d9a0,0x1406be070,3,void PlayerCharacter::ExecuteCellTransition()
 39375,0x14069e580,0x1406BEC10,3,"PlayerCharacter::Update(PlayerCharacter *a1, float* a2, float a3)"
 39377,0x14069f3e0,0x1406bfb20,3,void PlayerCharacter::UpdateCameraAndAudioListener()
@@ -4783,8 +4783,8 @@ id,sse,vr,status,name
 39574,0x1406b3110,0x1406d6480,4,"void PlayerCharacter::SetEscaping(bool a_flag, bool a_escaped)"
 39577,0x1406b34e0,0x1406d6850,4,RE::PlayerCharacter::WeaponSwingCallBack_1406B34E0
 39578,0x1406b35c0,0x1406d6930,2,NiPoint3 PlayerCharacter::GetLookingAtLocation()
-39581,0x1406b3730,0x1406d6aa0,3,"void PlayerCharacter::AddFactionOwnerFriend(PlayerCharacter* this, TESFaction* a_faction, std::int32_t a_level)"
-39582,0x1406b3850,0x1406d6bc0,3,"void PlayerCharacter::RemoveFactionOwnerFriend(PlayerCharacter* this, TESFaction* a_faction, std::int32_t a_level)"
+39581,0x1406b3730,0x1406d6aa0,3,"void PlayerCharacter::AddFactionOwnerFriend(TESFaction* a_faction, std::int32_t a_level)"
+39582,0x1406b3850,0x1406d6bc0,3,"void PlayerCharacter::RemoveFactionOwnerFriend(TESFaction* a_faction, std::int32_t a_level)"
 39584,0x1406b3a50,0x1406d6dc0,3,RE::PlayerCharacter::IsAllowedToTakeItemWithValue
 39612,0x1406b52a0,0x1406d8580,3,"TintMask* PlayerCharacter::GetTintMask(std::int32_t a_type, std::int32_t a_index)"
 39614,0x1406b5450,0x1406d8730,3,RE::PlayerCharacter::GetNumTints
@@ -5015,10 +5015,10 @@ id,sse,vr,status,name
 42836,0x140742ef0,0x14076daf0,3,"void HitData::PopulateFromPhysicalHit(Actor* a_src, Actor* a_target, float a_damage, bhkCharacterController::CollisionEvent& a_collisionEvent)"
 42842,0x140743510,0x14076e110,3,RE::HitData::sub_*
 42852,0x140744dd0,0x14076fd10,4,void MissileProjectile::UpdateImpl_140744DD0 (MissileProjectile * a_this)
-42854,0x140745640,0x140770580,3,void ArrowProjectile::BounceOffImpact()
+42854,0x140745640,0x140770580,3,bool ArrowProjectile::BounceOffImpact()
 42855,0x140745ae0,0x140770a20,3,void ArrowProjectile::AttachImpaledProjectile()
 42856,0x140746d60,0x140771ca0,3,EnhancedInvisibility::MissileProjectile::sub_140746D60
-42857,0x140747520,0x140772650,3,void ArrowProjectile::UpdateCollisionFilter(NiAVObject* a_object)
+42857,0x140747520,0x140772650,3,void ArrowProjectile::UpdateCollisionFilter(bhkRigidBody* a_body)
 42860,0x140747600,0x140772730,2,void MissileProjectile::SaveGame(BGSSaveFormBuffer* a_buf)
 42861,0x140747650,0x140772780,2,void MissileProjectile::LoadGame(BGSLoadFormBuffer* a_buf)
 42863,0x1407476a0,0x1407727d0,2,void MissileProjectile::FinishLoadGame(BGSLoadFormBuffer* a_buf)
@@ -5572,7 +5572,7 @@ id,sse,vr,status,name
 46039,0x1407bcb40,0x1407e7e90,4,Character::sub_1407BCB40
 46043,0x1407bccd0,0x1407e8020,4,CombatUtilities::CanActorExistInSpace
 46045,0x1407bcd80,0x1407e80d0,2,"void Character::GetAnticipatedLocation(float a_time, NiPoint3* a_outLocation)"
-46050,0x1407bd150,0x1407e84a0,4,"bool CombatUtilities::CheckStraightPath(TESObjectREFR* a_ref, const NiPoint3& a_startPos, NiPoint3& a_endPos, float a_speed, float a_minDistance)"
+46050,0x1407bd150,0x1407e84a0,3,"bool CombatUtilities::CheckStraightPath(TESObjectREFR* a_ref, const NiPoint3& a_startPos, NiPoint3& a_endPos, float a_speed, float a_minDistance)"
 46068,0x1407beb90,0x1407e9ee0,3,"void TESObjectREFR::GetCombatRange(TESObjectREFR* a_this, TESForm* a_form, float* a_min, float* a_max, TESAmmo* a_ammo)"
 46074,0x1407bf260,0x1407ea5b0,4,float TESObjectREFR::GetCombatReach (TESObjectREFR * a_this)
 46089,0x1407c1200,0x1407ec550,3,bool CombatBehavior::CheckTargetChanged()
@@ -5673,9 +5673,9 @@ id,sse,vr,status,name
 46296,0x1407c8910,0x1407f3c60,2,"void CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>::SaveGame(CombatBehaviorThread* a_thread, BGSSaveFormBuffer* a_saveGameBuffer)"
 46298,0x1407c8b40,0x1407f3e90,2,void CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>::Update(CombatBehaviorThread* a_thread)
 46299,0x1407c8b50,0x1407f3ea0,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>::Validate(CombatBehaviorTreeNode* a_node)
-46301,0x1407c8c10,0x1407f3f60,4,void CombatBehaviorTreeNode::ctor_nonvirtual()
+46301,0x1407c8c10,0x1407f3f60,4,CombatBehaviorTreeNode* CombatBehaviorTreeNode::ctor_nonvirtual()
 46302,0x1407c8c40,0x1407f3f90,4,void CombatBehaviorTreeNode::dtor_nonvirtual()
-46304,0x1407c8cb0,0x1407f4000,4,CombatBehaviorTreeNode* CombatBehaviorTreeNode::add_FirstChildren(CombatBehaviorTreeNode* child)
+46304,0x1407c8cb0,0x1407f4000,4,void CombatBehaviorTreeNode::add_FirstChildren(CombatBehaviorTreeNode* a_child)
 46305,0x1407c8d40,0x1407f4090,4,void CombatBehaviorTreeNode::init_childrens_parents(NodeArray& cont_node)
 46306,0x1407c8e10,0x1407f4160,4,CombatBehaviorTreeNode* CombatBehaviorTreeNode::FindChild(const BSFixedString& ch_name)
 46307,0x1407c8e50,0x1407f41a0,4,int32_t CombatBehaviorTreeNode::FindChildIndex(const BSFixedString& ch_name)
@@ -6322,7 +6322,7 @@ id,sse,vr,status,name
 48131,0x14080ba90,0x140836de0,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::Validate(CombatBehaviorTreeNode* a_node)
 48132,0x14080baa0,0x140836df0,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::Validate(CombatBehaviorTreeNode* a_node)
 48133,0x14080bab0,0x140836e00,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::Validate(CombatBehaviorTreeNode* a_node)
-48139,0x14080c020,0x140837370,4,CombatBehaviorContextMelee::StartAttack
+48139,0x14080c020,0x140837370,3,CombatBehaviorContextMelee::StartAttack
 48140,0x14080c6f0,0x140837a40,4,bool CombatBehaviorContextMelee::CheckAttack(CombatAttackData* a_attack)
 48141,0x14080cd10,0x140838060,3,bool CombatBehaviorContextMelee::CheckAttackRange()
 48142,0x14080cee0,0x140838230,3,void CombatBehaviorContextMelee::FinishedAttack()
@@ -6599,7 +6599,6 @@ id,sse,vr,status,name
 49876,0x14084b720,0x140876880,2,void PlayerCamera::ToggleFreeCameraMode(bool a_freezeTime)
 49899,0x14084c870,0x140876ff0,3,"bool PlayerCamera::CheckCameraCollision(NiPoint3& a_pos, bool a_fadeCharacter)"
 49908,0x14084d630,0x140877db0,3,RE::PlayerCamera::UpdateThirdPerson
-49947,0x14084ea70,0x14072c030,0,void PlayerCamera::PushCameraState(CameraState a_state)
 49958,0x14084f2b0,0x140879660,2,void ThirdPersonState::Begin()
 49959,0x14084f3f0,0x1408797a0,2,void ThirdPersonState::End()
 49960,0x14084f490,0x140879840,3,void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
@@ -12168,7 +12167,7 @@ id,sse,vr,status,name
 99693,0x1412b9610,0x1412f7040,3,void ShadowSceneNode::AddLight(RE::BSLight* a_light)
 99694,0x1412b96b0,0x1412f70e0,3,BSLight* ShadowSceneNode::AddOrUpdateActiveLight(BSLight* a_light)
 99696,0x1412b99f0,0x1412f7420,4,"void ShadowSceneNode::AttachObject (ShadowSceneNode * a_this, NiAVObject * a_node)"
-99697,0x1412b9a10,0x1412f7440,4,void ShadowSceneNode::RemoveLight(NiLight* a_light)
+99697,0x1412b9a10,0x1412f7440,3,void ShadowSceneNode::RemoveLight(NiLight* a_light)
 99698,0x1412b9b60,0x1412f7590,3,void ShadowSceneNode::RemoveLight(const NiPointer<BSLight>& a_light)
 99699,0x1412B9C30,0x1412F7660,3,void ShadowSceneNode::UnlinkLight(NiPointer<BSLight>* a_light)
 99701,0x1412b9db0,0x1412f77e0,3,void ShadowSceneNode::ProcessQueuedLights(BSGeometryListCullingProcess* a_cullingProcess)
@@ -12184,9 +12183,9 @@ id,sse,vr,status,name
 99721,0x1412bbee0,0x1412f9960,3,BSLight* ShadowSceneNode::FindActiveLight(NiLight* a_light)
 99722,0x1412bbfb0,0x1412f9a30,3,BSLight* ShadowSceneNode::GetQueuedLight(NiLight* a_light)
 99724,0x1412bc0f0,0x1412f9b70,3,BSShadowLight* ShadowSceneNode::GetShadowCasterLightByIndex(std::int32_t a_index)
-99725,0x1412bc190,0x1412f9c10,4,"float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3* targetPosition, int* numHits, float sunLightLevel, float lightLevel, NiLight* refLight, int shadowBitMask)"
+99725,0x1412bc190,0x1412f9c10,3,"float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3* a_targetPosition, int* a_numHits, float* a_sunLightLevel, float* a_lightLevel, NiLight* a_refLight, int a_shadowBitMask)"
 99728,0x1412bc770,0x1412fa1f0,4,"static void ShadowSceneNode::SetShadowCasterLightArrayEntry(RE::ShadowSceneNode* shadowSceneNode, RE::BSLight* light, uint32_t index, uint32_t unk4)"
-99730,0x1412bc7f0,0x1412fa270,4,void ShadowSceneNode::ClearShadowCasterArray(ShadowSceneNode * a_this)
+99730,0x1412bc7f0,0x1412fa270,3,void ShadowSceneNode::ClearShadowCasterArray()
 99734,0x1412bc9a0,0x1412fa420,3,"void ShadowSceneNode::PropagateRoomVisibility(BSMultiBoundRoom* a_room, BSCullingProcess* a_process, NiFrustumPlanes* a_planes, bool a_resetUnbound, bool a_skipOcclusion)"
 99735,0x1412bd240,0x1412facc0,4,"BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess* a_cullingProcess, BSPortal* a_portal)"
 99736,0x1412bd460,0x1412faee0,3,void ShadowSceneNode::UpdateSunOcclusionPlanes(NiCamera* a_camera)
@@ -12254,7 +12253,7 @@ id,sse,vr,status,name
 99954,0x1412cc730,0x14130b370,3,void BSShaderAccumulator::RenderFirstPersonViewPasses(NiCamera * a_camera)
 99955,0x1412cca10,0x14130b650,3,void BSShaderAccumulator::ReleaseGeometryGroupAt(std::int32_t a_index)
 99956,0x1412cca30,0x14130b670,3,void BSShaderAccumulator::RenderFirstPersonView_Begin()
-99957,0x1412cca70,0x14130b6b0,4,"BSBatchRenderer::GeometryGroup * BSShaderAccumulator::StartGroupingAlphas(BSShaderAccumulator * a_this, NiBound * a_bound)"
+99957,0x1412cca70,0x14130b6b0,3,BSBatchRenderer::GeometryGroup* BSShaderAccumulator::StartGroupingAlphas(NiBound* a_bound)
 99958,0x1412ccad0,0x14130b710,3,"void BSShaderAccumulator::IssueSunOcclusionQuery(BSGeometry * a_geometry, int32_t a_index, NiCamera * a_camera)"
 99960,0x1412ccd90,0x14130b9b0,3,void BSShaderAccumulator::ClearSunOcclusionTests()
 99961,0x1412cce00,0x14130ba20,3,void BSShaderAccumulator::ClearRenderPasses()
@@ -12299,7 +12298,7 @@ id,sse,vr,status,name
 100083,0x1412d2420,0x141311330,2,void BSLightingShaderMaterialFacegen::ClearTextures()
 100085,0x1412d25e0,0x1413114f0,2,uint32_t BSLightingShaderMaterialFacegen::GetTextures(NiSourceTexture** textures)
 100087,0x1412d2690,0x1413115a0,3,BSLightingShaderMaterialFacegenTint* BSLightingShaderMaterialFacegenTint::Ctor()
-100088,0x1412d26d0,0x1413115e0,4,void BSLightingShaderMaterialFacegenTint::~BSLightingShaderMaterialFacegenTint(BSLightingShaderMaterialFacegenTint* a_this)
+100088,0x1412d26d0,0x1413115e0,4,void BSLightingShaderMaterialFacegenTint::~BSLightingShaderMaterialFacegenTint()
 100091,0x1412d27d0,0x1413116e0,2,std::uint32_t BSLightingShaderMaterialFacegenTint::ComputeCRC32(uint32_t srcHash)
 100095,0x1412d28b0,0x1413117c0,3,BSLightingShaderMaterialHairTint* BSLightingShaderMaterialHairTint::Ctor()
 100098,0x1412d29e0,0x1413118f0,2,std::uint32_t BSLightingShaderMaterialHairTint::ComputeCRC32(uint32_t srcHash)
@@ -12351,7 +12350,7 @@ id,sse,vr,status,name
 100299,0x1412dbb80,0x14131ad70,3,"void VolumetricLightingDescriptor::SetQuality(VolumetricLightingDescriptor& this, uint32_t quality)"
 100306,0x1412dc050,0x14131b240,4,"void VolumetricLightingDescriptor::Render (longlong param_1, undefined8 param_2, bool param_3)"
 100308,0x1412dc200,0x14131b3f0,3,void VolumetricLightingDescriptor::Generate(NiCamera* a_camera)
-100309,0x1412dc3a0,0x14131b590,4,void VolumetricLightingDescriptor::Raymarch (VolumetricLightingDescriptor* this)
+100309,0x1412dc3a0,0x14131b590,4,void VolumetricLightingDescriptor::Raymarch()
 100310,0x1412dc510,0x14131b700,3,void VolumetricLightingDescriptor::UpdateGenerateConstants(NiCamera* a_camera)
 100326,0x1412dd610,0x14131ca40,2,bool BSParticleShaderProperty::SetupGeometry(BSGeometry* a_geometry)
 100327,0x1412dd620,0x14131ca50,2,"RenderPassArray* BSParticleShaderProperty::GetRenderPasses(BSGeometry* a_geometry, std::uint32_t a_arg2, BSShaderAccumulator* a_accumulator)"
@@ -12493,7 +12492,7 @@ id,sse,vr,status,name
 100854,0x141308440,0x141349680,3,"void BSBatchRenderer::SetupAndDrawPass(BSRenderPass* a_pass, std::uint32_t a_technique, bool a_alphaTest, std::uint32_t a_renderFlags)"
 100856,0x141308540,0x141349790,4,void BSBatchRenderer::ClearAlphaGeometryGroups()
 100857,0x141308560,0x1413497b0,4,void BSBatchRenderer::SortAlphaGeometryGroups()
-100859,0x1413086c0,0x141349910,3,"bool BSBatchRenderer::BeginPass(std::uint32_t a_technique, BSShader* a_shader, std::uint32_t a_renderFlags)"
+100859,0x1413086c0,0x141349910,3,"bool BSBatchRenderer::BeginPass(std::uint32_t a_technique, BSShader* a_shader)"
 100860,0x141308760,0x1413499b0,4,void ClearBSShaders()
 100870,0x141308fe0,0x14134a230,3,"void BSBatchRenderer::FreePassIndexNode(BSSimpleList<std::uint32_t>::Node* a_node, void* a_pool)"
 100871,0x1413090c0,0x14134a310,4,"LLF::void FUN_1413090c0 (BSBatchRenderer * * param_1, uint param_2)"
@@ -12519,7 +12518,7 @@ id,sse,vr,status,name
 100988,0x1413108c0,0x1413547e0,3,"void BSShaderPropertyLightData::RemoveGeometryFromLights(BSShaderPropertyLightData* this, BSGeometry* a_geometry)"
 100990,0x141310a30,0x141354950,3,"void BSShaderPropertyLightData::AddLight(BSShaderPropertyLightData* this, BSLight* a_light)"
 100991,0x141310bb0,0x141354ad0,3,"void BSShaderPropertyLightData::RemoveLight(BSShaderPropertyLightData* this, BSLight* a_light)"
-100994,0x141310c50,0x141354b60,4,FUN_141310c50
+100994,0x141310c50,0x141354b60,3,FUN_141310c50
 100995,0x141310d30,0x141354c40,3,void BSShaderPropertyLightData::PushLightListFence(BSShaderPropertyLightData* this)
 100996,0x141310d40,0x141354c50,3,void BSShaderPropertyLightData::PopLightListFence(BSShaderPropertyLightData* this)
 100997,0x141310e10,0x141354d20,3,"uint32_t CalculateActiveNonShadowCasterLights(BSShaderPropertyLightData* a_lightData, BSLight** a_lights, uint32_t a_maxCount, int* a_shadowCount, ShadowSceneNode* a_ssn, BSLightingShaderProperty* a_property, bool a_addShadow, bool* a_useShadowSun, bool a_firstPerson, uint32_t a_firstPersonMask, bool a_skipAccumulation)"

@@ -3443,7 +3443,7 @@ sseid,aeid,confidence,name
 18628,19100,3,TESObjectCELL::IsFormCellChild
 18631,19103,1,
 18637,19111,3,TESObjectCELL::LoadTempData
-18638,19112,3,TESObjectCELL::LoadTempDataImpl
+18638,19112,3,TESObjectCELL::LoadTempDataFromFile
 18641,19115,3,TESObjectCELL::SetHasTempData
 18642,19116,1,
 18650,19124,3,WriteRTFCellStatsLog
@@ -5413,7 +5413,7 @@ sseid,aeid,confidence,name
 29611,30443,1,NavMeshObstacleManager::sub_*
 29612,30444,1,
 29613,30445,1,
-29616,30448,1,NavMeshObstacleManager::sub_*
+29616,30448,3,void NavMeshObstacleManager::RemoveDoorRef(TESObjectREFR* a_door)
 29618,30450,1,NavMeshObstacleManager::sub_*
 29619,30451,1,
 29620,30452,3,PrintNavMeshObstacleDebugText
@@ -8124,9 +8124,9 @@ sseid,aeid,confidence,name
 42837,44006,1,
 42842,44014,1,HitData::sub_*
 42845,44017,1,
-42854,44029,3,void ArrowProjectile::BounceOffImpact()
+42854,44029,3,bool ArrowProjectile::BounceOffImpact()
 42855,44030,3,void ArrowProjectile::AttachImpaledProjectile()
-42857,44032,3,void ArrowProjectile::UpdateCollisionFilter(NiAVObject* a_object)
+42857,44032,3,void ArrowProjectile::UpdateCollisionFilter(bhkRigidBody* a_body)
 42860,44035,1,MissileProjectile::SaveGame_*
 42861,44036,1,MissileProjectile::LoadGame_*
 42862,44037,1,MissileProjectile::InitLoadGame_*
@@ -9963,7 +9963,7 @@ sseid,aeid,confidence,name
 49876,50809,3,RE::PlayerCamera::ToggleFreeCameraMode
 49899,50832,1,
 49908,50841,1,
-49947,50880,1,
+49947,50880,1,TESCameraState* PlayerCamera::PushCameraState(CameraState a_state)
 49958,50894,1,
 49960,50896,3,void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>* a_nextState)
 49966,50902,1,
