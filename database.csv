@@ -6746,13 +6746,8 @@ id,sse,vr,status,name
 49738,0x140845660,0x140870910,2,float Character::GetCombatPerchAttackDuration()
 49747,0x140845a10,0x140870cc0,3,FUN_140845a10
 49748,0x140845b30,0x140870de0,4,"float Actor::GetAttackChance(Actor* a_targ, RE::BGSAttackData* a_atkData)"
-49749,0x140845c00,0x140870eb0,3,StaminaNPC::apply_get_CombatSpecialAttackChance
-49750,0x140845c30,0x140870ee0,3,StaminaNPC::apply_get_CombatBlockAttackChance
-49751,0x140845c60,0x140870f10,3,StaminaNPC::apply_get_CombatBlockChance
-49755,0x140845e20,0x1408710d0,3,StaminaNPC::apply_get_CombatBashChance
-49756,0x140845e80,0x140871130,3,StaminaNPC::apply_get_OffensiveBashChance
 49749,0x140845c00,0x140870eb0,3,FUN_140845c00
-49750,0x140845c30,0x140870ee0,3,FUN_140845c30
+49750,0x140845c30,0x140870ee0,3,StaminaNPC::apply_get_CombatBlockAttackChance
 49751,0x140845c60,0x140870f10,3,FUN_140845c60
 49755,0x140845e20,0x1408710d0,3,FUN_140845e20
 49756,0x140845e80,0x140871130,3,FUN_140845e80
