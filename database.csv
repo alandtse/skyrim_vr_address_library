@@ -1236,17 +1236,14 @@ id,sse,vr,status,name
 18695,0x140270340,0x140281950,3,void TESObjectCELL::ClearGrassFade()
 18701,0x1402706e0,0x140281cf0,3,void TESObjectCELL::AttachReferenceStep(std::uint32_t* a_handle)
 18702,0x140270b10,0x140282120,3,"void TESObjectCELL::DetachReference(void* a_context, std::uint32_t* a_handle, std::uint8_t* a_outFlag, void* a_refsOut, void* a_doorsOut)"
-18711,0x140271be0,0x140283200,3,TESObjectCELL::sub_140271BE0
-18735,0x140272d00,0x1402842f0,3,"void AttachReferencesToCells(void* a_references, void* a_functor)"
-18755,0x140273ED0,0x1402854C0,4,"void CallsMapMarkerData (int64 a1, int64 **a2)"
-18796,0x1402761f0,0x1402877f0,3,void NavMeshArray::~NavMeshArray(NavMeshArray* a_this)
-18826,0x140277460,0x140288a60,3,"BSContainer::ForEachResult AttachReferenceToCellVisitor(void* a_functor, NiPointer<TESObjectREFR> a_ref)"
 18707,0x140271520,0x140282b30,2,void TESObjectCELL::InitializeStatics()
 18711,0x140271be0,0x140283200,3,TESObjectCELL::RemoveFromHavokWorld
 18717,0x140271fa0,0x1402835c0,3,void ClearQueuedParticleNodes()
 18718,0x140272080,0x1402836a0,2,void QueueParticleUpdateJobs(JobList* a_jobList)
+18735,0x140272d00,0x1402842f0,3,"void AttachReferencesToCells(void* a_references, void* a_functor)"
 18755,0x140273ED0,0x1402854C0,4,"void CallsMapMarkerData (int64 a1, int64 **a2)"
 18796,0x1402761f0,0x1402877f0,3,void NavMeshArray::~NavMeshArray()
+18826,0x140277460,0x140288a60,3,"BSContainer::ForEachResult AttachReferenceToCellVisitor(void* a_functor, NiPointer<TESObjectREFR> a_ref)"
 18843,0x140278920,0x140289f20,4,TESObjectREFR::HandleReferenceReset
 18925,0x14027aad0,0x14028c0d0,2,"const char* ConcreteFormFactory<TESObjectCELL,60>::GetFormName()"
 18926,0x14027aae0,0x14028c0e0,3,BSTSmartPointer<NavMesh> NavMeshArray::FindNavMesh(FormID a_formID)
@@ -1442,11 +1439,10 @@ id,sse,vr,status,name
 20026,0x1402b20e0,0x1402c3850,4,"TESObjectCELL* TESWorldSpace::GetOrCreateCell(int a_x, int a_y)"
 20028,0x1402b2470,0x1402c3be0,3,"bool TESWorldSpace::GetCellCoordsFromFileByEditorID(const char* a_cellID, std::int32_t& a_outX, std::int32_t& a_outY)"
 20029,0x1402b27a0,0x1402c3f10,3,void TESWorldSpace::UnloadSkyCellAndMaxHeightData()
-20064,0x1402b3990,0x1402c5100,3,bool TESWorldSpace::AddCell(TESObjectCELL* a_cell)
-20065,0x1402b3bd0,0x1402c5340,3,void TESWorldSpace::RemoveCell(TESObjectCELL* a_cell)
-20029,0x1402b27a0,0x1402c3f10,3,void TES::DestroySkyCell(TES* a_tes)
 20042,0x1402b2d30,0x1402c44a0,3,bool TESWorldSpace::HasNoLandscape() const
 20052,0x1402b30b0,0x1402c4820,3,const char* TESWorldSpace::GetWorldMapCloudModel() const
+20064,0x1402b3990,0x1402c5100,3,bool TESWorldSpace::AddCell(TESObjectCELL* a_cell)
+20065,0x1402b3bd0,0x1402c5340,3,void TESWorldSpace::RemoveCell(TESObjectCELL* a_cell)
 20070,0x1402b4600,0x1402c5d70,3,BSPortalGraph* TESWorldSpace::GetPortalGraph()
 20077,0x1402b4e90,0x1402c6600,3,void TESWorldSpace::AddPersistentRef(TESObjectREFR* a_ref)
 20078,0x1402b50b0,0x1402c6820,3,void TESWorldSpace::RemovePersistentRef(TESObjectREFR* a_ref)

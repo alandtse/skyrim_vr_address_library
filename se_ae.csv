@@ -3729,10 +3729,10 @@ sseid,aeid,confidence,name
 20025,20459,1,
 20026,20460,1,
 20029,20463,3,TESWorldSpace::UnloadSkyCellAndMaxHeightData
-20064,20507,3,TESWorldSpace::AddCell
-20065,20508,3,TESWorldSpace::RemoveCell
 20042,20480,2,TESWorldSpace::HasNoLandscape
 20052,20495,2,TESWorldSpace::GetWorldMapCloudModel
+20064,20507,3,TESWorldSpace::AddCell
+20065,20508,3,TESWorldSpace::RemoveCell
 20077,20520,1,
 20078,20521,1,
 20089,20536,3,TESWorldSpace::CollectMapMarkerHandles
@@ -6615,12 +6615,12 @@ sseid,aeid,confidence,name
 35869,36840,3,SceneGraph::SetNearDistance
 35870,36841,2,SceneGraph::ClearCustomNear
 35871,36842,3,SceneGraph::SetFarDistance
+35872,36843,2,SceneGraph::ClearCustomFar
 35891,36862,3,SeenData::IsSeen
 35892,36865,3,SeenData::UpdateSeenBits
 35893,36868,3,SeenData::SnapToGrid
 35894,36870,3,SeenData::GetGridIndices
 35895,36871,3,SeenData::SaveGame
-35872,36843,2,SceneGraph::ClearCustomFar
 35906,36881,1,
 35907,36880,1,
 35910,36879,1,
