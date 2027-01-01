@@ -4705,6 +4705,7 @@ sseid,aeid,confidence,name
 26468,27063,1,
 26497,27093,2,
 26509,27110,1,
+26544,27163,3,BSPointerHandleManager::IsValid
 26561,27192,1,
 26563,27195,1,
 26569,27202,1,
@@ -7522,6 +7523,7 @@ sseid,aeid,confidence,name
 39166,40240,1,BGSLoadGameBuffer::sub_*
 39170,40244,1,
 39175,40249,1,
+39178,40252,3,PlayerCharacter::GetEquippedWeaponsDamage
 39179,40253,3,RE::PlayerCharacter::GetDamage
 39181,40255,3,RE::Actor::DoReset3D
 39186,40260,1,Character::GetFaceAnimationData_*
@@ -8129,6 +8131,7 @@ sseid,aeid,confidence,name
 42627,43795,1,ConeProjectile::LoadGame_*
 42630,43798,1,ConeProjectile::Revert_*
 42631,43799,1,ConeProjectile::Func184_*
+42634,43802,2,bool ConeProjectile::HandleHits(hkpAllCdPointTempCollector* a_collector)
 42635,43803,1,ConeProjectile::Handle3DLoaded_*
 42636,43804,1,ConeProjectile::sub_*
 42638,43806,3,FUN_1407369b0
@@ -8232,6 +8235,7 @@ sseid,aeid,confidence,name
 43007,44198,1,Projectile::sub_*
 43008,44199,1,Projectile::sub_*
 43010,44201,1,TESObjectREFR::sub_*
+43013,44204,2,bool Projectile::HandleHits(hkpAllCdPointTempCollector* a_collector)
 43014,44205,1,Projectile::sub_*
 43020,44211,3,"void Projectile::Update3DTransform(bool a_updateRotation, bool a_applyExtraRotation, NiAVObject* a_object)"
 43021,44212,1,FlameProjectile::sub_*
@@ -9558,6 +9562,7 @@ sseid,aeid,confidence,name
 47983,49041,1,
 47984,49042,1,
 47985,49043,1,
+47987,49044,3,CombatBehaviorAttackLow::Update
 47989,49046,1,
 47991,49049,1,
 48003,49050,1,
@@ -10052,6 +10057,7 @@ sseid,aeid,confidence,name
 50003,50947,1,BarterMenu::sub_*
 50004,50948,1,
 50010,50954,1,
+50011,50955,3,Actor::ShowBarterMenu
 50012,50956,1,BarterMenu::sub_*
 50014,50958,1,BarterMenu::sub_*
 50046,50988,1,
@@ -14047,6 +14053,8 @@ sseid,aeid,confidence,name
 77029,78903,1,
 77030,78904,1,
 77031,78905,1,
+77041,78916,4,bhkBlendCollisionObject::IncForceAdd
+77042,78917,4,bhkBlendCollisionObject::DecForceAdd
 77074,78961,1,
 77094,78982,1,
 77098,78986,1,
@@ -27331,6 +27339,7 @@ sseid,aeid,confidence,name
 514786,400939,3,gLandDataPoolLock
 514893,401037,1,
 514959,401099,3,RE::MenuTopicManager::GetSingleton
+514961,401101,3,BGSFootIkRaycastInterfaceDB::instance
 514977,401117,1,
 515064,401203,1,
 515123,401262,3,RE::BGSImpactManager::Singleton
