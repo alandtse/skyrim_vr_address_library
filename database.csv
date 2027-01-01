@@ -2177,6 +2177,7 @@ id,sse,vr,status,name
 26489,0x1403dd0e0,0x1403eca80,3,void BSTreeManager::~BSTreeManager()
 26497,0x1403ddc30,0x1403ed5e0,2,"void ProcessTreeUpdateBudget(void* a_unk1, void* a_unk2, bool a_flag)"
 26509,0x1403dec60,0x1403ee610,3,"void BSTreeNode::ComputeTreeLODBlend(std::uintptr_t a_arg1, std::uintptr_t a_arg2, std::uintptr_t a_arg3)"
+26544,0x1403e06d0,0x1403f0080,3,bool BSPointerHandleManager::IsValid(const RefHandle& a_handle)
 26555,0x1403e0de0,0x1403f0790,3,BGSLoadGameBuffer::ReadActorHandle
 26560,0x1403e1110,0x1403f0ac0,3,void ActorValueList::~ActorValueList()
 26561,0x1403e1130,0x1403f0ae0,4,char* ActorValueList::GetActorValueName(ActorValue a_actorValue)
@@ -6401,6 +6402,7 @@ id,sse,vr,status,name
 47983,0x140806ba0,0x140831ef0,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorOrbitDistant>::Validate(CombatBehaviorTreeNode* a_node)
 47984,0x140806bb0,0x140831f00,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::Validate(CombatBehaviorTreeNode* a_node)
 47985,0x140806bc0,0x140831f10,2,bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::Validate(CombatBehaviorTreeNode* a_node)
+47987,0x140806c80,0x140831fd0,3,void CombatBehaviorAttackLow::Update()
 47991,0x140807150,0x1408324a0,2,void CombatBehaviorTreeLowCombat::Initialize()
 48003,0x140807af0,0x140832e40,2,CombatBehaviorTreeNodeObject<CombatBehaviorAttackLow>* CombatBehaviorTreeNodeObject<CombatBehaviorAttackLow>::dtor_deleting(std::uint32_t a_flags)
 48004,0x140807b30,0x140832e80,2,CombatBehaviorTreeNodeObject<CombatBehaviorPursueTarget>* CombatBehaviorTreeNodeObject<CombatBehaviorPursueTarget>::dtor_deleting(std::uint32_t a_flags)
@@ -10907,6 +10909,8 @@ id,sse,vr,status,name
 77029,0x140de5ca0,0x140e3ac70,2,bool bhkBlendCollisionObject::RegisterStreamables(NiStream& a_stream)
 77030,0x140de5cb0,0x140e3ac80,2,void bhkBlendCollisionObject::SaveBinary(NiStream& a_stream)
 77031,0x140de5d40,0x140e3ad10,2,bool bhkBlendCollisionObject::IsEqual(NiObject* a_object)
+77041,0x140de67a0,0x140e3b770,4,void bhkBlendCollisionObject::IncForceAdd()
+77042,0x140de67e0,0x140e3b7b0,4,void bhkBlendCollisionObject::DecForceAdd()
 77074,0x140de85f0,0x140e3d5c0,2,NiObject* bhkLimitedHingeConstraint::CreateClone(NiCloningProcess& a_cloning)
 77091,0x140de8ea0,0x140e3de70,3,void hkMalleableConstraintCinfo::setWrappedConstraintData(hkpConstraintData* a_data)
 77092,0x140de8ec0,0x140e3de90,3,void hkMalleableConstraintCinfo::setStrength(float a_strength)
@@ -20482,6 +20486,7 @@ id,sse,vr,status,name
 514893,0x142eff768,0x142fc4658,4,static Pathing* GetSingleton()
 514923,0x142eff868,0x142fc4758,4,RE::ActorState::UnarmedWeap
 514959,0x142eff988,0x142fc4878,3,MenuTopicManager* GetSingleton()
+514961,0x142eff998,0x142fc4888,3,BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::instance
 514966,0x142eff9c0,0x142fc48b0,3,RE::NiRTTI_REFRSyncController
 514977,0x142effa50,0x142fc4940,3,BSSpinLock TESWorldSpace::CellMapLock
 515064,0x142f000f0,0x142fc4fe0,4,ConsoleLog* GetSingleton()
