@@ -2147,7 +2147,7 @@ sseid,aeid,confidence,name
 13165,13310,1,
 13167,13312,1,
 13171,13316,4,"RE::TES::SetCurrentCell(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_position)"
-13172,13317,3,WashThatBloodOff::Rain::Manager::Leave_Interior
+13172,13317,3,void TES::ResetCellGrid(const NiPoint3* a_pos)
 13176,13321,1,
 13177,13322,3,RE::TES::Getcell
 13178,13323,1,TES::sub_*
@@ -2172,7 +2172,7 @@ sseid,aeid,confidence,name
 13220,13370,1,TES::sub_*
 13221,13371,3,RE::TES::Pick
 13222,13372,1,
-13224,13375,3,po3tweaks::ToggleCollisionFix::ToggleCollision
+13224,13375,3,TES::ToggleCollision
 13226,13377,1,
 13227,13378,3,void TES::PreloadInterior(TESObjectCELL* a_cell)
 13230,13381,4,"void RE::TES::FinishLoad()"
@@ -2241,7 +2241,7 @@ sseid,aeid,confidence,name
 13582,13675,1,
 13583,13676,1,TESObjectCELL::sub_*
 13593,13689,1,
-13594,13690,3,FDGE::Skyrim::LoadWorldData
+13594,13690,3,FUN_140167220
 13597,13693,1,
 13613,13711,3,TESDataHandler::CreateInteriorCell
 13618,13716,1,
@@ -2586,8 +2586,8 @@ sseid,aeid,confidence,name
 15491,15656,1,
 15492,15657,3,BipedAnim::SetRoot
 15494,15659,1,
-15495,15660,3,FEC::UpdateCollision::RemoveNodeFromScene
-15501,15678,3,FEC::ProcessObject::attachArmorAddon
+15495,15660,3,void BipedAnim::DetachNode(NiAVObject* a_node)
+15501,15678,3,"void BipedAnim::AttachBufferedObjects(float a_unk, bool a_flag)"
 15503,15680,2,BipedAnim::CreateEmptySlotAnimationGraphs
 15504,15681,2,BipedAnim::CollectSlotBehaviorGraphData
 15518,15695,3,BipedAnim::GetShieldObject
@@ -2596,7 +2596,7 @@ sseid,aeid,confidence,name
 15529,15706,2,BipedAnim::IsSlotDefaultObject
 15530,15707,2,NiAVObject::GetLightingShaderProperty
 15534,15711,3,BipedAnim::AttachObjectNode
-15535,15712,3,FEC::ProcessGeometry::processAttachedGeometry
+15535,15712,3,BipedAnim::AttachNodeToRoot
 15537,15714,2,BipedAnim::UpdateDismemberPartitionsRecursive
 15540,15717,2,BipedAnim::DisableDismemberPartitionsRecursive
 15541,15718,2,BipedAnim::CreateSlotAnimationGraph
@@ -2605,7 +2605,7 @@ sseid,aeid,confidence,name
 15547,15723,3,RE::NiAVObject::ClearDecals
 15553,15729,2,BSTDeque_ModelHandle_Clear
 15561,15739,2,BipedAnim::ApplySlotTextureSetToGeometry
-15569,15746,1,VampiresCastNoShadow::attach_weapon
+15569,15746,1,NiNode::AttachWeapon
 15576,15753,3,RE::BSDismemberSkinInstance::UpdateDismemberPartion
 15580,15755,1,
 15644,15870,1,
@@ -2632,8 +2632,8 @@ sseid,aeid,confidence,name
 15833,16072,1,
 15855,16095,1,
 15856,16096,1,
-15858,16098,3,papyrus_extender::fave_util::item::favorite
-15859,16099,3,papyrus_extender::fave_util::item::unfavorite
+15858,16098,3,"void InventoryChanges::SetFavorite(InventoryEntryData* a_entry, ExtraDataList* a_itemList)"
+15859,16099,3,"void InventoryChanges::RemoveFavorite(InventoryEntryData* a_entry, ExtraDataList* a_itemList)"
 15866,16106,1,
 15868,16108,3,RE::InventoryChanges::GetItemCount
 15873,16113,1,InventoryChanges::GetEquippedArmorInSlot_*
@@ -3991,7 +3991,7 @@ sseid,aeid,confidence,name
 22346,22821,1,ConsoleFunc::handler::ToggleBorders_*
 22348,22823,1,ConsoleFunc::handler::ToggleSafeZone_*
 22349,22824,1,ConsoleFunc::handler::ToggleSky_*
-22350,22825,3,powerof3tweaks::ToggleCollisionFix::ToggleCollision
+22350,22825,3,ConsoleFunc::handler::ToggleCollision
 22352,22827,1,ConsoleFunc::handler::ToggleDebugText_*
 22353,22828,1,ConsoleFunc::handler::ToggleEventLog_*
 22359,22834,1,ConsoleFunc::handler::ToggleLensFlare_*
@@ -4106,6 +4106,7 @@ sseid,aeid,confidence,name
 22803,23284,1,MagicTarget__ForEachActiveEffectVisitor::dtor_*
 22804,23285,1,TESObjectREFRDef__IAliasFunctor::Func0_*
 22805,23286,1,BSScript::IFunctionArguments::Func0_*
+22825,35855,2,IUIMessageData* UIMessageDataFactory::Create(const BSFixedString& a_name)
 22843,52875,1,
 22844,23301,1,
 22847,23303,2,
@@ -4431,18 +4432,18 @@ sseid,aeid,confidence,name
 24208,24712,1,
 24209,24713,3,TESNPC::UpdateMorphs
 24210,24714,3,TESNPC::UpdateMorph
-24211,24715,3,enhanced_reanimation::TESNPC::Activate
-24212,24716,3,enhanced_reanimation::TESNPC::GetActivateText
+24211,24715,3,"bool TESNPC::Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount)"
+24212,24716,3,"bool TESNPC::GetActivateText(TESObjectREFR* a_activator, BSString& a_dst)"
 24215,24719,1,
 24220,24724,3,TESNPC::UpdateHeadAndHair
 24222,24726,1,TESNPC::sub_*
 24224,24728,1,
 24225,24729,1,
-24228,24732,1,VampiresCastNoShadow::attach_head
+24228,24732,1,"void TESNPC::UpdateHead(Actor* a_actor, NiPointer<BSFaceGenNiNode>* a_faceNode)"
 24229,24733,1,
 24232,24736,1,TESNPC::sub_*
 24233,24737,1,TESNPC::sub_*
-24236,24740,3,FEC::processArmorAttach::PerformNPCDismember
+24236,24740,3,void TESNPC::LoadActor3D(Actor* a_actor)
 24237,24741,1,TESNPC::sub_*
 24238,24742,1,
 24239,24743,1,TESNPC::sub_*
@@ -4649,7 +4650,7 @@ sseid,aeid,confidence,name
 25673,26216,3,bool SkySound::TryResetTimer(uint32_t a_delayMS)
 25674,26217,3,void SkySound::Update(float a_volume)
 25678,26221,1,
-25684,26231,3,papyrus_extender::events::game::weatherevent::target_0x416
+25684,26231,3,FUN_1403b1c80
 25686,26233,3,RE::Sky::GetFog
 25691,26238,1,
 25694,26241,1,
@@ -6179,7 +6180,7 @@ sseid,aeid,confidence,name
 33739,34523,1,MagicTarget::IPostCreationModification::sub_*
 33740,34524,1,
 33741,34525,2,MagicTarget::AddTargetData::CheckAddEffect
-33742,34526,3,papyrus_extender::events::game::magictargetapply_0x1e8
+33742,34526,3,bool MagicTarget::AddTarget(MagicTarget::AddTargetData& a_data)
 33743,34527,3,void MagicTarget::UpdateActiveEffects(float a_delta)
 33749,34533,1,MagicTarget::sub_*
 33751,34535,1,MagicTarget::sub_*
@@ -6209,7 +6210,7 @@ sseid,aeid,confidence,name
 33819,34611,1,SpellItem::sub_*
 33820,34612,1,SpellItem::sub_*
 33821,34613,1,MagicItem::sub_*
-33825,34617,3,enhanced_reanimation::Actor::CanBeReanimated
+33825,34617,3,FUN_140556ce0
 33828,34620,1,
 33831,34623,1,BGSDefaultObjectManager::GetEquipSlot_*
 33832,34624,1,
@@ -6249,7 +6250,7 @@ sseid,aeid,confidence,name
 33940,34737,1,
 33941,34738,1,
 33951,34751,1,
-33956,34750,3,enhanced_reanimation::Reanimate::Start
+33956,34750,3,void ReanimateEffect::Start()
 33957,34746,1,
 33961,34761,1,
 33968,34768,3,Actor* ReferenceEffect::GetTargetActor()
@@ -6479,13 +6480,13 @@ sseid,aeid,confidence,name
 34845,35755,1,
 34846,35756,1,
 34847,35757,1,
-34850,35760,1,Start-on-Save::BuildSaveGameList
+34850,35760,1,bool BGSSaveLoadManager::PopulateSaveList()
 34856,35766,1,
 34857,35767,1,BGSSaveLoadManager::sub_*
 34860,35770,1,BGSSaveLoadManager::sub_*
 34861,35771,1,BGSSaveLoadManager::sub_*
 34862,35772,3,RE::BGSSaveLoadManager::ProcessEvents
-34874,35785,1,RegionalSaveNames::DoNameSave
+34874,35785,1,FUN_14058b830
 34884,35796,3,"void ClearSaveLoadFileEntryList(BSTArray<BGSSaveLoadFileEntry*>& a_list, bool a_freeBuffer)"
 34968,35877,1,
 34984,35890,1,
@@ -6901,7 +6902,7 @@ sseid,aeid,confidence,name
 37513,38455,3,RE::Actor::RestoreActorValue_140620900
 37517,38462,1,
 37520,38465,1,ActorValueOwner::SetBaseActorValue_*
-37523,38468,3,StaminaNPC::damageav
+37523,38468,3,"Actor::ApplyActorValueModifier_140621120(Actor *a1, int32 a_actorValueModifier, int32 a_actorValue, float a_avDelta, Actor *a_attacker)"
 37524,38469,3,RE::Actor::GetActorValueModifier
 37527,38476,1,Actor::RemoveActorValueModifiers_*
 37529,38478,1,Character::sub_*
@@ -6948,7 +6949,7 @@ sseid,aeid,confidence,name
 37630,38583,1,Actor::SetBeenAttacked_*
 37631,38584,1,Actor::sub_*
 37632,38585,1,
-37633,38586,3,papyrus_extender::events::game::weaponhit::actor::target_0x16a
+37633,38586,3,FUN_140626400
 37636,38589,1,Character::sub_*
 37637,38590,1,
 37638,38591,1,
@@ -6959,7 +6960,7 @@ sseid,aeid,confidence,name
 37644,38597,1,Character::sub_*
 37646,38599,1,Actor::sub_*
 37648,38601,1,Character::sub_*
-37650,38603,3,StaminaNPC::apply_meleeBash_cost
+37650,38603,3,"void Actor::ApplyAttackStaminaCost(bool a_leftHand, bool a_flag)"
 37655,38608,1,
 37657,38610,1,
 37658,38612,1,Actor::GetCurrentAmmo_*
@@ -6972,7 +6973,7 @@ sseid,aeid,confidence,name
 37667,38621,1,
 37670,38624,1,
 37671,38625,1,
-37674,38628,3,papyrus_extender::events::game::weaponhit::static::target_0x6C7
+37674,38628,3,FUN_140629090
 37677,38631,1,
 37678,38632,3,void Actor::UpdateBleedout(float a_delta)
 37726,38671,3,RE::CriticalHit::GetEventSource
@@ -7619,7 +7620,7 @@ sseid,aeid,confidence,name
 39411,40486,1,
 39413,40488,1,
 39424,40500,1,
-39425,40501,3,papyrus_extender::papyrus::detail::get_god_mode_impl
+39425,40501,3,bool PlayerCharacter::IsGodMode()
 39428,40504,3,bool PlayerCharacter::IsInvulnerable()
 39447,40523,1,
 39458,40535,1,
@@ -7908,7 +7909,7 @@ sseid,aeid,confidence,name
 41655,42737,1,
 41656,42738,1,DetectionCollector::sub_*
 41658,42741,1,
-41659,42742,3,papyrus_extender::detection::calculatedetection_0x526
+41659,42742,3,FUN_140719990
 41661,42744,1,
 41744,42825,1,RightHandWeaponSheatheHandler::Handle_*
 41745,42826,1,CameraOverrideStartHandler::Handle_*
@@ -8157,7 +8158,7 @@ sseid,aeid,confidence,name
 42634,43802,2,bool ConeProjectile::HandleHits(hkpAllCdPointTempCollector* a_collector)
 42635,43803,1,ConeProjectile::Handle3DLoaded_*
 42636,43804,1,ConeProjectile::sub_*
-42638,43806,3,splashes_of_skyrim::ProjectileManager::ProcessInWater::create_splash
+42638,43806,3,FUN_1407369b0
 42645,43817,1,
 42650,43822,1,
 42651,43823,1,
@@ -8262,9 +8263,9 @@ sseid,aeid,confidence,name
 43014,44205,1,Projectile::sub_*
 43020,44211,3,"void Projectile::Update3DTransform(bool a_updateRotation, bool a_applyExtraRotation, NiAVObject* a_object)"
 43021,44212,1,FlameProjectile::sub_*
-43022,44213,3,papyrus_extender::events::game::weaponhit::projectile::target_0x38d
+43022,44213,3,FUN_1407531c0
 43026,44217,1,TESObjectREFR::sub_*
-43030,44222,3,po3tweaks::ProjectileRange::UpdateCombatThreat
+43030,44222,3,bool Projectile::InitializeProjectile()
 43037,44230,1,HealthDamageFunctor::Func1_*
 43038,44231,1,
 43039,44233,1,
@@ -8583,7 +8584,7 @@ sseid,aeid,confidence,name
 44025,45418,1,CombatMagicCasterArmor::sub_*
 44030,45425,1,
 44035,45431,1,
-44036,45432,3,enhanced_reanimation::CombatMagicCasterReanimate::CheckShouldEquip
+44036,45432,3,"bool CombatMagicCasterReanimate::CheckShouldEquip(CombatController* a_controller, CombatInventoryItemMagic* a_item)"
 44038,45434,1,
 44039,45435,1,
 44040,45436,1,CombatMagicCasterReanimate::sub_*
@@ -10103,7 +10104,7 @@ sseid,aeid,confidence,name
 50119,51050,1,
 50120,51051,1,BookMenu::sub_*
 50121,51052,1,BookMenu::sub_*
-50122,51053,3,papyrus_extender::event::booksread::bookmenu
+50122,51053,3,"void BookMenu::OpenBookMenu(const BSString& a_description, const ExtraDataList* a_extraList, TESObjectREFR* a_ref, TESObjectBOOK* a_book, const NiPoint3& a_pos, const NiMatrix3& a_rot, float a_scale, bool a_useDefaultPos)"
 50123,51054,1,BookMenu::sub_*
 50126,51057,1,
 50127,51058,1,BookMenu::sub_*
@@ -10183,11 +10184,11 @@ sseid,aeid,confidence,name
 50406,51321,1,
 50407,51322,1,
 50447,51352,1,
-50449,51354,3,papyrus_extender::event::alchemy_craft
-50450,51355,3,YesImSure::EnchantmentLearned
+50449,51354,3,FUN_14086b980
+50450,51355,3,FUN_14086c640
 50461,51364,1,
-50476,51369,3,YesImSure::constructibleObjectMenu
-50477,51370,3,YesImSure::smithingMenu
+50476,51369,3,FUN_14086e2c0
+50477,51370,3,FUN_14086e490
 50486,51378,1,
 50490,51382,1,
 50491,51383,1,
@@ -10344,29 +10345,29 @@ sseid,aeid,confidence,name
 51077,51956,1,MenuEventHandler::ProcessButton_*
 51079,51958,1,
 51080,51959,1,TESObjectREFR::TryBeginLockPicking_*
-51081,51960,3,LockVariations::Model::RequestModel
+51081,51960,3,FUN_140896ac0
 51082,51961,1,LockpickingMenu::sub_*
 51083,51962,1,
 51085,51964,1,LockpickingMenu::sub_*
 51089,51969,1,LockpickingMenu::sub_*
-51093,51975,3,RememberLockpickAngle::LockpickBreakAddr
-51094,51976,3,LockVariations::Sound::update_pick_angle
-51096,51978,3,LockVariations::Sound::update_lock_angle
-51098,51980,3,LockVariations::Sound::rotate_lock
+51093,51975,3,FUN_1408983e0
+51094,51976,3,FUN_1408987d0
+51096,51978,3,FUN_140898cd0
+51098,51980,3,FUN_140898ff0
 51101,51984,1,
 51102,51986,1,
 51106,51991,1,LockpickingMenu::dtor_*
 51110,51994,1,
 51113,51995,1,FxResponseArgs_6_::GetValues_*
 51114,51996,1,
-51121,52004,3,papyrus_extender::fave_util::magic::favorite
-51122,52005,3,papyrus_extender::fave_util::magic::unfavorite
+51121,52004,3,void MagicFavorites::SetFavorite(TESForm* a_form)
+51122,52005,3,void MagicFavorites::RemoveFavorite(TESForm* a_form)
 51149,52029,1,
 51150,52030,1,
 51223,52098,1,
 51238,52110,1,
 51241,52113,1,
-51246,36604,1,Start-on-Save::DoBeforeNewOrLoad
+51246,52118,1,void MainMenu::StartNewGame(const FxDelegateArgs& a_params)
 51253,52125,3,RE::LoadNewDLCContent
 51358,52202,1,
 51359,52203,1,
@@ -10483,13 +10484,13 @@ sseid,aeid,confidence,name
 52371,53267,2,Journal_SystemTab::SetVersionText
 52372,53268,2,Journal_SystemTab::PopulateHelpTopics
 52373,53269,2,Journal_SystemTab::RequestHelpText
-52374,53270,3,QuickLoot::
+52374,53270,3,void Journal_SystemTab::SaveControls(const FxDelegateArgs& a_params)
 52375,53271,2,Journal_SystemTab::SaveSettings
 52376,53272,2,Journal_SystemTab::ShouldShowKinectTunerOption
 52378,53274,2,Journal_SystemTab::QuickSave
 52379,53275,2,Journal_SystemTab::ModManager
 52380,53276,2,Journal_SystemTab::RequestIsOnPC
-52400,53299,3,QuickLoot::
+52400,53299,3,void Journal_SystemTab::ResetControlsToDefaults(const FxDelegateArgs& a_params)
 52410,53307,2,Journal_SystemTab::RequestGameplayOptions
 52411,53308,2,Journal_SystemTab::RequestDisplayOptions
 52412,53309,2,Journal_SystemTab::RequestAudioOptions
@@ -11096,7 +11097,7 @@ sseid,aeid,confidence,name
 55136,55729,1,SkyrimScript::ScrollCastFunctor::Func5_*
 55137,55737,1,BSScript::NativeFunction2_ScrollItem_bool_TESObjectREFR__TESObjectREFR__::HasStub_*
 55138,55728,1,SkyrimScript::ScrollCastFunctor::Func2_*
-55141,55739,3,FDGE::BSScript::InitializeScriptTypes
+55141,55739,3,FUN_140980190
 55142,55740,1,
 55143,55741,1,
 55147,55745,1,SkyrimScript::CastFunctor::Func4_*
@@ -11179,7 +11180,7 @@ sseid,aeid,confidence,name
 55349,55920,1,BSScript__NativeFunction2_TESForm_void_TESObjectREFR__BSFixedString__::MarshallAndDispatch_140988290
 55350,55921,1,BSScript__NativeFunction2_TESForm_bool_TESObjectREFR__BSFixedString__::MarshallAndDispatch_140988360
 55351,55922,1,
-55352,55923,3,po3tweaks::GameTimers::SetGlobal
+55352,55923,3,papyrus::GlobalVariable::SetValue
 55353,55925,1,
 55360,55931,1,BSScript::NativeFunction0_TESGlobal_float_::HasStub_*
 55361,55932,1,BSScript::NativeFunction1_TESGlobal_void_float_::HasStub_*
@@ -11286,7 +11287,7 @@ sseid,aeid,confidence,name
 55712,56243,1,papyrus::ObjectReference::StopTranslation_*
 55714,56245,1,
 55715,56246,1,
-55945,56489,3,SPID:Distribute::DeathItemManager::Detail::Add_item
+55945,56489,3,FUN_1409a4050
 56081,56498,1,
 56082,56499,1,
 56083,56500,1,
@@ -11378,7 +11379,7 @@ sseid,aeid,confidence,name
 56469,56826,1,
 56470,56827,1,
 56471,56828,1,
-56476,56833,3,DialogueMovementEnabler::isInMenuMode
+56476,56833,3,"bool papyrus::Utility::IsInMenuMode(BSScript::IVirtualMachine* a_vm, VMStackID a_stackID, StaticFunctionTag* a_tag)"
 56602,57006,1,
 56603,57007,1,
 56606,57010,1,
@@ -12231,9 +12232,9 @@ sseid,aeid,confidence,name
 67187,68486,1,
 67194,68493,1,
 67224,68533,1,
-67234,68534,3,QuickLoot::
+67234,68534,3,ControlMap* ControlMap::ControlMap()
 67237,68537,1,
-67240,68540,3,QuickLoot::
+67240,68540,3,void ControlMap::LoadCustomControlMap()
 67243,68543,1,
 67244,68544,1,
 67245,68545,1,
