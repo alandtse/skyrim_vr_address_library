@@ -1,3 +1,10 @@
+## [0.332.1](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.332.0...v0.332.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* correct four VR addresses ([#443](https://github.com/alandtse/skyrim_vr_address_library/issues/443)) ([bac5e06](https://github.com/alandtse/skyrim_vr_address_library/commit/bac5e0698eb47e2df902dc799475771acf6a60e2))
+
 # [0.332.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.331.0...v0.332.0) (2027-01-01)
 
 
