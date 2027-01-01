@@ -157,7 +157,7 @@ id,sse,vr,status,name
 11483,0x14010f5c0,0x14011fba0,3,RE::ExtraDataList::SetInventoryChanges
 11484,0x14010f6e0,0x14011fcc0,2,"void ExtraDataList::SetPackageStartLocation(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_position, float a_rotationZ)"
 11506,0x140111240,0x140121820,3,void ExtraDataList::RemoveFollower()
-11507,0x1401112f0,0x1401218d0,3,BSExtraDataList::RemoveFollower
+11507,0x1401112f0,0x1401218d0,3,void BSExtraDataList::RemoveFollower(ActorHandle* a_handle)
 11530,0x140112700,0x140122ce0,3,void ExtraDataList::SetHeadingTargetRefHandle(ObjectRefHandle& a_handle)
 11565,0x140113ac0,0x1401240a0,3,void ExtraDataList::GetSoundHandle(BSSoundHandle* a_out)
 11632,0x1401171a0,0x140127780,2,TESObjectREFR* BSExtraDataList::GetLinkedRef(BGSKeyword* a_keyword)
@@ -201,7 +201,7 @@ id,sse,vr,status,name
 12210,0x140132bd0,0x140143380,4,DWORD Lock1_140132BD0 (Mutex * a_this)
 12215,0x140132d60,0x140143510,3,BSFixedString** GetStaticEmptyBSFixedString()
 12233,0x1401337a0,0x140144040,4,"void TESObjectREFR::Set3DLocked(NiAVObject* a_object, bool a_queue3DTasks)"
-12244,0x140134040,0x1401448e0,3,TESTexture::SetTextureName
+12244,0x140134040,0x1401448e0,3,void TESTexture::SetTextureName(const char* a_path)
 12272,0x1401349d0,0x140145380,3,RE::ExtraLock::REFR_LOCK::GetLockLevel
 12274,0x140134af0,0x1401454a0,4,REFR_LOCK::SetLocked
 12279,0x140134ca0,0x140145650,2,bool ExtraLock::IsNotEqual(const BSExtraData* a_rhs)
@@ -334,7 +334,7 @@ id,sse,vr,status,name
 13258,0x14015ad30,0x14016b7f0,3,"void TES::ResetOcclusionVisibility(BSCullingProcess* a_process, bool a_unused, bool a_resetRoomOccluders)"
 13260,0x14015af70,0x14016ba30,4,"bool NiNode::ToggleMasterParticleAddonNodes(const NiNode* a_node, bool a_enable)"
 13263,0x14015b0e0,0x14016bba0,3,void TES::InitDistantTextureBlending()
-13267,0x14015b240,0x14016bd00,3,ApplyLODFadeOutSettings
+13267,0x14015b240,0x14016bd00,3,void ApplyLODFadeOutSettings()
 13277,0x14015bcb0,0x14016c770,3,void TES::LoadExteriorGrid(TES* a_this)
 13278,0x14015bf70,0x14016ca30,3,void TES::LoadGridCells(TES* a_this)
 13282,0x14015c4d0,0x14016cf90,3,"uint TES::PurgeInteriorBuffer(TES* a_this, bool a_keepCurrent)"
@@ -372,7 +372,7 @@ id,sse,vr,status,name
 13657,0x1401713d0,0x140181b80,3,RE::TESDataHandler::LoadScripts
 13664,0x140171ff0,0x1401827a0,2,void TESDataHandler::UnregisterArchive(const BSFixedString& a_name)
 13671,0x1401726a0,0x140182df0,4,void DataHandler::sub_1401726A0 (TESNPC * param_1)
-13672,0x140172aa0,0x1401831f0,2,TESDataHandler::HotLoadPlugin
+13672,0x140172aa0,0x1401831f0,2,void TESDataHandler::HotLoadPlugin(const char* a_fileName)
 13752,0x140176b20,0x140186b50,3,void NavMeshArray::AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh)
 13755,0x140176c80,0x140186bd0,4,"void FUN_140176c80 (IMemoryHeap__VFTable * param_1, IMemoryHeap__VFTable * * param_2, undefined * param_3, undefined8 param_4)"
 13777,0x1401774e0,0x1401873f0,3,void BSPointerHandleManager::FreeHandle(std::uint32_t* a_handle)
@@ -535,7 +535,7 @@ id,sse,vr,status,name
 14860,0x1401a42b0,0x1401b3fe0,3,bool RefAttachTechniqueInput::AttachArt()
 14861,0x1401a4380,0x1401b40b0,3,bool RefAttachTechniqueInput::DetachArt()
 14862,0x1401a44b0,0x1401b41e0,3,bool RefAttachTechniqueInput::ForEachAttachTechnique(void* a_functor)
-15028,0x1401ad1c0,0x1401bcf10,3,BGSDecalManager::~BGSDecalManager
+15028,0x1401ad1c0,0x1401bcf10,3,void BGSDecalManager::~BGSDecalManager()
 15029,0x1401ad2f0,0x1401bd040,2,"void BGSDecalManager::ApplyDecal(DECAL_CREATION_DATA*, bool, BGSDecalGroup*)"
 15033,0x1401ad900,0x1401bd690,2,void BGSDecalManager::Update()
 15041,0x1401ae1c0,0x1401be040,2,void BGSDecalManager::ClearDecalRenderData()
@@ -544,7 +544,7 @@ id,sse,vr,status,name
 15073,0x1401b02a0,0x1401c02b0,4,void hkpAllRayHitTempCollector::Reset()
 15118,0x1401b13f0,0x1401c1400,3,RE::BGSDecalManager::RemoveItem
 15122,0x1401b16d0,0x1401c16e0,2,"void BGSDecalNode::OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex)"
-15154,0x1401b2140,0x1401c2150,3,BGSDynamicPersistenceManager::DestroySingleton
+15154,0x1401b2140,0x1401c2150,3,void BGSDynamicPersistenceManager::DestroySingleton()
 15156,0x1401b2640,0x1401c2650,3,"void BGSDynamicPersistenceManager::DemoteReferences(BSTArray<BSPointerHandle<TESObjectREFR>>& a_handles, TESForm* a_owner)"
 15157,0x1401b2730,0x1401c2740,3,"bool BGSDynamicPersistenceManager::PromoteReference(TESObjectREFR* a_refr, TESForm* a_owner)"
 15158,0x1401b2910,0x1401c2920,3,"bool BGSDynamicPersistenceManager::DemoteReference(TESObjectREFR* a_refr, TESForm* a_owner, bool a_allowActors = false)"
@@ -622,7 +622,7 @@ id,sse,vr,status,name
 15708,0x1401d4a40,0x1401e55b0,2,"bool GridArray::SetCenter(std::int32_t a_x, std::int32_t a_y)"
 15724,0x1401d5250,0x1401e5de0,3,void GridCellArray::BuildLand3D()
 15725,0x1401d5330,0x1401e5ec0,3,void GridCellArray::UpdateDistantLandBlending()
-15739,0x1401d59c0,0x1401e6560,3,BSPointerHandleManager::ClearActiveHandles
+15739,0x1401d59c0,0x1401e6560,3,void BSPointerHandleManager::ClearActiveHandles()
 15745,0x1401d5c20,0x1401e67c0,4,InventoryEntryData& InventoryEntryData::DeepCopy(const InventoryEntryData& a_other)
 15746,0x1401d5dc0,0x1401e6960,4,void InventoryEntryData::FreeExtraLists()
 15752,0x1401d64e0,0x1401e7080,4,RE::ExtraContainerChanges__get_max_something
@@ -669,8 +669,8 @@ id,sse,vr,status,name
 15967,0x1401ee670,0x1401ff150,3,RE::BSPointerHandleManagerInterface::GetHandle
 15980,0x1401ef330,0x1401ffe10,3,RE::Inventory::GetEventSource
 15991,0x1401efec0,0x1402009a0,4,bool GetWornMaskVisitor::Visit(InventoryEntryData* a_entryData)
-16009,0x1401f03a0,0x140200e80,3,LipSynchAnimDB::InitSingleton
-16010,0x1401f0430,0x140200f10,3,LipSynchAnimDB::ShutdownSingleton
+16009,0x1401f03a0,0x140200e80,3,void LipSynchAnimDB::InitSingleton()
+16010,0x1401f0430,0x140200f10,3,void LipSynchAnimDB::ShutdownSingleton()
 16021,0x1401f0de0,0x1402018c0,4,void* RE::BSIStream::DecompressLipData()
 16023,0x1401f12a0,0x140201d80,4,"undefined8 FUN_1401f12a0 (uint * param_1, float param_2, undefined8 * param_3)"
 16027,0x1401f1cb0,0x140202790,4,FUN_1401f1cb0
@@ -682,7 +682,7 @@ id,sse,vr,status,name
 16081,0x1401f4f20,0x140205a80,4,"bool RE::BSResource::EntryDB<RE::LipSynchAnimDB::DBTraits>::Func3(RE::BSResource::EntryDBBase* a_dbBase, std::uint64_t* a_taskData, std::uint64_t a_arg3, std::uint64_t* a_arg4, std::uint32_t a_flags)"
 16084,0x1401f5390,0x140205ef0,3,RE::LocalMapCamera::Ctor
 16089,0x1401f5750,0x1402062b0,3,RE::LocalMapCamera::SetNorthRotation
-16115,0x1401f7850,0x1402091a0,3,MiscStatManager::Clear
+16115,0x1401f7850,0x1402091a0,3,void MiscStatManager::Clear()
 16119,0x1401f7ae0,0x140209420,3,MiscStatManager::SendStatEvent
 16163,0x1401f99e0,0x14020b320,3,void BSAnimationGraphManager::BSAnimationGraphManager_HasRagdoll(bool* a_out)
 16169,0x1401f9eb0,0x14020b7f0,2,static void ScreenSplatter::InitStaticName()
@@ -718,28 +718,28 @@ id,sse,vr,status,name
 16333,0x140201480,0x140212dd0,2,"void TESRegionDataWeather::CopyFrom(TESRegionData* a_src, std::int32_t a_copy)"
 16334,0x1402015e0,0x140212f30,2,bool TESRegionDataWeather::IsLoaded()
 16371,0x140202c40,0x140214590,3,TESRegionList::GetRegionsAtPoint
-16416,0x140205c50,0x1402175a0,3,TESRegionObjectList::Clear
+16416,0x140205c50,0x1402175a0,3,void TESRegionObjectList::Clear()
 16417,0x140205e50,0x1402177a0,3,TESRegionObjectList::Contains
-16419,0x140205fe0,0x140217930,3,TESRegionObjectList::Copy
-16428,0x140206470,0x140217dc0,3,TESRegionPoint::IsNearlyEqual
-16429,0x1402066b0,0x140218000,3,TESRegionPoint::Copy
-16433,0x140206850,0x1402181a0,3,LineSegmentsIntersect
-16434,0x140206a20,0x140218370,3,IsPointNearSegment
-16438,0x140206c30,0x140218580,3,TESRegionPointList::Load
-16441,0x140206e50,0x1402187a0,3,TESRegionPointList::AddPoint
-16442,0x140207060,0x1402189b0,3,TESRegionPointList::InsertPoint
-16443,0x1402071d0,0x140218b20,3,TESRegionPointList::RemovePoint
-16444,0x140207320,0x140218c70,3,TESRegionPointList::Clear
-16445,0x1402073f0,0x140218d40,3,TESRegionPointList::MovePoint
-16451,0x140207700,0x140219050,3,TESRegionPointList::IntersectsRect
-16452,0x140207a60,0x1402193b0,3,TESRegionPointList::Copy
-16453,0x140207b70,0x1402194c0,3,TESRegionPointList::IsValid
-16454,0x140207c40,0x140219590,3,TESRegionPointList::CanInsertPoint
-16455,0x140207ce0,0x140219630,3,TESRegionPointList::HasIntersectingEdges
+16419,0x140205fe0,0x140217930,3,TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* a_dest)
+16428,0x140206470,0x140217dc0,3,bool TESRegionPoint::IsNearlyEqual(NiPoint2* a_other)
+16429,0x1402066b0,0x140218000,3,TESRegionPoint* TESRegionPoint::Copy(TESRegionPoint* a_dest)
+16433,0x140206850,0x1402181a0,3,"bool LineSegmentsIntersect(NiPoint2* a_start1, NiPoint2* a_end1, NiPoint2* a_start2, NiPoint2* a_end2)"
+16434,0x140206a20,0x140218370,3,"bool IsPointNearSegment(NiPoint2* a_start, NiPoint2* a_end, NiPoint2* a_point, float a_radius)"
+16438,0x140206c30,0x140218580,3,bool TESRegionPointList::Load(TESFile* a_file)
+16441,0x140206e50,0x1402187a0,3,"bool TESRegionPointList::AddPoint(NiPoint2* a_point, float a_minDistance)"
+16442,0x140207060,0x1402189b0,3,"bool TESRegionPointList::InsertPoint(NiPoint2* a_point, float a_radius)"
+16443,0x1402071d0,0x140218b20,3,"bool TESRegionPointList::RemovePoint(NiPoint2* a_point, float a_radius)"
+16444,0x140207320,0x140218c70,3,void TESRegionPointList::Clear()
+16445,0x1402073f0,0x140218d40,3,"bool TESRegionPointList::MovePoint(NiPoint2* a_from, NiPoint2* a_to, float a_fromRadius, float a_toRadius)"
+16451,0x140207700,0x140219050,3,"bool TESRegionPointList::IntersectsRect(NiPoint2* a_min, NiPoint2* a_max)"
+16452,0x140207a60,0x1402193b0,3,TESRegionPointList* TESRegionPointList::Copy(TESRegionPointList* a_dest)
+16453,0x140207b70,0x1402194c0,3,bool TESRegionPointList::IsValid(bool a_requireThreePoints)
+16454,0x140207c40,0x140219590,3,"bool TESRegionPointList::CanInsertPoint(NiPoint2* a_point, float a_radius)"
+16455,0x140207ce0,0x140219630,3,bool TESRegionPointList::HasIntersectingEdges(bool a_closed)
 16456,0x140207dc0,0x140219710,3,bool TESRegionPointList::ContainsPoint(const NiPoint2* a_point)
 16457,0x140207fd0,0x140219920,3,TESRegionPointList::GetEdgeFalloffWeight
-16459,0x1402082c0,0x140219c10,3,TESRegionPointList::IntersectsSegment
-16460,0x140208350,0x140219ca0,3,TESRegionPointList::GetDistanceToEdge
+16459,0x1402082c0,0x140219c10,3,"bool TESRegionPointList::IntersectsSegment(NiPoint2* a_start, NiPoint2* a_end)"
+16460,0x140208350,0x140219ca0,3,float TESRegionPointList::GetDistanceToEdge(NiPoint2* a_point)
 16465,0x1402086a0,0x140219ff0,2,void BGSAddonNode::InitializeData()
 16466,0x1402086c0,0x14021a010,2,bool BGSAddonNode::Load(TESFile* a_mod)
 16467,0x140208980,0x14021a2d0,2,void BGSAddonNode::InitItemImpl()
@@ -1182,7 +1182,7 @@ id,sse,vr,status,name
 18523,0x140264f10,0x1402764e0,3,void TESObjectCELL::Unload()
 18536,0x1402654c0,0x140276a90,3,bhkWorld* TESObjectCELL::GetbhkWorld()
 18537,0x1402654e0,0x140276ab0,2,void TESObjectCELL::AddCellMoppToWorld()
-18539,0x140265750,0x140276d20,3,TESObjectCELL::GetCellLandHeight
+18539,0x140265750,0x140276d20,3,"bool TESObjectCELL::GetCellLandHeight(const NiPoint3* a_position, float* a_height)"
 18540,0x1402657a0,0x140276d70,4,TESRegionList* TESObjectCELL::GetRegionList(bool a_createIfMissing)
 18543,0x140265990,0x140276f60,3,"bool TESObjectCELL::GetWaterHeight(const NiPoint3& a_pos, float& a_waterHeight)"
 18548,0x140265dd0,0x1402773a0,3,ImageSpaceBaseData* TESObjectCELL::GetTESImageSpace()
@@ -1833,8 +1833,8 @@ id,sse,vr,status,name
 24083,0x1403589d0,0x140368290,2,NiFormArray* TESIdleForm::GetOrCreateChildIdles()
 24084,0x140358a60,0x140368320,2,const char* TESIdleForm::GetFormEditorID()
 24086,0x140358a90,0x140368350,2,"const char* ConcreteFormFactory<TESIdleForm,78>::GetFormName()"
-24089,0x140358bf0,0x1403684b0,3,TESIdleManager::TESIdleManager
-24090,0x140358c60,0x140368520,3,TESIdleManager::~TESIdleManager
+24089,0x140358bf0,0x1403684b0,3,TESIdleManager* TESIdleManager::TESIdleManager()
+24090,0x140358c60,0x140368520,3,void TESIdleManager::~TESIdleManager()
 24104,0x140359760,0x140369020,3,"TESIdleForm* SelectIdleForAction(void* a_idleManager, BGSActionData* a_action)"
 24129,0x14035b130,0x14036a9f0,3,void ScrapArrayBSFixedString_Destroy(void* a_array)
 24156,0x14035c4c0,0x14036bd80,2,void TESNPC::InitializeData()
@@ -1959,7 +1959,6 @@ id,sse,vr,status,name
 24985,0x14038d990,0x14039d1c0,3,RE::TESTopicInfo::ResponseData::PopulateResponseText
 24996,0x14038e3a0,0x14039dc20,2,bool TESTopic::Load(TESFile* a_mod)
 24997,0x14038e7f0,0x14039e070,2,void TESTopic::InitItemImpl()
-25013,0x14038f660,0x14039eee0,3,TESObjectREFR::BuildLinkedDialogueChain
 25014,0x14038f9a0,0x14039f220,3,"DialogueItem* TESTopic::GetDialogueItem(TESObjectREFR* a_source, TESObjectREFR* a_target, TESTopicInfo* a_topicInfo, TESTopic* a_a5, std::uint64_t a_a6)"
 25020,0x140390430,0x14039fcb0,2,const char* TESTopic::GetFormEditorID()
 25021,0x140390450,0x14039fcd0,2,bool TESTopic::SetFormEditorID(const char* a_str)
@@ -2014,9 +2013,9 @@ id,sse,vr,status,name
 25336,0x14039e180,0x1403ada00,2,void ApplyHavokStartupSettings()
 25337,0x14039e1b0,0x1403ada30,3,void bhkCollisionFilter::SetFromBGSCollisionLayers()
 25397,0x14039fa60,0x1403af2e0,3,GetSphereCaster
-25398,0x14039fbd0,0x1403af450,3,DestroySphereCasters
-25400,0x14039fd70,0x1403af650,3,SphereCaster::SphereCaster
-25401,0x14039fdd0,0x1403af6b0,3,SphereCaster::~SphereCaster
+25398,0x14039fbd0,0x1403af450,3,void DestroySphereCasters()
+25400,0x14039fd70,0x1403af5f0,3,SphereCaster::SphereCaster
+25401,0x14039fdd0,0x1403af6b0,3,void SphereCaster::~SphereCaster()
 25415,0x1403a0830,0x1403b03a0,4,void LoadedAreaBound::SetCurrentCell(RE::TESObjectCELL* a_cell)
 25416,0x1403a13d0,0x1403b0f40,4,void LoadedAreaBound::Clear()
 25449,0x1403a4180,0x1403b3cf0,2,void RagdollFurnitureListener::ContactPointCallback(hkpContactPointEvent* a_arg1)
@@ -2129,7 +2128,7 @@ id,sse,vr,status,name
 26206,0x1403d0890,0x1403e01f0,2,void BSFaceGenKeyframeExclusive::Copy(BSFaceGenKeyframe* a_keyframe)
 26217,0x1403d14b0,0x1403e0e10,2,void BSFaceGenKeyframeMultiple::Reset(bool a_initToZero)
 26219,0x1403d15b0,0x1403e0f10,2,void BSFaceGenKeyframeMultiple::Copy(BSFaceGenKeyframe* a_keyframe)
-26245,0x1403d1ee0,0x1403e1840,3,BSFaceGenManager::~BSFaceGenManager
+26245,0x1403d1ee0,0x1403e1840,3,void BSFaceGenManager::~BSFaceGenManager()
 26246,0x1403d1f10,0x1403e1870,2,"void BSFaceGenManager::GetModel(const char* a_modelPath, const char* a_triPath, NiPointer<BSFaceGenModel>& a_out, bool a_loadIfMissing, bool a_unk)"
 26247,0x1403d2090,0x1403e19f0,2,void BSFaceGenManager::PurgeUnusedModels()
 26250,0x1403d2120,0x1403e1a80,2,void BSFaceGenManager::ResetToBaseMorph(NiAVObject* a_geometry)
@@ -2138,7 +2137,7 @@ id,sse,vr,status,name
 26256,0x1403d24f0,0x1403e1e50,3,
 26258,0x1403D2970,0x1403E22E0,4,WhosWho::GetFaceRelatedData
 26259,0x1403d2a60,0x1403e23d0,3,"void BSFaceGenManager::PrepareHeadPartForShaders(BSFaceGenNiNode* a_node, BGSHeadPart* a_headPart, TESNPC* a_npc)"
-26263,0x1403d32c0,0x1403e2c30,3,void QueuedHead::QueueFaceResources(TESNPC* a_npc)
+26263,0x1403d32c0,0x1403e2c30,3,"void BSFaceGenManager::QueueFaceResources(TESNPC* a_npc, std::uint8_t a_priority, QueuedFile* a_parent)"
 26282,0x1403d3e20,0x1403e3790,2,"void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,2>::Run()"
 26291,0x1403d4070,0x1403e39e0,2,BSFaceGenModel* BSFaceGenModel::Ctor()
 26297,0x1403d4400,0x1403e3d70,2,"bool BSFaceGenModel::LoadModel(const char* a_modelPath, const char* a_triPath, bool a_unk)"
@@ -2175,11 +2174,11 @@ id,sse,vr,status,name
 26468,0x1403dc3c0,0x1403ebd30,3,"void ChangeActorHeadPart(Actor* a_actor, BGSHeadPart* a_oldPart, BGSHeadPart* a_newPart)"
 26472,0x1403dc720,0x1403ec090,3,"uint32_t UpdateModelSkin(NiAVObject* a_object, NiColorA** a_color)"
 26473,0x1403dc7e0,0x1403ec150,3,"uint32_t UpdateModelHair(NiAVObject* a_object, NiColorA** a_color)"
-26489,0x1403dd0e0,0x1403eca80,3,BSTreeManager::~BSTreeManager
+26489,0x1403dd0e0,0x1403eca80,3,void BSTreeManager::~BSTreeManager()
 26497,0x1403ddc30,0x1403ed5e0,2,"void ProcessTreeUpdateBudget(void* a_unk1, void* a_unk2, bool a_flag)"
 26509,0x1403dec60,0x1403ee610,3,"void BSTreeNode::ComputeTreeLODBlend(std::uintptr_t a_arg1, std::uintptr_t a_arg2, std::uintptr_t a_arg3)"
 26555,0x1403e0de0,0x1403f0790,3,BGSLoadGameBuffer::ReadActorHandle
-26560,0x1403e1110,0x1403f0ac0,3,ActorValueList::~ActorValueList
+26560,0x1403e1110,0x1403f0ac0,3,void ActorValueList::~ActorValueList()
 26561,0x1403e1130,0x1403f0ae0,4,char* ActorValueList::GetActorValueName(ActorValue a_actorValue)
 26563,0x1403e1230,0x1403f0be0,4,const char* ActorValueList::GetActorValueScriptName(ActorValue av)
 26569,0x1403e1420,0x1403f0dd0,4,ActorValueInfo* ActorValueList::GetActorValueInfo(ActorValue a_actorValue)
@@ -3209,7 +3208,7 @@ id,sse,vr,status,name
 29649,0x14046b340,0x14047b300,2,void NavMeshObstacleManager::AddBodyListeners(bhkRigidBody* a_body)
 29650,0x14046b3f0,0x14047b3b0,2,"bool NavMeshObstacleManager::RemoveBodyListenersCallback(void* a_unused, bhkRigidBody* a_body)"
 29651,0x14046b420,0x14047b3e0,2,void NavMeshObstacleManager::RemoveBodyListeners(bhkRigidBody* a_body)
-29663,0x14046d090,0x14047d050,3,bhkObstacleRemovalListener::entityRemovedCallback
+29663,0x14046d090,0x14047d050,3,void bhkObstacleRemovalListener::entityRemovedCallback(hkpEntity* a_entity)
 29671,0x14046d330,0x14047d2f0,2,"bool ScatterTable::EraseEntryRefCounted(void* a_table, void* a_entries, std::uint32_t a_hash, std::uint32_t* a_key)"
 29672,0x14046d460,0x14047d420,2,"bool ScatterTable::EraseEntryRefCounted64(void* a_table, void* a_entries, std::uint32_t a_hash, std::uint64_t* a_key)"
 29673,0x14046d590,0x14047d550,2,"void NavMeshObstacleManager::GatherTaskPortalEdges(BSTArray<ObstacleTaskData*>* a_tasks, void* a_context)"
@@ -3544,7 +3543,7 @@ id,sse,vr,status,name
 31950,0x1404e69d0,0x1404f6b40,3,"void GetTranslationFromClipData(const ClipInfo& clipInfo, float time, NiPoint3& translation)"
 31951,0x1404e6b30,0x1404f6ca0,3,"bool GetAnimationEndpoint(TESObjectREFR* refr, const ClipInfo& clipInfo, NiPoint3& translation, NiPoint3& rotation_angles, float& end_time, NiPoint3& translation_start, NiPoint3& translation_delta, NiPoint3& rotation_start_angles, NiPoint3& rotate_from_before_angles)"
 31963,0x1404e74d0,0x1404f7740,2,void InitAnimationSingletons()
-31964,0x1404e7650,0x1404f78c0,3,DestroyAnimationSingletons
+31964,0x1404e7650,0x1404f78c0,3,void DestroyAnimationSingletons()
 31971,0x1404e7ae0,0x1404f7d50,4,NiQuaternion* NiQuaternion::MultiplyAssign(const NiQuaternion& a_rhs)
 31973,0x1404e7c60,0x1404f7ed0,4,void* BSScrapArray_32B::begin(void* a_out)
 31974,0x1404e7c80,0x1404f7ef0,4,void* BSScrapArray_32B::end(void* a_out)
@@ -3929,10 +3928,6 @@ id,sse,vr,status,name
 34476,0x140571040,0x1405775e0,3,void MenuTopicManager::StartGreeting()
 34492,0x140571d80,0x140578300,3,const char* TESTopicInfo::GetPrompt()
 34493,0x140571e20,0x1405783a0,3,bool TESTopicInfo::HasPrompt()
-34507,0x1405725a0,0x140578b20,3,VerletClothManager::VerletClothManager
-34508,0x140572620,0x140578ba0,3,VerletClothManager::~VerletClothManager
-34509,0x140572690,0x140578c10,3,VerletClothManager::Update
-34510,0x140572aa0,0x140579020,3,VerletClothManager::AddCloth
 34549,0x140576390,0x14057c960,3,JobList* GetJobListByIndex(std::uint32_t)
 34550,0x1405763b0,0x14057c980,3,bool IsBSTheadLockOwnedByThread(std::int32_t a_thread)
 34553,0x140576540,0x14057cb10,2,void ClearDynamicPreRenderJobListsAndSignal()
@@ -3942,8 +3937,8 @@ id,sse,vr,status,name
 34602,0x1405790a0,0x140580800,4,GetSaveLengthSizeClass
 34604,0x1405790e0,0x140580840,4,Win32FileType::WriteData
 34612,0x140579470,0x140580bd0,3,void BGSSaveLoadFileEntry::dtor()
-34620,0x140579790,0x140580ef0,3,BGSSaveLoadFileEntry::IsQuicksave
-34621,0x1405797d0,0x140580f30,3,BGSSaveLoadFileEntry::IsAutosave
+34620,0x140579790,0x140580ef0,3,bool BGSSaveLoadFileEntry::IsQuicksave()
+34621,0x1405797d0,0x140580f30,3,bool BGSSaveLoadFileEntry::IsAutosave()
 34627,0x140579880,0x140580fe0,3,bool BGSSaveLoadFileEntry::PopulateFileEntryData()
 34634,0x140579b90,0x1405812f0,4,"uint BGSSaveLoadFormIDMap::InsertFormID (BGSSaveLoadFormIDMap * a_this, uint a_formID)"
 34636,0x140579dd0,0x140581590,3,WriteFormIDArray
@@ -4026,7 +4021,7 @@ id,sse,vr,status,name
 35317,0x1405a2930,0x1405a9ff0,3,bool BGSImpactManager::PlayImpactDataSounds(ImpactSoundData& a_impactSoundData)
 35318,0x1405a2a70,0x1405aa130,2,void BGSImpactManager::ProcessCollisionSoundQueue(std::uint32_t a_time)
 35320,0x1405a2c60,0x1405aa320,4,"bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* a_ref, BGSImpactDataSet* a_impactEffect, const BSFixedString& a_nodeName, NiPoint3& a_pickDirection, float a_pickLength, bool a_applyNodeRotation, bool a_useNodeLocalRotation)"
-35358,0x1405a4bb0,0x1405ac270,3,DestroyMoviePlayer
+35358,0x1405a4bb0,0x1405ac270,3,void DestroyMoviePlayer()
 35367,0x1405a4e30,0x1405ac4f0,2,std::uint32_t BGSMoviePlayer::GetScreenWidth()
 35368,0x1405a4e40,0x1405ac500,2,std::uint32_t BGSMoviePlayer::GetScreenHeight()
 35402,0x1405a6230,0x1405ad8f0,4,"void Calendar::Update_1405a6230 (Calendar * a_this, float GameDaysPassed)"
@@ -4096,20 +4091,20 @@ id,sse,vr,status,name
 35622,0x1405b7050,0x1405befa0,2,void Main::RegisterEventSinks()
 35631,0x1405b85e0,0x1405c05f0,2,std::uint32_t InitTESThread::ThreadProc()
 35632,0x1405b8620,0x1405c0630,3,void InitTESThread::WaitForInitialization()
-35635,0x1405b8890,0x1405c08a0,3,WindowProc
+35635,0x1405b8890,0x1405c08a0,3,"LRESULT WindowProc(HWND a_hwnd, UINT a_msg, WPARAM a_wParam, LPARAM a_lParam)"
 35642,0x1405b8f00,0x1405c0f70,3,SettingsOfSkyrim::
 35658,0x1405b9bb0,0x1405c1de0,3,MovementControllerActiveSets* MovementControllerActiveSets::ctor()
-35692,0x1405ba8c0,0x1405c2af0,3,ConsoleLog::~ConsoleLog
+35692,0x1405ba8c0,0x1405c2af0,3,void ConsoleLog::~ConsoleLog()
 35754,0x1405bc350,0x1405c4770,3,void BSFadeNode::RegisterFocusShadowActor()
 35771,0x1405bc830,0x1405c4c10,3,void ClearFocusShadowActors()
-35774,0x1405bc9a0,0x1405c4e00,3,DestroyLODRootNodes
+35774,0x1405bc9a0,0x1405c4e00,3,void DestroyLODRootNodes()
 35825,0x1405beb00,0x1405c6f70,3,void StartVMInitThread()
-35842,0x1405bf400,0x1405c7920,3,FlushAllDeferredReleases
+35842,0x1405bf400,0x1405c7920,3,void FlushAllDeferredReleases()
 35843,0x1405bf5d0,0x1405c7af0,3,HasPendingDeferredReleases
 35869,0x1405c0090,0x1405c85b0,3,void SceneGraph::SetNearDistance(float* a_distance)
-35870,0x1405c00b0,0x1405c85d0,3,SceneGraph::ClearCustomNear
+35870,0x1405c00b0,0x1405c85d0,3,void SceneGraph::ClearCustomNear()
 35871,0x1405c00c0,0x1405c85e0,3,void SceneGraph::SetFarDistance(float a_distance)
-35872,0x1405c00e0,0x1405c8600,3,SceneGraph::ClearCustomFar
+35872,0x1405c00e0,0x1405c8600,3,void SceneGraph::ClearCustomFar()
 35882,0x1405c0610,0x1405c8b30,3,po3tweaks::ScreenshotToConsole::DebugNotification
 35883,0x1405c0710,0x1405c8c30,3,CreateScreenshotRenderTarget
 35885,0x1405c0890,0x1405c8db0,3,WriteScreenshot
@@ -4127,7 +4122,7 @@ id,sse,vr,status,name
 35941,0x1405c3570,0x1405cbb10,3,void TaskQueueInterface::QueueActorKnockParalyze(Actor* a_actor)
 35947,0x1405c39f0,0x1405cbf90,3,"void BSTaskPool::QueueAddHavok(NiAVObject* a_root, bhkWorld* a_world, std::uint32_t a_collisionGroup)"
 35949,0x1405c3b80,0x1405cc120,3,void BSTaskPool::QueueRemoveCollisionFromWorld(NiAVObject* a_root)
-35974,0x1405c4ee0,0x1405cd480,3,TaskQueueInterface::QueueActorSetPosition
+35974,0x1405c4ee0,0x1405cd480,3,"void TaskQueueInterface::QueueActorSetPosition(Actor* a_actor, const NiPoint3* a_position, float a_angle, bool a_arg4)"
 35978,0x1405c5220,0x1405cd7c0,3,"void TaskQueueInterface::QueueAddRipple(float a_scale, const NiPoint3& a_pos)"
 35987,0x1405c58c0,0x1405cde60,2,"void TaskQueueInterface::QueueRemoveSpell(ActorHandle& a_actorHandle, SpellItem* a_spellItem)"
 35991,0x1405c5bf0,0x1405ce190,4,"void TaskQueueInterface::QueueForceWeather(TESWeather* a_weather, bool a_forceOverride)"
@@ -4312,7 +4307,7 @@ id,sse,vr,status,name
 36869,0x140603660,0x14060be70,2,"std::int32_t Actor::StartPathToReference(TESObjectREFR* a_target, float a_walkRunPercent)"
 36870,0x140603990,0x14060c1a0,3,"void Actor::KeepOffsetFromActor(std::uint32_t* a_targetHandle, float* a_offset, float* a_angleOffset, float a_catchUpRadius, float a_followRadius)"
 36872,0x140603b30,0x14060c340,2,Actor::Kill
-36873,0x1406055a0,0x14060ddb0,3,TESObjectREFR::IsHorse
+36873,0x1406055a0,0x14060ddb0,3,bool TESObjectREFR::IsHorse()
 36877,0x1406057c0,0x14060dfd0,3,RE::Actor::IsOnFlyingMount
 36880,0x140605940,0x14060e130,3,Actor::StartMountInteraction
 36881,0x140605b10,0x14060e300,3,Actor::InitiateMountPackage
@@ -4485,7 +4480,7 @@ id,sse,vr,status,name
 37996,0x14063af10,0x140643f20,4,ActorMediator::PerformAction
 37999,0x14063b0f0,0x140644160,4,ActorMediator::PerformComplexAction
 38003,0x14063b2a0,0x140644310,2,void ActorPackage::Reset(Actor* a_actor)
-38004,0x14063b3a0,0x140644410,3,ActorPackage::Clear
+38004,0x14063b3a0,0x140644410,3,void ActorPackage::Clear()
 38005,0x14063b4a0,0x140644510,3,sub_14063B4A0
 38013,0x14063bc20,0x140644c90,3,LogPackageTypeChange
 38017,0x14063bdf0,0x140644e60,2,"void ActorPackage::ReleasePackage(void* a_handler, void* a_args)"
@@ -4933,7 +4928,6 @@ id,sse,vr,status,name
 39668,0x1406b8b80,0x1406dc1f0,2,bool PlayerCharacter::PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>& a_nodes)
 39671,0x1406b8ed0,0x1406dc540,2,void PlayerCharacter::ModifyAnimationUpdateData(BSAnimationUpdateData& a_data)
 39709,0x1406ba7f0,0x1406de150,3,ShowDragonLandStatusMessage
-39712,0x1406ba9b0,0x1406de310,3,PlayerCharacter::CommandFlyingMountAttack
 40056,0x1406c7d60,0x1406ee380,3,BSTEventSource<LocationDiscovery::Event>* LocationDiscovery::GetEventSource()
 40060,0x1406c8120,0x1406ee740,3,BSTEventSource<ShoutAttack::Event>* ShoutAttack::GetEventSource()
 40230,0x1406ce720,0x1406f5bf0,3,"void Actor::ProcessVATSAttack(MagicCaster* a_caster, bool a_hasTargetAnim, TESObjectREFR* a_target, bool a_leftHand)"
@@ -4957,7 +4951,7 @@ id,sse,vr,status,name
 40321,0x1406d7330,0x1406fe1d0,3,"void ProcessLists::RemoveReferenceFromActorProcesses(TESObjectREFR* a_ref, bool a_destroying)"
 40327,0x1406d9380,0x140700220,4,float ProcessLists::GetSystemTimeClock()
 40330,0x1406d9490,0x140700330,3,"void ProcessLists::StopCombatAndAlarmOnActor(Actor* a_actor, bool a_notAlarm)"
-40351,0x1406db220,0x1407020c0,3,ProcessLists::RemoveTargetFromAllActors
+40351,0x1406db220,0x1407020c0,3,void ProcessLists::RemoveTargetFromAllActors(TESObjectREFR* a_target)
 40354,0x1406db820,0x1407026c0,3,"void ProcessLists::UpdateHighActors(float, bool, JobList*)"
 40356,0x1406dbac0,0x140702960,3,"void InitializeQueuedHighActor(ActorHandle& a_actor, float a_delta, bool a_skipUpdate)"
 40358,0x1406dc0f0,0x140702f90,3,void ProcessLists::UpdatePlayerAnimation()
@@ -4968,7 +4962,7 @@ id,sse,vr,status,name
 40394,0x1406de9a0,0x140705850,4,"std::int16_t ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* a_actor, std::uint32_t& a_LOSCount)"
 40396,0x1406dec50,0x140705b00,3,void ProcessLists::ClearCachedFactionFightReactions()
 40398,0x1406dedb0,0x140705c60,2,"static void BGSOpenCloseForm::NotifyActorsOfOpenedDoor(ProcessLists* a_processLists, TESObjectREFR* a_door)"
-40408,0x1406e01a0,0x140707050,3,ProcessLists::ClearActorMovementArray
+40408,0x1406e01a0,0x140707050,3,void ProcessLists::ClearActorMovementArray()
 40427,0x1406e1010,0x140707e30,3,CommentOnPlayerAction
 40434,0x1406e1740,0x140708560,3,void InsertNearbyActorSortedByDistance(Actor* a_actor)
 40456,0x1406e3020,0x140709e50,4,FUN_1406e3020
@@ -5065,7 +5059,7 @@ id,sse,vr,status,name
 41277,0x140706070,0x14072ced0,3,RE::PlayerControls::RegisterHandler
 41278,0x1407061F0,0x14072d050,3,RE::PlayerControls::UnregisterHandler
 41289,0x140706c10,0x14072dc70,3,void PlayerControls::DispatchInputEvent(InputEvent* a_event)
-41295,0x1407072d0,0x14072e330,3,PlayerControls::UpdatePlayerMoveSpeed
+41295,0x1407072d0,0x14072e330,3,void PlayerControls::UpdatePlayerMoveSpeed()
 41346,0x140708bf0,0x14072FF80,3,"ActivateHandler::sub_140708BF0(ActivateHandler *a1, longlong a2, longlong a3)"
 41349,0x1407090a0,0x140730f60,3,RE::JumpHandler::ProcessButton_1407090A0
 41361,0x1407096b0,0x140732b00,3,AttackBlockHandler::ProcessLeftAttack
@@ -5090,21 +5084,21 @@ id,sse,vr,status,name
 41632,0x140718b50,0x1407434f0,2,void ActorKnowledge::UpdateListeners()
 41633,0x140718d30,0x1407436d0,2,void ActorKnowledge::QueueDetectionUpdate(AITimeStamp a_time)
 41636,0x140718fb0,0x140743950,2,"static void ActorKnowledge::PushBackListener(void* a_listeners, DetectionListener* a_listener)"
-41658,0x140719940,0x1407442e0,3,DestroyStealthDetectionGlobal
+41658,0x140719940,0x1407442e0,3,void DestroyStealthDetectionGlobal()
 41659,0x140719990,0x140744330,2,papyrus_extender::detection::calculatedetection_0x526
 41661,0x14071a190,0x140744b30,4,"bool IsLightAffectingActor(void* detectionGlobal, BSShadowLight*, Actor*, NiPoint3*)"
 41694,0x14071B670,0x140746010,2,"unk_14071B670(__m128 *a1, int64 a2, int64 a3, Actor *a4, float *a5)"
 41778,0x1407220b0,0x14074ca60,3,RE::ArrowReleaseHandler::Handle_1407220B0
 41824,0x1407236c0,0x14074e0d0,3,"std::uint64_t Actor::SetSitSleepStateChoosingFurniture(SIT_SLEEP_STATE* a_state, bool a_keepFurniture)"
 42411,0x14072c300,0x140756d10,3,"bool SendActionAnimEvent(void* a_manager, BGSActionData* a_action)"
-42414,0x14072c4c0,0x140756ed0,3,AnimationObjects::~AnimationObjects
+42414,0x14072c4c0,0x140756ed0,3,void AnimationObjects::~AnimationObjects()
 42420,0x14072cc80,0x140757690,4,AnimObjectSwapper::AnimObjectSwapHook
-42457,0x14072e1c0,0x140758bd0,3,DestroyActorAnimEventSystem
-42476,0x14072f420,0x140759e30,3,ResponseDictionary::ResponseDictionary
+42457,0x14072e1c0,0x140758bd0,3,void DestroyActorAnimEventSystem()
+42476,0x14072f420,0x140759e30,3,void* ResponseDictionary::ResponseDictionary()
 42486,0x14072f6e0,0x14075a0f0,3,"bool Character::GetAnimationEventForAction(TESObjectREFR* a_source, int* a_actionID, BSFixedString* a_eventNameOut)"
-42495,0x14072fa40,0x14075a450,3,BSDirectAtModifierInterface::BSDirectAtModifierInterface
-42503,0x1407300a0,0x14075aab0,3,HavokHitJobs::HavokHitJobs
-42504,0x1407301b0,0x14075abc0,3,HavokHitJobs::~HavokHitJobs
+42495,0x14072fa40,0x14075a450,3,BSDirectAtModifierInterface* BSDirectAtModifierInterface::BSDirectAtModifierInterface()
+42503,0x1407300a0,0x14075aab0,3,HavokHitJobs* HavokHitJobs::HavokHitJobs()
+42504,0x1407301b0,0x14075abc0,3,void HavokHitJobs::~HavokHitJobs()
 42505,0x140730210,0x14075ac20,3,void ProcessHavokHitJobs(HavokHitJobs* a_havokHitJobs)
 42507,0x140730980,0x14075b390,3,bool HavokHitJobs::EndHavokHit(Actor* a_actor)
 42544,0x140732240,0x14075cca0,2,void ArrowProjectile::SaveGame(BGSSaveFormBuffer* a_buf)
@@ -5171,7 +5165,7 @@ id,sse,vr,status,name
 42863,0x1407476a0,0x1407727d0,2,void MissileProjectile::FinishLoadGame(BGSLoadFormBuffer* a_buf)
 42865,0x140747710,0x140772840,3,void ArrowProjectile::RestoreImpale()
 42882,0x1407480a0,0x1407731d0,3,"void MuzzleFlash::Update(float a_delta, Actor* a_actor)"
-42908,0x1407498f0,0x140774a20,3,ProjectileManager::~ProjectileManager
+42908,0x1407498f0,0x140774a20,3,void ProjectileManager::~ProjectileManager()
 42911,0x140749cc0,0x140774df0,2,void ProjectileManager::Update()
 42913,0x140749d50,0x140774e80,2,void ProjectileManager::UpdateImpl(void* a_updateData)
 42914,0x14074a3d0,0x140775650,2,void ProjectileManager::PruneFinishedProjectiles()
@@ -5195,8 +5189,8 @@ id,sse,vr,status,name
 43022,0x1407531c0,0x14077e4e0,2,papyrus_extender::events::game::weaponhit::projectile::target_0x38d
 43030,0x140754820,0x14077fbd0,3,Projectile::InitializeProjectile
 43035,0x140754dc0,0x140780150,3,void Projectile::QueueModelLoads()
-43085,0x140756e90,0x140782220,3,VATS::VATS
-43086,0x140756f60,0x1407822f0,3,VATS::~VATS
+43085,0x140756e90,0x140782220,3,VATS* VATS::VATS()
+43086,0x140756f60,0x1407822f0,3,void VATS::~VATS()
 43087,0x1407570f0,0x140782480,3,void VATS::SetMode(std::uint32_t a_mode)
 43090,0x140757960,0x140782cf0,4,void VATS::QueueCommand()
 43094,0x140757dd0,0x140783160,4,"void VATS::AdvanceCommand(bool a_arg1, bool a_last, bool a_arg3)"
@@ -6877,9 +6871,9 @@ id,sse,vr,status,name
 50726,0x14087f080,0x1408ac890,4,void SendHUDMessage::PopHUDMode(const char* a_hudMode)
 50727,0x14087F090,0x1408AC8A0,3,"void UpdateCrosshairCaveLeaving(bool a_valid, const char *a2)"
 50738,0x14087f970,0x1408ad1e0,4,static void UpdateCrosshairMagicTarget(bool a_valid)
-50739,0x14087fa20,0x1408ad290,3,HUDMenu_QueueSetCrosshairEnabled
+50739,0x14087fa20,0x1408ad290,3,void HUDMenu_QueueSetCrosshairEnabled()
 50741,0x14087fb60,0x1408ad3d0,3,BarterHooks::GoldRemovedMessage
-50745,0x14087fe50,0x1408ad6c0,3,HUDMenu_QueueSetDisplayInfo
+50745,0x14087fe50,0x1408ad6c0,3,void HUDMenu_QueueSetDisplayInfo()
 50747,0x14087fff0,0x1408ad8c0,3,SendHUDMessage::SetHUDMode
 50748,0x1408800c0,0x1408ad9a0,4,undefined8 Handle_1408800C0 (BSTEventSink_UserEventEnabledEvent_ * a_this)
 50751,0x140880160,0x1408ADA40,4,"void HudMenuStrings (int32 a1, struct8 *a2, TESQuest *a3, int64 a4)"
@@ -7076,10 +7070,9 @@ id,sse,vr,status,name
 52055,0x1408da8d0,0x14090b240,4,inline void PlayMenuSound(const BGSSoundDescriptorForm* a_descriptor)
 52063,0x1408dad30,0x14090e100,2,void* GetConsoleCommandQueue()
 52065,0x1408dae20,0x14090E1F0,4,Mutex Console::ProcessConsoleCommandQueue(Mutex* a_queue)
-52077,0x1408db820,0x14090ead0,2,LocalMapMenu::~LocalMapMenu
+52077,0x1408db820,0x14090ead0,2,void LocalMapMenu::~LocalMapMenu()
 52081,0x1408dbf30,0x14090f3c0,3,void LocalMapMenu::UpdateMarkers()
 52089,0x1408dd040,0x140910890,2,bool LocalMapMenu::InputHandler::ProcessMouseMove(MouseMoveEvent* a_event)
-52159,0x1408e0cd0,0x14091d620,2,MapCameraStates::World::ClampToWorldMapBoundary
 52181,0x1408E1AF0,0x140913210,3,"void AppendQuestMarkers(BSTArray<MapMenuMarker>* a_markers, void* a_questTargets, std::uint32_t a_param3)"
 52182,0x1408e1ee0,0x140913610,3,"std::uint32_t TryAddRoutedMarker_1408E1EE0(BSTArray<MapMenuMarker>* a_markers, std::uint32_t* a_handle, TeleportPath* a_path, std::int32_t a_param4, std::int32_t a_routeFlag, char* a_outFlag)"
 52183,0x1408E1FC0,0x1409136F0,3,"std::uint32_t* ResolveRoutedMarkerHandle(std::uint32_t* a_out, std::uint32_t* a_handle, TeleportPath* a_path, int a_routeFlag, bool a_flag)"
@@ -7090,7 +7083,7 @@ id,sse,vr,status,name
 52191,0x1408e2a30,0x140914180,4,const char** MapMenuMarker::GetDisplayName()
 52193,0x1408E2B00,0x140914250,3,bool CompareRouteRootWorldSpaces(TeleportPath* a_path)
 52195,0x1408e2c60,0x1409143b0,3,"std::uint32_t AddMarkerEntry_1408E2C60(BSTArray<MapMenuMarker>* a_markers, std::uint32_t* a_ref, TESFullName* a_name, std::uint32_t a_param4)"
-52207,0x1408e3aa0,0x140915650,2,void MapMenu::CloseHandlers()
+52207,0x1408e3aa0,0x140914e60,2,void MapMenu::~MapMenu()
 52208,0x1408e3d70,0x140915f50,2,RE::MapMenu::MarkerClick
 52213,0x1408e4360,0x140916830,3,"void MapMenu::SetInputHandlersEnabled(bool a_enabled, std::uint32_t a_mask)"
 52214,0x1408e44a0,0x140916980,2,"void MapMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)"
@@ -8398,8 +8391,8 @@ id,sse,vr,status,name
 62430,0x140ae2db0,0x140b1d8b0,4,BSAnimationGraphManager::sub_140AE2DB0
 62431,0x140ae2e80,0x140b1d980,3,"bool QueryAnimations(float a_fromTime, BSFixedString& a_projectName, BSScrapArray<ClipData>& a_clips, std::int32_t a_activeGraphIndex)"
 62432,0x140ae2f80,0x140b1da80,3,"bool QueryAnimations(const BSScrapArray<BSFixedString>& a_events, std::int32_t a_activeGraphIndex, BSFixedString& a_projectName, BSScrapArray<ClipData>& a_clips)"
-62517,0x140ae6b80,0x140b21680,3,BShkbHkxDB::InitSingleton
-62518,0x140ae6c10,0x140b21710,3,BShkbHkxDB::ShutdownSingleton
+62517,0x140ae6b80,0x140b21680,3,void BShkbHkxDB::InitSingleton()
+62518,0x140ae6c10,0x140b21710,3,void BShkbHkxDB::ShutdownSingleton()
 62584,0x140ae9a70,0x140b245d0,4,"BSResource__EntryDB_BShkbHkxDB__DBTraits_::Func3_140AE9A70 (longlong param_1, undefined8 param_2)"
 62618,0x140aeb360,0x140b25ec0,4,ulonglong BShkbAnimationGraph::sub_140AEB360 (BShkbAnimationGraph * a_this)
 62621,0x140aeb8f0,0x140b26450,2,"void BShkbAnimationGraph::PrePhysicsStep(float a_arg1, float a_arg2, void* a_scratch)"
@@ -8584,7 +8577,7 @@ id,sse,vr,status,name
 66385,0x140bede30,0x140c28ce0,4,bool BSSoundHandle::FadeOutAndRelease(std::uint16_t a_fadeTimeMS)
 66391,0x140bee580,0x140c29430,4,RE::BSAudioManager::GetSingleton
 66392,0x140bee590,0x140c29440,4,BSAudio* BSAudioManager::QPlatformInstance
-66397,0x140beec10,0x140c29ac0,3,BSAudioManager::Shutdown
+66397,0x140beec10,0x140c29ac0,3,void BSAudioManager::Shutdown()
 66401,0x140beee70,0x140c29d20,4,RE::BSAudioManager::PlaySoundInt
 66402,0x140beef00,0x140c29db0,4,"void BSAudioManager::BuildSoundDataFromFile(BSSoundHandle& a_soundHandle, const BSResource::ID& a_file, std::uint32_t a_flags, std::uint32_t a_priority)"
 66403,0x140bef020,0x140c29ed0,3,"void BSAudioManager::BuildSoundDataFromEditorID(BSSoundHandle& a_soundHandle, const char* a_editorID, std::uint32_t a_flags)"
@@ -8681,7 +8674,7 @@ id,sse,vr,status,name
 67223,0x140c10860,0x140c4b740,3,RE::Rumble::Update
 67224,0x140c10b30,0x140c4ba30,4,void Rumble::DisableRumble()
 67234,0x140c10dc0,0x140c4d710,4,RE::ControlMap::Ctor
-67235,0x140c10f00,0x140c4d850,3,ControlMap::~ControlMap
+67235,0x140c10f00,0x140c4d850,3,void ControlMap::~ControlMap()
 67237,0x140c10fd0,0x140c4d920,4,void ControlMap::SetGamePadType(PC_GAMEPAD_TYPE a_gamePadType)
 67240,0x140c11430,0x140c4dd80,4,void ControlMap::LoadCustomControlMap()
 67242,0x140c11600,0x140c4df50,3,RE::ControlMap::ProcessButtonEvent
@@ -8698,7 +8691,7 @@ id,sse,vr,status,name
 67254,0x140c120b0,0x140c4ea50,4,void ControlMap::RefreshLinkedMappings()
 67255,0x140C123a0,0x140c4ed40,3,void ControlMap::Clear()
 67299,0x140c14b70,0x140c514e0,4,RE::ButtonEvent::IsDown
-67314,0x140c14fe0,0x140c51910,3,BSInputDeviceManager::~BSInputDeviceManager
+67314,0x140c14fe0,0x140c51910,3,void BSInputDeviceManager::~BSInputDeviceManager()
 67315,0x140c150b0,0x140c519e0,3,void BSInputDeviceManager::PollInputDevices(float a_secsSinceLastFrame)
 67316,0x140c15180,0x140c51ac0,4,"bool BSInputDeviceManager::GetButtonNameFromID(INPUT_DEVICE a_device, std::int32_t a_id, BSFixedString& a_buttonName) const"
 67373,0x140c165e0,0x140c533a0,4,DirectInput8::IDirectInputDevice8A* BSDirectInputManager::CreateDeviceWithGUID(WinAPI::GUID* a_guid)
@@ -8744,10 +8737,10 @@ id,sse,vr,status,name
 67677,0x140c249b0,0x140c698e0,3,
 67697,0x140c25110,0x140c6a040,2,"void NiFile::seek(std::int32_t a_offset, std::int32_t a_from)"
 67698,0x140c251e0,0x140c6a110,2,std::uint32_t NiFile::size()
-67736,0x140c26090,0x140c6afc0,3,NiStaticDataManager::Shutdown
+67736,0x140c26090,0x140c6afc0,3,void NiStaticDataManager::Shutdown()
 67740,0x140c26240,0x140c6b170,4,SetThreadName
 67764,0x140c26af0,0x140c6ba20,2,void NiFile::set_endian_swap(bool a_doSwap)
-67818,0x140c28b30,0x140c6da60,3,BSStringPool::DestroyBucketTable
+67818,0x140c28b30,0x140c6da60,3,void BSStringPool::DestroyBucketTable()
 67819,0x140c28bf0,0x140c6db20,3,BSFixedString* BSFixedString::ctor8(const char* a_data)
 67823,0x140c28d60,0x140c6dc90,3,FUN_140c28d60
 67834,0x140c29510,0x140c6e440,3,BSFixedString* BSFixedString::ctor16(const wchar_t* a_data)
@@ -8757,8 +8750,6 @@ id,sse,vr,status,name
 67852,0x140c2a1b0,0x140c6f0e0,4,"void BSStringPool::CreateEntry(BSStringPool::Entry** a_out, const char* a_string, uint32_t a_bucketAndCrc, uint32_t a_length, int a_allocSize, bool a_wide)"
 67855,0x140c2a4d0,0x140c6f400,3,BSStringPool::BucketTable* BSStringPool::BucketTable::GetSingleton()
 67856,0x140c2a590,0x140c6f4c0,4,"void BSStringPool::GetEntry(BSStringPool::Entry** a_out, const char* a_string, uint32_t a_hash, uint32_t a_length)"
-67861,0x140c2a9a0,0x140c6f8d0,3,ArchiveManager::ArchiveManager
-67862,0x140c2aa50,0x140c6f980,3,ArchiveManager::~ArchiveManager
 67953,0x140c30f40,0x140c75e20,2,std::uint32_t CompressedArchiveFile::size()
 67957,0x140c30f90,0x140c75e70,2,void CompressedArchiveFile::set_endian_swap(bool a_doSwap)
 67988,0x140c31d40,0x140c76c20,3,void JobList::QueueJob()
@@ -8789,13 +8780,13 @@ id,sse,vr,status,name
 68299,0x140c3cd40,0x140c81df0,2,bool BSResource::ArchiveStream::DoGetName(BSFixedString& a_dst)
 68460,0x140c44020,0x140c890d0,4,bool BSResource::UseQueuedLoading()
 68471,0x140c444c0,0x140c89570,3,"const char* BSResource::PrepareName(char* a_buffer, std::uint32_t a_bufferSize, const char* a_name, const char* a_prefix)"
-68474,0x140c44680,0x140c89730,3,BSResource::Init
-68475,0x140c447e0,0x140c89890,3,BSResource::Shutdown
+68474,0x140c44680,0x140c89730,3,void BSResource::Init(bool a_flag)
+68475,0x140c447e0,0x140c89890,3,void BSResource::Shutdown()
 68476,0x140c448b0,0x140c89960,4,"void BSResource::RegisterLocation(Location* a_location, std::uint32_t a_priority)"
 68480,0x140c44a00,0x140c89ab0,4,void BSResource::RegisterGlobalPath (char * a_path)
-68527,0x140c46800,0x140c8b8b0,3,BSResource::DevNull::DevNull
-68529,0x140c469b0,0x140c8ba60,3,BSResource::GlobalPaths::GlobalPaths
-68561,0x140c47840,0x140c8c8f0,3,BSResource::EventSources::EventSources
+68527,0x140c46800,0x140c8b8b0,3,void* BSResource::DevNull::DevNull()
+68529,0x140c469b0,0x140c8ba60,3,void* BSResource::GlobalPaths::GlobalPaths()
+68561,0x140c47840,0x140c8c8f0,3,void* BSResource::EventSources::EventSources()
 68631,0x140c4a420,0x140c8f4d0,3,BSResource::ID* BSResource::ID::ID(const char* a_path)
 68635,0x140c4a610,0x140c8f6c0,4,void ID::GenerateFromPath(const char* a_path)
 68663,0x140c4b990,0x140c90a40,3,RE::LooseFileStream::Ctor
@@ -10276,7 +10267,7 @@ id,sse,vr,status,name
 74005,0x140d2e090,0x140d76470,2,void QueuedFile::AddChild(QueuedFile* a_child)
 74013,0x140d2e350,0x140d76730,2,QueuedFile* QueuedFile::dtor_deleting()
 74031,0x140d2e880,0x140d76c40,3,"void BSModelDB::ParseModel(BSTSmartPointer<BSResource::Stream>* a_stream, const char* a_modelName, const DBTraits::ArgsType& a_args, NiPointer<NiNode>& a_modelOut, std::uint32_t& a_typeOut)"
-74037,0x140d2ed50,0x140d77110,3,BSModelDB::Shutdown
+74037,0x140d2ed50,0x140d77110,3,void BSModelDB::Shutdown()
 74040,0x140d2f220,0x140d775e0,4,"BSResource::ErrorCode BSModelDB::Demand(const char* a_modelPath, NiPointer<NiNode>& a_modelOut, const DBTraits::ArgsType& a_args)"
 74055,0x140d300f0,0x140d784b0,3,"void BSResource::EntryDB::ProcessLoadQueue(void* a_loadQueue, void* a_context)"
 74078,0x140d30c50,0x140d79010,3,"BSResource::ErrorCode BSModelDB::LoadByName(void* a_entryDB, const char* a_path, void* a_entryOut, bool a_unk, const DBTraits::ArgsType& a_args)"
@@ -10324,7 +10315,7 @@ id,sse,vr,status,name
 74261,0x140d38d10,0x140d811b0,2,void BSValueNode::SaveBinary(NiStream& a_stream)
 74262,0x140d38db0,0x140d81250,2,bool BSValueNode::IsEqual(NiObject* a_object)
 74268,0x140d39060,0x140d81500,2,void BSValueNode::UpdateWorldData(NiUpdateData* a_data)
-74292,0x140d3a7e0,0x140d83770,3,BSTextureDB::Shutdown
+74292,0x140d3a7e0,0x140d83770,3,void BSTextureDB::Shutdown()
 74302,0x140d3adf0,0x140d83d80,2,void BSTextureDB::QueuedHandles::QueuedHandles()
 74366,0x140d3d070,0x140d86000,2,"void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,2>::Run()"
 74369,0x140d3d130,0x140d860c0,2,NiObject* BSWindModifier::CreateClone(NiCloningProcess& a_cloning)
@@ -10819,9 +10810,9 @@ id,sse,vr,status,name
 76354,0x140db81d0,0x140e0d150,3,"void bhkCollisionObject::SetMotionType(std::uint32_t a_motionType, bhkRigidBody* a_body, bool a_activate)"
 76358,0x140db8410,0x140e0d390,2,void bhkWindListener::Update(float a_delta)
 76364,0x140db87e0,0x140e0d760,3,DecalCaster::DecalCaster
-76365,0x140db8840,0x140e0d7c0,3,DecalCaster::~DecalCaster
-76371,0x140db8dd0,0x140e0dd50,3,GetDecalCaster
-76372,0x140db8f20,0x140e0dea0,3,DestroyDecalCasters
+76365,0x140db8840,0x140e0d7c0,3,void DecalCaster::~DecalCaster()
+76371,0x140db8dd0,0x140e0dd50,3,"DecalCaster* GetDecalCaster(float a_size, bool a_create)"
+76372,0x140db8f20,0x140e0dea0,3,void DestroyDecalCasters()
 76421,0x140dbe770,0x140e136f0,3,"bool bhkCharacterController::TryMoveTo(const hkVector4& a_pos, void* a_arg2, bool a_ignoreDepth)"
 76426,0x140dbef90,0x140e13f10,2,float bhkCharRigidBodyController::GetSupportMass()
 76436,0x140dbf630,0x140e145b0,2,bhkCharacterController::UpdateCharacterState
@@ -11207,13 +11198,13 @@ id,sse,vr,status,name
 79359,0x140e7d290,0x140ed94e0,2,"const hkpShape* hkpSimpleMeshShape::GetChildShape(hkpShapeKey a_key, hkpShapeBuffer& a_buffer)"
 79361,0x140e7d380,0x140ed95d0,2,void hkpSimpleMeshShape::InitWeldingInfo(hkpWeldingUtility::WeldingType a_weldingType)
 79363,0x140e7d460,0x140ed96b0,2,"void hkpSimpleMeshShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class)"
-79936,0x140ebdf30,0x140f1a190,3,UI::~UI
+79936,0x140ebdf30,0x140f1a190,3,void UI::~UI()
 79937,0x140ebe150,0x140f1a3b0,4,UI::IsMenuOpen
 79944,0x140ebe510,0x140F1A680,3,"void UI::GetTopMostMenu(RE::UI this, RE::IMenu** a_result, std::uint32_t a_depthLimit)"
 79945,0x140ebe630,0x140f1a770,3,UI::ProcessMessages
 79946,0x140ebf260,0x140f1b430,2,void UI::AdvanceMenuMovies()
 79947,0x140ebf510,0x140f1b750,3,void UI::DrawInterface(UI* a_this)
-80058,0x140ec2fe0,0x140f1fab0,3,UIMessageQueue::~UIMessageQueue
+80058,0x140ec2fe0,0x140f1fab0,3,void UIMessageQueue::~UIMessageQueue()
 80059,0x140ec30f0,0x140f1fbc0,3,RE::UIMessageQueue::ProcessCommands
 80061,0x140ec31d0,0x140f1fca0,4,RE::UIMessageQueue::CreateUIMessageData
 80077,0x140ec3d50,0x140f20820,3,po3tweaks::SitToWait::ProcessMenu
@@ -11270,12 +11261,12 @@ id,sse,vr,status,name
 80295,0x140ecdf50,0x140f2ac40,4,bool BSScaleformExternalTexture::SetTexture(NiTexture* a_texture)
 80298,0x140ece010,0x140f2ad00,4,bool BSScaleformExternalTexture::LoadPNG(const BSFixedString& a_path)
 80300,0x140ece0d0,0x140f2adc0,3,ScaleformTranslationpp::BSScaleformMovieLoaderEx::Ctor
-80301,0x140ece650,0x140f2b340,3,BSScaleformManager::~BSScaleformManager
+80301,0x140ece650,0x140f2b340,3,void BSScaleformManager::~BSScaleformManager()
 80302,0x140ece790,0x140f2b480,3,"bool BSScaleformManager::LoadMovie(IMenu* a_menu, GPtr<GFxMovieView>& a_viewOut, const char* a_fileName, ScaleModeType a_mode, float a_backGroundAlpha)"
 80307,0x140ecee30,0x140f2bb20,4,bool BSScaleformManager::IsValidName(const char* a_name)
 80372,0x140ed06b0,0x140f2d3a0,2,void GFxTranslator::Translate(TranslateInfo* a_translateInfo)
 80446,0x140ed3a50,0x140f2da40,3,GString* GString::ctor(const char* a_str)
-80516,0x140ed6990,0x140f341b0,3,FxDelegate::Respond
+80516,0x140ed6990,0x140f341b0,3,void FxDelegateArgs::Respond(FxResponseArgsBase* a_params)
 80520,0x140ed6ac0,0x140f342e0,3,FxDelegate::Invoke
 80547,0x140ed80b0,0x140f30f20,3,RE::GFxMovieView::InvokeNoReturn
 80585,0x140edac40,0x140f37940,4,"void GMatrix2D::EncloseTransform (GMatrix2D * a_this, void * a_out, void * a_rect)"
@@ -11667,7 +11658,7 @@ id,sse,vr,status,name
 89237,0x1410f0430,0x14114d170,2,bool BSPathBuilder::Build()
 89256,0x1410f40f0,0x141150e30,2,"bool BSPathBuilder::TryFindEdgeGoalLocation(std::uint32_t a_nodeIndex, void* a_edgeRef, void* a_outLocations)"
 89260,0x1410f52b0,0x141151ff0,2,"bool BSPathBuilder::FindClosestBoundaryEdgeLocation(const BSPathingLocation* a_source, const NiPoint3* a_point, BSPathingLocation* a_outLocation, bool a_flag)"
-89360,0x1410fc4e0,0x141159220,3,ActorAvoidBoxManager::~ActorAvoidBoxManager
+89360,0x1410fc4e0,0x141159220,3,void ActorAvoidBoxManager::~ActorAvoidBoxManager()
 89364,0x1410fc9e0,0x141159720,3,void ProcessAvoidBoxChecks()
 89365,0x1410fcbf0,0x141159930,3,std::uint64_t CheckAvoidBox()
 89391,0x1410fe270,0x14115afb0,3,void ObstacleBuildQueue::ctor()
@@ -11815,7 +11806,7 @@ id,sse,vr,status,name
 90704,0x14112f3e0,0x14118c2b0,2,"std::int32_t VelocityObstacle::ObstaclePolygon::IntersectSegment(const NiPoint3& a_start, const NiPoint3& a_end, bool a_arg3, float& a_outT)"
 90766,0x141133760,0x141190630,2,"bool RestoreNavmeshFromObstacleUndoData(void* a_context, BSNavmesh* a_navmesh, void* a_undoData, void* a_arg4)"
 90938,0x14113df60,0x1411983b0,2,void EnsureMemoryHeap()
-90939,0x14113dfe0,0x141198430,3,DestroyBethesdaPlatform
+90939,0x14113dfe0,0x141198430,3,void DestroyBethesdaPlatform()
 97369,0x14122c060,0x141264510,2,"void ObjectBindPolicy::GetAttachedScripts(std::uint64_t a_handle, void* a_out)"
 97370,0x14122c230,0x1412646e0,2,"void* ObjectBindPolicy::FindAttachedScript(void* a_out, std::uint64_t a_handle, void* a_name)"
 97371,0x14122c6f0,0x141264ba0,4,"void ObjectBindPolicy::GetInitialPropertyValues(VMHandle a_handle, const BSFixedString& a_className, BSTScrapHashMap<BSFixedString, Variable>& a_propertyValues, std::uint32_t& a_nonConvertedProperties)"
@@ -12539,8 +12530,8 @@ id,sse,vr,status,name
 100213,0x1412d6bb0,0x141315b40,3,"void BSCullingProcess::DispatchCullAndAccumulate(CullDescriptor* a_job, int a_mode, int a_phase)"
 100216,0x1412d6f20,0x1413162b0,3,void SubmitCullResultsJob(CullDescriptor* a_job)
 100217,0x1412d6f90,0x141316320,3,void FlushAlphaGroupQueueJob(CullDescriptor* a_job)
-100220,0x1412d7040,0x141316480,3,CreateParabolicCullingProcesses
-100221,0x1412d7170,0x1413165b0,3,DestroyParabolicCullingProcesses
+100220,0x1412d7040,0x141316480,3,void CreateParabolicCullingProcesses()
+100221,0x1412d7170,0x1413165b0,3,void DestroyParabolicCullingProcesses()
 100226,0x1412d74b0,0x141316910,2,NiObject* BSWaterShaderProperty::CreateClone(NiCloningProcess& a_cloning)
 100228,0x1412d7600,0x141316a60,2,void BSWaterShaderProperty::LoadBinary(NiStream& a_stream)
 100229,0x1412d76f0,0x141316b50,2,void BSWaterShaderProperty::LinkObject(NiStream& a_stream)
@@ -12556,8 +12547,8 @@ id,sse,vr,status,name
 100263,0x1412d8b60,0x141317fa0,2,void BSBloodSplatterShader::RestoreTechnique(std::uint32_t a_technique)
 100265,0x1412d8bf0,0x141318030,2,"bool BSBloodSplatterShader::SetupTechnique(std::uint32_t a_technique, std::uint32_t a_vrRenderFlags)"
 100267,0x1412d90d0,0x141318510,2,"void BSBloodSplatterShader::RestoreGeometry(BSRenderPass* a_currentPass, std::uint32_t a_renderFlags)"
-100276,0x1412da300,0x1413194f0,3,CreateLensFlareResources
-100277,0x1412da450,0x141319640,3,DestroyLensFlareResources
+100276,0x1412da300,0x1413194f0,3,void CreateLensFlareResources()
+100277,0x1412da450,0x141319640,3,void DestroyLensFlareResources()
 100297,0x1412dbad0,0x14131acc0,3,VolumetricLightingDescriptor& VolumetricLightingDescriptor::GetDescriptor()
 100299,0x1412dbb80,0x14131ad70,3,"void VolumetricLightingDescriptor::SetQuality(VolumetricLightingDescriptor& this, uint32_t quality)"
 100306,0x1412dc050,0x14131b240,4,"void VolumetricLightingDescriptor::Render (longlong param_1, undefined8 param_2, bool param_3)"
@@ -12706,7 +12697,7 @@ id,sse,vr,status,name
 100857,0x141308560,0x1413497b0,4,void BSBatchRenderer::SortAlphaGeometryGroups()
 100859,0x1413086c0,0x141349910,3,"bool BSBatchRenderer::BeginPass(std::uint32_t a_technique, BSShader* a_shader, std::uint32_t a_renderFlags)"
 100860,0x141308760,0x1413499b0,4,void ClearBSShaders()
-100868,0x141308e30,0x14134a080,3,BSBatchRenderer::ClearPassIndexNodePool
+100868,0x141308e30,0x14134a080,3,void BSBatchRenderer::ClearPassIndexNodePool()
 100870,0x141308fe0,0x14134a230,3,"void BSBatchRenderer::FreePassIndexNode(BSSimpleList<std::uint32_t>::Node* a_node, void* a_pool)"
 100871,0x1413090c0,0x14134a310,4,"LLF::void FUN_1413090c0 (BSBatchRenderer * * param_1, uint param_2)"
 100872,0x141309230,0x14134a480,4,"void BSBatchRenderer::AppendPassToGeometryGroup(RE::BSRenderPass* a_pass, std::int32_t a_groupIndex, bool a_front)"
@@ -12907,8 +12898,8 @@ id,sse,vr,status,name
 101821,0x14133e250,0x14137b630,3,BSWin32SystemUtility* BSWin32SystemUtility::GetSingleton()
 101874,0x14133ed50,0x14137c020,3,IsOfficialContentFile
 101884,0x14133f0c0,0x14137c200,3,RE::BSWin32SaveDataSystemUtility::GetSingleton
-101896,0x14133f310,0x14137c450,3,IsAutosaveName
-101897,0x14133f350,0x14137c490,3,IsQuicksaveName
+101896,0x14133f310,0x14137c450,3,bool IsAutosaveName(const char* a_name)
+101897,0x14133f350,0x14137c490,3,bool IsQuicksaveName(const char* a_name)
 101955,0x141340420,0x14137d5b0,2,void BSSaveDataSystemUtility::Entry::Read(const char* a_path)
 101962,0x141340ff0,0x14137e180,4,"longlong **BSWin32SaveDataSystemUtility::Ctor_141340FF0(longlong param_1,longlong **param_2,char *param_3,int param_4)"
 101983,0x141342020,0x14137f290,3,Win32FileType::CommitBuffer
