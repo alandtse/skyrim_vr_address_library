@@ -1,3 +1,23 @@
+# [0.331.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.330.0...v0.331.0) (2027-01-01)
+
+
+### Features
+
+* add terrain, navmesh, menu and topic ids ([#441](https://github.com/alandtse/skyrim_vr_address_library/issues/441)) ([491d7e5](https://github.com/alandtse/skyrim_vr_address_library/commit/491d7e5dcea0974e9814be514ee72906d7a1ffb8))
+
+# [0.330.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.329.0...v0.330.0) (2026-12-31)
+
+
+### Bug Fixes
+
+* correct the places of 39372 and 80298 ([#439](https://github.com/alandtse/skyrim_vr_address_library/issues/439)) ([17a3c78](https://github.com/alandtse/skyrim_vr_address_library/commit/17a3c785926972024c6d70b3af39627554f8644d))
+
+
+### Features
+
+* add NiObjectNET extra data ids ([#438](https://github.com/alandtse/skyrim_vr_address_library/issues/438)) ([b2be688](https://github.com/alandtse/skyrim_vr_address_library/commit/b2be688c3d7a50e3829561e93c56e18d4e355ed3))
+* add VR ids for decal and grass toggle ([#440](https://github.com/alandtse/skyrim_vr_address_library/issues/440)) ([7acf85d](https://github.com/alandtse/skyrim_vr_address_library/commit/7acf85de3733d713351b7274c39c77a0b71be343))
+
 # [0.329.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.328.0...v0.329.0) (2026-12-30)
 
 
