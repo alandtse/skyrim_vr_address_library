@@ -344,15 +344,22 @@ id,sse,vr,status,name
 13541,0x140165660,0x140175da0,3,
 13542,0x140165680,0x140175dc0,3,void* BSTDefaultScatterTable::GetBegin_140165680(void* a_outRange)
 13547,0x140165730,0x140175e70,3,void* BSTDefaultScatterTable::GetEnd_140165730(void* a_outRange)
-13549,0x140165770,0x140175eb0,4,longlong TESWorldSpace::GetCellByCoordinateMask_140165770 (TESWorldSpace * a_this)
+13549,0x140165770,0x140175eb0,4,TESObjectCELL* TESWorldSpace::GetCellFromMap(std::uint32_t a_cellID)
 13594,0x140167220,0x140177940,3,FUN_140167220
 13597,0x140167400,0x140177b20,4,bool TESDataHandler::AddFormToDataHandler(TESForm* a_form)
 13602,0x140167bc0,0x1401782e0,3,void TESDataHandler::CreateHardcodedForms()
 13613,0x14016b430,0x14017bbf0,3,TESObjectCELL* TESDataHandler::CreateInteriorCell(char const* a_editorID)
 13618,0x14016b840,0x14017c000,3,"TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* a_cellID, std::int32_t& a_outX, std::int32_t& a_outY)"
 13620,0x14016bac0,0x14017c4e0,4,"TESObjectCELL* TESDataHandler::CreateCellAt(int a_x, int a_y, TESWorldSpace* a_world, bool a_arg4)"
+13622,0x14016bcc0,0x14017c6e0,3,"void TESDataHandler::UnloadExteriorCell(std::int16_t a_x, std::int16_t a_y, TESWorldSpace* a_worldSpace)"
 13623,0x14016bda0,0x14017c7c0,4,void TESDataHandler::UnloadCell(TESObjectCELL* a_cell)
 13625,0x14016c210,0x14017cc30,3,"ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(TESBoundObject* a_base, const NiPoint3& a_location, const NiPoint3& a_rotation, TESObjectCELL* a_targetCell, TESWorldSpace* a_selfWorldSpace, TESObjectREFR* a_alreadyCreatedRef, BGSPrimitive* a_primitive, const ObjectRefHandle& a_linkedRoomRefHandle, bool a_forcePersist, bool a_arg11)"
+13626,0x14016c930,0x14017d350,3,"TESObjectCELL* TESDataHandler::GetOrCreateExteriorCellAtPosition(NiPoint3& a_position, bool* a_positionSnapped, TESWorldSpace* a_worldSpace)"
+13627,0x14016ca90,0x14017d4b0,3,"bool TESDataHandler::AttachReferenceToExteriorCell(TESObjectCELL* a_cell, TESObjectREFR* a_ref)"
+13628,0x14016cc10,0x14017d630,3,"bool TESDataHandler::AttachReferenceAtPosition(TESObjectREFR* a_ref, TESWorldSpace* a_worldSpace)"
+13629,0x14016cca0,0x14017d6c0,3,"ObjectRefHandle TESDataHandler::CreateProjectileAtLocation(TESBoundObject* a_base, const NiPoint3& a_position, const NiPoint3& a_rotation, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace)"
+13630,0x14016ce10,0x14017d830,3,"ObjectRefHandle TESDataHandler::CreateExplosionAtLocation(TESBoundObject* a_base, const NiPoint3& a_position, const NiPoint3& a_rotation, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace)"
+13631,0x14016d000,0x14017da20,3,"ObjectRefHandle TESDataHandler::CreateHazardAtLocation(TESBoundObject* a_base, const NiPoint3& a_position, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, std::uint8_t a_flag)"
 13633,0x14016d260,0x14017dc80,2,bool TESDataHandler::RemoveFile(TESFile* a_file)
 13635,0x14016d4d0,0x14017def0,3,FormID TESDataHandler::GetNextID()
 13638,0x14016d720,0x14017e0b0,4,"void TESDataHandler::LoadPlugins(TESDataHandler* a_this, char* a_basePath)"
@@ -1059,6 +1066,7 @@ id,sse,vr,status,name
 18105,0x140248570,0x140259c50,2,void BGSShaderParticleGeometryData::ClearData()
 18121,0x140249dd0,0x14025b4b0,2,"const char* ConcreteFormFactory<BGSShaderParticleGeometryData,56>::GetFormName()"
 18123,0x140249df0,0x14025b4d0,2,"const char* ConcreteObjectFormFactory<BGSShaderParticleGeometryData,56,88,7>::GetObjectName()"
+18128,0x140249f60,0x14025b640,3,TESObjectCELL* BGSWorldLocation::GetCell()
 18133,0x14024a0e0,0x14025b7c0,4,sub_14024A0E0
 18135,0x14024a210,0x14025b8f0,2,void BGSWorldLocation::SaveGame(BGSSaveGameBuffer* a_buf)
 18136,0x14024a260,0x14025b940,2,void BGSWorldLocation::LoadGame(BGSLoadGameBuffer* a_buf)
@@ -1189,6 +1197,7 @@ id,sse,vr,status,name
 18553,0x140265fe0,0x1402775b0,3,void TESObjectCELL::SetInterior(bool a_interior)
 18562,0x1402662b0,0x140277880,3,bool TESObjectCELL::IsLandQuadHidden(std::uint32_t a_quad) const
 18568,0x1402665a0,0x140277b70,3,void TESObjectCELL::RemoveReference(TESObjectREFR* a_ref)
+18570,0x140266a40,0x140278010,3,"bool TESObjectCELL::GetMaxHeightAt(const NiPoint3& a_position, float& a_outHeight)"
 18573,0x140266bc0,0x140278190,3,void TESObjectCELL::AddNavMeshObstacles()
 18577,0x140266ed0,0x1402784a0,2,"void TESObjectCELL::RefreshActors(bool a_arg1, bool a_arg2)"
 18590,0x1402678c0,0x140278e90,3,void TESObjectCELL::SetReferenceLightsAttached(bool a_attach)
@@ -1212,6 +1221,9 @@ id,sse,vr,status,name
 18658,0x14026d050,0x14027e630,2,void TESObjectCELL::SaveGame(BGSSaveFormBuffer* a_buf)
 18659,0x14026d120,0x14027e700,2,void TESObjectCELL::LoadGame(BGSLoadFormBuffer* a_buf)
 18660,0x14026d370,0x14027e950,2,void TESObjectCELL::Revert(BGSLoadFormBuffer* a_buf)
+18665,0x14026d6c0,0x14027eca0,3,"void UpdateSeenDataAtPosition(const NiPoint3& a_position, TESObjectCELL* a_cell)"
+18666,0x14026d9e0,0x14027efc0,3,void TESObjectCELL::UpdateSeenData(const NiPoint3& a_position)
+18667,0x14026dfb0,0x14027f590,3,"IntSeenData* TESObjectCELL::GetIntSeenData(std::int8_t a_x, std::int8_t a_y, bool a_create)"
 18669,0x14026e5f0,0x14027fbd0,3,bool TESObjectCELL::IsReferenceListLocked(TESObjectCELL* a_this)
 18677,0x14026e870,0x14027fe50,3,void TESObjectCELL::IncQueuedDistantRefCount()
 18678,0x14026e8f0,0x14027fed0,3,void TESObjectCELL::DecQueuedDistantRefCount()
@@ -1228,8 +1240,10 @@ id,sse,vr,status,name
 18711,0x140271be0,0x140283200,3,TESObjectCELL::RemoveFromHavokWorld
 18717,0x140271fa0,0x1402835c0,3,void ClearQueuedParticleNodes()
 18718,0x140272080,0x1402836a0,2,void QueueParticleUpdateJobs(JobList* a_jobList)
+18735,0x140272d00,0x1402842f0,3,"void AttachReferencesToCells(void* a_references, void* a_functor)"
 18755,0x140273ED0,0x1402854C0,4,"void CallsMapMarkerData (int64 a1, int64 **a2)"
 18796,0x1402761f0,0x1402877f0,3,void NavMeshArray::~NavMeshArray()
+18826,0x140277460,0x140288a60,3,"BSContainer::ForEachResult AttachReferenceToCellVisitor(void* a_functor, NiPointer<TESObjectREFR> a_ref)"
 18843,0x140278920,0x140289f20,4,TESObjectREFR::HandleReferenceReset
 18925,0x14027aad0,0x14028c0d0,2,"const char* ConcreteFormFactory<TESObjectCELL,60>::GetFormName()"
 18926,0x14027aae0,0x14028c0e0,3,BSTSmartPointer<NavMesh> NavMeshArray::FindNavMesh(FormID a_formID)
@@ -1238,6 +1252,7 @@ id,sse,vr,status,name
 18952,0x14027bc30,0x14028d230,2,void BSFadeNode::QueueParticleUpdate()
 18971,0x14027ca40,0x14028e010,2,"NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6>>,NiPointer<BSMultiBoundNode>>>,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6>>,NiPointer<BSMultiBoundNode>>::assign_value"
 18993,0x14027d150,0x14028e720,2,void hkpEntityListener::EntityShapeSetCallback(hkpEntity* a_entity)
+19001,0x14027dd20,0x14028f2f0,3,"void TESObjectCELL::AttachReferenceHandle(ObjectRefHandle& a_handle, bool a_flag)"
 19002,0x14027ddc0,0x14028f390,3,void TESObjectCELL::AttachReference3D(TESObjectREFR* a_ref)
 19024,0x140280160,0x140291770,3,"BSMultiBoundNode* TESObjectCELL::sub_140280160(const ObjectRefHandle& a_handle, bool a_flag)"
 19036,0x1402811c0,0x140292830,2,"BSFadeNode* TESObjectCELL::InitReferenceFade(TESObjectREFR* a_ref, bool a_arg2)"
@@ -1329,6 +1344,7 @@ id,sse,vr,status,name
 19375,0x140298c80,0x1402aa380,3,void TESObjectREFR::ResetInventory_140298C80(TESObjectREFR * param_1)
 19385,0x1402994f0,0x1402aabf0,3,BGSLocation* TESObjectREFR::GetCurrentLocation()
 19390,0x140299790,0x1402aae90,3,TESObjectCELL* TESObjectREFR::GetSaveParentCell() const
+19392,0x140299920,0x1402ab020,3,void TESObjectREFR::UpdateParentCellFromPosition()
 19395,0x140299a40,0x1402ab140,2,float TESObjectREFR::GetSquaredDistanceToPoint(const NiPoint3* a_point)
 19396,0x140299a80,0x1402ab180,4,"float TESObjectREFR::GetDistance(TESObjectREFR* a_other, bool a_disabledRefs, bool a_ignoreWorldspace)"
 19400,0x14029a330,0x1402aba40,3,bool TESObjectREFR::IsCrimeToActivate()
@@ -1338,6 +1354,7 @@ id,sse,vr,status,name
 19405,0x14029ab70,0x1402ac280,3,"void TESObjectREFR::UpdateAddonNodeSounds(NiAVObject* a_node, bool a_stop)"
 19409,0x14029b010,0x1402ac720,3,void TESObjectREFR::AddToWaterSystem()
 19410,0x14029b120,0x1402ac830,3,void TESObjectREFR::RemoveFromWaterSystem()
+19416,0x14029b2f0,0x1402aca00,3,void TESObjectREFR::GetOverlappedExteriorCells(BSScrapArray<TESObjectCELL*>& a_cells)
 19418,0x14029b980,0x1402ad090,4,TESObjectREFR::GetHandle
 19425,0x14029bbf0,0x1402ad300,3,void TESObjectREFR::UpdateNavMeshObstacle(NiAVObject* a_object)
 19436,0x14029c300,0x1402ada10,2,void CheckWithinMultiBoundTask::PostProcess()
@@ -1421,9 +1438,11 @@ id,sse,vr,status,name
 20025,0x1402b2050,0x1402c37c0,2,bool TESWorldSpace::FindInFileFast(TESFile* a_mod)
 20026,0x1402b20e0,0x1402c3850,4,"TESObjectCELL* TESWorldSpace::GetOrCreateCell(int a_x, int a_y)"
 20028,0x1402b2470,0x1402c3be0,3,"bool TESWorldSpace::GetCellCoordsFromFileByEditorID(const char* a_cellID, std::int32_t& a_outX, std::int32_t& a_outY)"
-20029,0x1402b27a0,0x1402c3f10,3,void TES::DestroySkyCell(TES* a_tes)
+20029,0x1402b27a0,0x1402c3f10,3,void TESWorldSpace::UnloadSkyCellAndMaxHeightData()
 20042,0x1402b2d30,0x1402c44a0,3,bool TESWorldSpace::HasNoLandscape() const
 20052,0x1402b30b0,0x1402c4820,3,const char* TESWorldSpace::GetWorldMapCloudModel() const
+20064,0x1402b3990,0x1402c5100,3,bool TESWorldSpace::AddCell(TESObjectCELL* a_cell)
+20065,0x1402b3bd0,0x1402c5340,3,void TESWorldSpace::RemoveCell(TESObjectCELL* a_cell)
 20070,0x1402b4600,0x1402c5d70,3,BSPortalGraph* TESWorldSpace::GetPortalGraph()
 20077,0x1402b4e90,0x1402c6600,3,void TESWorldSpace::AddPersistentRef(TESObjectREFR* a_ref)
 20078,0x1402b50b0,0x1402c6820,3,void TESWorldSpace::RemovePersistentRef(TESObjectREFR* a_ref)
@@ -1433,8 +1452,10 @@ id,sse,vr,status,name
 20097,0x1402b6560,0x1402c7cd0,3,BGSSaveGameBuffer::SaveWorldSpaceData
 20098,0x1402b66c0,0x1402c7e30,3,BGSLoadGameBuffer::LoadWorldSpaceData
 20103,0x1402b6eb0,0x1402c8620,4,"bool TESWorldSpace::GetMaxHeightAt(const NiPoint3& xy, float& outHeight)"
+20104,0x1402b70d0,0x1402c8840,3,"bool TESWorldSpace::GetMaxHeightInRadius(const NiPoint3& a_position, float a_radius, float& a_outHeight)"
 20109,0x1402b79b0,0x1402c9120,3,bool TESWorldSpace::IsPositionWithinBorders(const NiPoint3* a_position)
 20110,0x1402b7aa0,0x1402c9210,3,OFFSET_DATA* TESWorldSpace::GetOffsetData(TESFile* a_file)
+20121,0x1402b8500,0x1402c9c70,3,"std::uint32_t TESWorldSpace::DuplicateCells(void* a_cellMap, void* a_context)"
 20162,0x1402b9950,0x1402cb0c0,2,"const char* ConcreteFormFactory<TESWorldSpace,71>::GetFormName()"
 20190,0x1402bade0,0x1402cc550,2,void BGSAcousticSpace::InitializeData()
 20191,0x1402bae00,0x1402cc570,2,bool BGSAcousticSpace::Load(TESFile* a_mod)
@@ -4109,6 +4130,11 @@ id,sse,vr,status,name
 35882,0x1405c0610,0x1405c8b30,3,FUN_1405c0610
 35883,0x1405c0710,0x1405c8c30,3,CreateScreenshotRenderTarget
 35885,0x1405c0890,0x1405c8db0,3,WriteScreenshot
+35891,0x1405c0d30,0x1405c9250,3,"bool SeenData::IsSeen(std::uint32_t a_x, std::uint32_t a_y)"
+35892,0x1405c0e40,0x1405c9360,3,"bool SeenData::UpdateSeenBits(const NiPoint3& a_position, const NiPoint3& a_origin)"
+35893,0x1405c0ff0,0x1405c9510,3,void SeenData::SnapToGrid(NiPoint3& a_position)
+35894,0x1405c1100,0x1405c9620,3,"void SeenData::GetGridIndices(const NiPoint3& a_position, bool a_interior, std::int32_t& a_x, std::int32_t& a_y)"
+35895,0x1405c1200,0x1405c9720,3,void SeenData::SaveGame(BGSSaveGameBuffer* a_buffer)
 35906,0x1405c16f0,0x1405c9c10,2,void SpawnHazardEffect::Finish()
 35907,0x1405c1770,0x1405c9c90,2,void SpawnHazardEffect::HandleQueuedStart()
 35910,0x1405c19e0,0x1405c9f00,2,void SpawnHazardEffect::Start()
