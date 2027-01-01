@@ -5123,6 +5123,7 @@ id,sse,vr,status,name
 42626,0x140735780,0x140760280,2,void ConeProjectile::SaveGame(BGSSaveFormBuffer* a_buf)
 42627,0x140735840,0x140760340,2,void ConeProjectile::LoadGame(BGSLoadFormBuffer* a_buf)
 42630,0x140735900,0x140760400,2,void ConeProjectile::Revert(BGSLoadFormBuffer* a_buf)
+42634,0x140735b70,0x140760670,3,bool ConeProjectile::HandleHits(hkpAllCdPointTempCollector* a_collector)
 42638,0x1407369b0,0x1407614b0,3,splashes_of_skyrim::ProjectileManager::ProcessInWater::create_splash
 42655,0x140737700,0x1407622a0,2,Explosion::Ctor
 42662,0x1407386b0,0x140763250,2,void Explosion::AttachToLODRoot()
@@ -5186,7 +5187,7 @@ id,sse,vr,status,name
 42966,0x14074dec0,0x1407791e0,4,void Projectile::RemoveLight()
 42983,0x14074F650,0x14077A970,3,ProcessProjectileCollisions
 43009,0x1407516e0,0x14077CA00,3,Projectile::AutoAim
-43013,0x1407521f0,0x14077d510,4,ProjectileImpact
+43013,0x1407521f0,0x14077d510,4,bool Projectile::HandleHits(hkpAllCdPointTempCollector* a_collector)
 43020,0x140752ed0,0x14077e1f0,3,"void Projectile::Update3DTransform(bool a_updateRotation, bool a_applyExtraRotation, NiAVObject* a_object)"
 43022,0x1407531c0,0x14077e4e0,2,papyrus_extender::events::game::weaponhit::projectile::target_0x38d
 43030,0x140754820,0x14077fbd0,3,Projectile::InitializeProjectile
