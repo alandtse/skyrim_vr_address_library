@@ -1,3 +1,10 @@
+# [0.331.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.330.0...v0.331.0) (2027-01-01)
+
+
+### Features
+
+* add terrain, navmesh, menu and topic ids ([#441](https://github.com/alandtse/skyrim_vr_address_library/issues/441)) ([491d7e5](https://github.com/alandtse/skyrim_vr_address_library/commit/491d7e5dcea0974e9814be514ee72906d7a1ffb8))
+
 # [0.330.0](https://github.com/alandtse/skyrim_vr_address_library/compare/v0.329.0...v0.330.0) (2026-12-31)
 
 
