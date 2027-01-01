@@ -1696,6 +1696,7 @@ sseid,aeid,confidence,name
 11499,11645,1,
 11504,11650,1,
 11506,11652,3,void ExtraDataList::RemoveFollower()
+11507,11653,2,BSExtraDataList::RemoveFollower
 11508,11654,1,ExtraDataList::GetExtraTextDisplayData_*
 11509,11655,1,
 11510,11656,1,
@@ -1895,6 +1896,7 @@ sseid,aeid,confidence,name
 12227,12352,1,
 12229,12354,1,BSExtraDataList::RemoveExtraDataByType_140133580
 12233,12358,3,"void TESObjectREFR::Set3DLocked(NiAVObject* a_object, bool a_queue3DTasks)"
+12244,14972,2,TESTexture::SetTextureName
 12253,12380,1,
 12254,12381,1,ExtraAnimGraphManager::sub_*
 12258,12385,1,
@@ -2131,6 +2133,7 @@ sseid,aeid,confidence,name
 13129,13271,1,NiStream::Func12_*
 13137,13277,1,
 13140,13280,1,TES::sub_*
+13145,13285,2,TES::LoadExteriorCellLandData
 13147,13287,3,TES::SetGridFromPosition
 13148,13288,3,TES::UpdateGridForPosition
 13152,13292,2,
@@ -2179,6 +2182,7 @@ sseid,aeid,confidence,name
 13240,13391,1,
 13243,13394,1,TES::sub_*
 13258,13409,3,TES::ResetOcclusionVisibility
+13267,13418,2,ApplyLODFadeOutSettings
 13277,13428,3,TES::LoadExteriorGrid
 13278,13430,3,TES::LoadGridCells
 13282,13436,3,TES::PurgeInteriorBuffer
@@ -2693,6 +2697,7 @@ sseid,aeid,confidence,name
 16363,16612,1,TESRegionList::sub_140202660
 16364,16613,1,
 16365,16619,1,TESRegionList::sub_140202910
+16371,16629,2,TESRegionList::GetRegionsAtPoint
 16374,16632,1,
 16376,16634,1,
 16383,16647,1,
@@ -2726,6 +2731,8 @@ sseid,aeid,confidence,name
 16448,16779,1,
 16449,16780,1,
 16451,16782,1,
+16456,16787,2,TESRegionPointList::ContainsPoint
+16457,16788,2,TESRegionPointList::GetEdgeFalloffWeight
 16458,16789,1,
 16460,16791,1,
 16461,16793,1,
@@ -3317,6 +3324,7 @@ sseid,aeid,confidence,name
 18331,18747,1,TESObjectLAND::sub_*
 18332,18748,1,TESObjectLAND::sub_*
 18333,18749,3,TESObjectLAND::UnloadLoadedData
+18336,18752,2,TESObjectLAND::IsQuadHidden
 18339,18755,1,TESObjectLAND::sub_*
 18340,18756,1,TESObjectLAND::sub_*
 18341,18757,1,TESObjectLAND::sub_140257770
@@ -3331,7 +3339,7 @@ sseid,aeid,confidence,name
 18365,18788,3,TESObjectLAND::AllocateLoadedData
 18366,18789,1,
 18367,18790,3,TESObjectLAND::MergeQuadBlendWeights
-18368,18791,3,SeasonsofSkyrim::TESObjectLAND::create_land_geometry
+18368,18791,3,TESObjectLAND::SetupQuadShaders
 18369,18792,3,TESObjectLAND::RebuildQuadMeshes
 18370,18793,3,TESObjectLAND::GetNiPointHeight
 18374,18800,3,TESObjectLAND::CreateStaticData
@@ -3347,6 +3355,9 @@ sseid,aeid,confidence,name
 18410,18841,1,
 18411,18842,1,
 18412,18843,1,
+18413,18844,2,TESLandTexture::QueueTextures
+18421,18852,2,TESLandTexture::GetSpecularExponent
+18422,18853,2,TESLandTexture::HasShaderTextureIndex
 18431,18831,1,
 18433,18834,1,
 18445,18876,3,TESObjectCELL::ctor
@@ -3414,11 +3425,13 @@ sseid,aeid,confidence,name
 18557,19017,1,TESObjectCELL::sub_140266090
 18558,19018,1,
 18559,19020,1,TESObjectCELL::sub_*
+18562,19026,2,TESObjectCELL::IsLandQuadHidden
 18563,19027,1,TESObjectCELL::sub_140266340
 18564,19028,1,TESObjectCELL::sub_140266450
 18566,19030,1,
 18567,19031,1,TESObjectCELL::sub_140266580
 18569,19033,1,TESObjectCELL::sub_*
+18573,19042,2,TESObjectCELL::AddNavMeshObstacles
 18577,19046,1,
 18580,19049,1,
 18582,19051,1,TESObjectCELL::sub_*
@@ -3451,6 +3464,10 @@ sseid,aeid,confidence,name
 18658,19133,1,
 18659,19134,1,
 18669,19145,3,TESObjectCELL::IsReferenceListLocked
+18679,19161,2,RemovePendingMultiBoundCheck
+18680,19162,2,HasPendingMultiBoundCheck
+18683,19165,2,TESObjectCELL::UpdateReferenceMultiBound
+18684,19166,2,TESObjectCELL::SetReferenceNodesHidden
 18691,19177,1,TESObjectCELL::sub_*
 18694,19180,1,TESObjectCELL::UpdateGrassFade_*
 18695,19181,1,TESObjectCELL::ClearGrassFade_*
@@ -3463,6 +3480,7 @@ sseid,aeid,confidence,name
 18707,19193,1,
 18708,19194,1,
 18709,19195,1,
+18717,19208,2,ClearQueuedParticleNodes
 18718,19209,1,
 18719,19210,1,
 18720,19211,1,
@@ -3495,6 +3513,7 @@ sseid,aeid,confidence,name
 18926,19341,3,NavMeshArray::FindNavMesh
 18947,19362,3,void BSTEventSource<TESCellAttachDetachEvent>::SendEvent(const TESCellAttachDetachEvent* a_event)
 18949,19364,1,
+18952,19366,2,BSFadeNode::QueueParticleUpdate
 18971,19383,1,
 18993,19405,1,
 19021,19434,1,TESObjectCELL::sub_*
@@ -3525,6 +3544,7 @@ sseid,aeid,confidence,name
 19094,19496,1,
 19095,19497,1,
 19097,19499,1,
+19098,19500,2,TESObjectREFR::~TESObjectREFR
 19104,19506,1,TESObjectREFR::Load_*
 19105,19507,3,RE::TESObjectREFR::InitItemImpl
 19106,19508,1,TESObjectREFR::sub_*
@@ -3633,10 +3653,12 @@ sseid,aeid,confidence,name
 19405,19832,3,"void TESObjectREFR::UpdateAddonNodeSounds(NiAVObject* a_node, bool a_stop)"
 19409,19837,3,void TESObjectREFR::AddToWaterSystem()
 19410,19838,3,void TESObjectREFR::RemoveFromWaterSystem()
+19425,19853,2,TESObjectREFR::UpdateNavMeshObstacle
 19437,19865,2,
 19446,19872,3,RE::TESObjectREFR::InstantiateHitShader
 19457,19880,3,bhkRigidBody::Ctor
 19503,19930,3,BGSWaterCollisionManager::BGSWaterUpdateI::`scalar_deleting_destructor'
+19510,19937,2,TESObjectREFR::dtor_deleting
 19520,19946,3,BGSWaterCollisionManager::bhkPlaceableWater::dtor
 19528,19954,3,BGSWaterCollisionManager::bhkWaterfall::dtor
 19617,20019,3,BGSWaterCollisionManager::bhkWaterfall::GetTransform
@@ -3691,6 +3713,8 @@ sseid,aeid,confidence,name
 20022,20456,1,
 20025,20459,1,
 20026,20460,1,
+20042,20480,2,TESWorldSpace::HasNoLandscape
+20052,20495,2,TESWorldSpace::GetWorldMapCloudModel
 20077,20520,1,
 20078,20521,1,
 20089,20536,3,TESWorldSpace::CollectMapMarkerHandles
@@ -3828,6 +3852,8 @@ sseid,aeid,confidence,name
 20899,21353,1,
 20900,21354,1,
 20901,21355,1,
+20903,21359,2,BGSTextureSet::SetTexturePathByRecordIndex
+20909,21365,2,BGSTextureSet::QueueTextures
 20922,21342,1,
 20924,21345,1,
 21247,21704,3,GameFunc__native::CanPayCrimeGold
@@ -4503,6 +4529,7 @@ sseid,aeid,confidence,name
 25038,25569,1,TESFullName::dtor_*
 25039,25514,1,ConcreteFormFactory_TESTopic_75_::dtor_*
 25046,25512,1,
+25049,25659,2,TESTopicInfo::GetLinkTopics
 25053,25587,1,
 25055,25594,1,
 25057,25596,1,
@@ -4517,9 +4544,11 @@ sseid,aeid,confidence,name
 25067,25607,1,TESTopicInfo::sub_*
 25068,25608,1,TESTopicInfo::sub_*
 25077,25620,1,
+25078,25621,2,TESTopicInfo::AddLinkTopic
 25079,25622,1,TESTopicInfo::sub_*
 25080,25623,1,TESTopicInfo::LoadGame_*
 25081,25624,1,TESTopicInfo::Revert_*
+25082,25625,2,TESTopicInfo::ClearLinkTopics
 25083,25626,1,TESTopicInfo::sub_140393780
 25093,25636,1,
 25094,25637,1,
@@ -4528,10 +4557,14 @@ sseid,aeid,confidence,name
 25101,25644,1,TopicResultCallBack::Func1_*
 25102,25586,1,REFREventCallbacks::ConcreteEventCallbackFactory_anonymous_namespace__TopicResultCallBack_::Func0_*
 25116,25579,1,
+25123,35252,2,TESTopicInfo::GetSpeaker
 25124,25651,1,TopicResultCallBack::Func3_*
+25125,35321,2,TESTopicInfo::GetWalkAwayTopic
 25130,25656,1,
 25138,25667,1,
 25144,25585,1,REFREventCallbacks::ConcreteEventCallbackFactory_anonymous_namespace__TopicResultCallBack_::Func4_*
+25146,25668,2,TESTopicInfo::SetSpeaker
+25147,25669,2,TESTopicInfo::SetWalkAwayTopic
 25155,25677,1,
 25156,25678,1,
 25160,25682,1,BGSAcousticSpaceListener::sub_*
@@ -4559,6 +4592,8 @@ sseid,aeid,confidence,name
 25212,25740,1,
 25213,25741,1,
 25250,44052,3,
+25264,25786,2,CellMopp::Clear
+25265,25787,2,CellMopp::RemoveFromWorld
 25270,25792,1,
 25328,25851,1,
 25334,25858,1,
@@ -4642,6 +4677,7 @@ sseid,aeid,confidence,name
 26247,26826,1,
 26250,26829,1,
 26259,26838,3,RE::BSFaceGenManager::PrepareHeadPartForShaders
+26263,26842,2,QueuedHead::QueueFaceResources
 26291,26874,1,
 26297,26880,1,
 26340,26915,3,"void ApplyMorphToGeometry(void* a_morph, NiAVObject* a_object, float a_weight)"
@@ -5128,6 +5164,7 @@ sseid,aeid,confidence,name
 28731,29487,1,
 28732,29496,1,
 28739,29503,2,
+28740,29504,2,TESPackage::IsCreated
 28742,29506,1,TESPackage::sub_*
 28743,29507,1,
 28744,29508,1,TESPackage::sub_*
@@ -5413,11 +5450,14 @@ sseid,aeid,confidence,name
 29611,30443,1,NavMeshObstacleManager::sub_*
 29612,30444,1,
 29613,30445,1,
+29614,30446,2,NavMeshObstacleManager::OnDoorOpened
+29615,30447,2,NavMeshObstacleManager::OnDoorClosed
 29616,30448,1,NavMeshObstacleManager::sub_*
 29618,30450,1,NavMeshObstacleManager::sub_*
 29619,30451,1,
 29620,30452,3,PrintNavMeshObstacleDebugText
 29621,30453,1,
+29623,30455,2,NavMeshObstacleManager::RemoveObstacleForEntity
 29624,30456,1,
 29626,30458,1,
 29627,30459,3,NavMeshObstacleManager::AddObstaclesForPendingRefs
@@ -5699,6 +5739,7 @@ sseid,aeid,confidence,name
 30945,31748,1,
 30946,31749,1,
 30947,31750,1,
+31016,31801,2,BGSTerrainManager::~BGSTerrainManager
 31017,31802,1,
 31018,31803,1,
 31022,31807,1,
@@ -5714,7 +5755,10 @@ sseid,aeid,confidence,name
 31034,31820,1,
 31036,31822,1,
 31037,31823,1,
+31039,31826,2,BGSTerrainManager::AllocateNodePool
+31040,31827,2,BGSTerrainManager::FreeNodePool
 31041,31828,1,
+31047,31834,2,BGSTerrainNode::~BGSTerrainNode
 31048,31835,1,
 31049,31836,1,
 31050,31837,1,
@@ -5856,6 +5900,7 @@ sseid,aeid,confidence,name
 32465,33204,1,
 32468,33215,3,CombatController::Dtor
 32476,33227,1,
+32482,33229,2,CombatController::RemoveTargetFromGroup
 32513,33262,1,
 32519,33271,1,
 32521,33273,1,
@@ -6358,6 +6403,7 @@ sseid,aeid,confidence,name
 34618,35538,1,
 34619,35539,1,
 34620,35540,1,
+34621,35541,2,BGSSaveLoadFileEntry::IsAutosave
 34622,35542,1,
 34623,35543,1,
 34624,35544,1,
@@ -6401,6 +6447,7 @@ sseid,aeid,confidence,name
 34806,35715,1,BGSSaveFormBuffer::sub_*
 34810,35719,1,TESObjectREFR::sub_*
 34812,35721,1,BGSSaveLoadManager::sub_*
+34815,35724,2,BGSSaveLoadManager::OpenSaveFile
 34818,35727,1,
 34819,35728,3,RE::BGSSaveLoadManager::Load
 34820,35729,1,
@@ -6472,6 +6519,7 @@ sseid,aeid,confidence,name
 35163,36053,1,
 35166,36056,3,
 35199,36091,3,RE::MemoryManager::RegisterMemoryManager
+35201,36093,2,PurgeMemoryStage
 35208,36104,2,
 35263,36165,1,
 35264,36166,1,
@@ -6483,6 +6531,7 @@ sseid,aeid,confidence,name
 35317,36212,3,RE::BGSImpactManager::PlayImpactSound
 35318,36213,2,
 35320,36215,3,RE::BGSImpactManager::PlayImpactEffect
+35358,36247,2,DestroyMoviePlayer
 35367,36256,1,
 35368,36257,1,
 35413,36311,3,RE::Calendar::GetTimeDateString
@@ -6513,6 +6562,7 @@ sseid,aeid,confidence,name
 35514,36481,3,
 35515,36482,3,
 35516,36483,3,
+35519,36486,2,GarbageCollector::GarbageCollection::ctor
 35546,36545,3,"Main* Main::ctor(HWND__* a_wnd, HINSTANCE__* a_instance)"
 35548,36547,1,
 35551,36544,3,RE::Main::MainLoop
@@ -6538,10 +6588,14 @@ sseid,aeid,confidence,name
 35620,36630,3,RE::Main::SetupPlayerBaseForm
 35622,36632,2,
 35631,36644,1,
+35635,36649,2,WindowProc
 35658,36663,3,RE::MovementControllerActiveSets::ctor
 35754,36755,3,
+35843,36814,2,HasPendingDeferredReleases
 35869,36840,3,SceneGraph::SetNearDistance
+35870,36841,2,SceneGraph::ClearCustomNear
 35871,36842,3,SceneGraph::SetFarDistance
+35872,36843,2,SceneGraph::ClearCustomFar
 35906,36881,1,
 35907,36880,1,
 35910,36879,1,
@@ -6560,6 +6614,7 @@ sseid,aeid,confidence,name
 36174,37147,2,
 36197,37176,3,void Actor::Predestroy()
 36199,37178,3,"void Actor::Set3D(NiAVObject* a_object, bool a_queue3DTasks)"
+36203,37182,2,Actor::GetBodyPartNode
 36215,37195,1,
 36218,37198,1,
 36219,37199,1,
@@ -6610,6 +6665,7 @@ sseid,aeid,confidence,name
 36541,37542,1,
 36559,37560,3,RE::Actor::GetCollisionFilterInfo
 36566,37567,1,
+36596,37604,2,Character::UpdateFollowMoveFlags
 36602,37610,3,RE::Actor::SetRotationX
 36604,37612,3,RE::Actor::SetLifeState
 36605,37613,1,
@@ -6690,6 +6746,7 @@ sseid,aeid,confidence,name
 36868,37892,1,Character::sub_140603640
 36869,37893,1,Actor::sub_*
 36870,37894,1,
+36873,37897,2,TESObjectREFR::IsHorse
 36875,37899,1,Actor::sub_*
 36876,37900,1,
 36878,37902,1,Character::sub_*
@@ -6987,6 +7044,7 @@ sseid,aeid,confidence,name
 37965,38921,1,
 37968,38924,1,
 38003,38957,1,
+38004,38958,2,ActorPackage::Clear
 38005,38959,1,
 38017,38972,1,
 38018,38973,1,
@@ -7016,6 +7074,7 @@ sseid,aeid,confidence,name
 38115,39071,1,Job_Low_messages_*
 38118,39074,1,Job_VM_update_*
 38119,39075,3,void SwapAndRunSkyrimVMTaskJobs()
+38121,39077,2,Job_Garbage
 38122,39078,1,Job_Ref_movement_*
 38123,39079,1,Job_Path_update_*
 38124,39080,1,Job_Bounds_manager_*
@@ -7107,6 +7166,7 @@ sseid,aeid,confidence,name
 38312,39287,1,
 38326,39301,1,
 38327,39302,1,
+38331,39307,2,AIProcess::RemoveFromLastSpokenToArray
 38338,39317,1,
 38341,39320,1,
 38343,39322,2,
@@ -7310,6 +7370,7 @@ sseid,aeid,confidence,name
 38790,39820,1,
 38795,39825,1,
 38796,39826,1,
+38801,39831,2,AIProcess::GetQuiverNode
 38818,39848,2,
 38819,39849,1,
 38821,39851,1,
@@ -7562,6 +7623,7 @@ sseid,aeid,confidence,name
 40056,41067,3,RE::LocationDiscovery::GetEventSource
 40060,41071,3,RE::ShoutAttack::GetEventSource
 40230,41233,1,
+40231,41234,2,PlayerCharacter::ApplyAimMagnetism
 40235,41238,3,void PlayerCharacter::UpdateCombatState(float a_delta)
 40281,41290,1,
 40282,41291,1,
@@ -7576,8 +7638,10 @@ sseid,aeid,confidence,name
 40301,41311,1,
 40303,41313,1,
 40317,41327,1,
+40321,41331,2,ProcessLists::RemoveReferenceFromActorProcesses
 40327,41337,1,
 40330,41340,3,RE::ProcessLists::StopCombatAndAlarmOnActor
+40351,41364,2,ProcessLists::RemoveTargetFromAllActors
 40354,41367,3,ProcessLists::UpdateHighActors
 40356,41369,3,"void InitializeQueuedHighActor(ActorHandle& a_actor, float a_delta, bool a_skipUpdate)"
 40358,41371,3,void ProcessLists::UpdatePlayerAnimation()
@@ -7588,6 +7652,7 @@ sseid,aeid,confidence,name
 40394,41408,1,
 40396,41410,3,RE::ProcessLists::ClearCachedFactionFightReactions
 40398,41412,1,
+40427,41442,2,CommentOnPlayerAction
 40434,41450,3,void InsertNearbyActorSortedByDistance(Actor* a_actor)
 40459,41476,3,BeginLowActorUpdate
 40478,41497,3,LockFreeRing2048Push
@@ -7713,6 +7778,7 @@ sseid,aeid,confidence,name
 41292,42372,1,PlayerControls::sub_*
 41293,42373,1,
 41294,42374,1,
+41295,42375,2,PlayerControls::UpdatePlayerMoveSpeed
 41297,42377,1,PlayerControls::sub_*
 41308,42392,1,BSTEventSink_TESFurnitureEvent_::dtor_*
 41309,42393,1,BSTEventSink_TESFurnitureEvent_::dtor_*
@@ -8072,6 +8138,7 @@ sseid,aeid,confidence,name
 42653,43825,1,
 42655,43827,1,
 42660,43832,1,Explosion::sub_*
+42662,43834,2,Explosion::AttachToLODRoot
 42663,43835,1,
 42664,43836,1,Explosion::Func163_*
 42665,43837,1,
@@ -10165,6 +10232,7 @@ sseid,aeid,confidence,name
 50721,51615,1,
 50738,51633,1,
 50741,51636,1,
+50745,51640,2,HUDMenu_QueueSetDisplayInfo
 50747,51642,1,
 50749,51644,1,BSTEventSink_BSRemoteGamepadEvent_::Handle_*
 50750,51645,1,HUDObject::RegisterHUDComponent_*
@@ -10351,6 +10419,7 @@ sseid,aeid,confidence,name
 52054,52939,1,
 52055,52940,1,
 52063,52950,2,
+52077,52965,2,LocalMapMenu::~LocalMapMenu
 52081,52971,2,LocalMapMenu::UpdateMarkers
 52089,52979,1,
 52181,53073,3,AppendQuestMarkers
@@ -10359,24 +10428,42 @@ sseid,aeid,confidence,name
 52184,53076,3,AddCurrentLocationMarker
 52186,53078,3,BindCustomDestinationMarker
 52193,53085,3,CompareRouteRootWorldSpaces
+52207,53094,2,MapMenu::CloseHandlers
 52214,53101,1,
 52218,53105,1,
 52225,53112,3,MapMenu::SetFreezeFrameBackground
 52226,53113,3,RE::MapMenu::PlaceMarker
 52228,53115,3,MapMenu::UpdateCamera
 52231,53118,3,MapMenu::Close
+52251,53141,2,MapMenu::ReleaseWorldMapCloudsOnWorldChange
 52252,53142,3,LoadWorldMapOverlayTextures
 52253,53143,1,
 52254,53144,1,
 52255,53145,1,
 52256,53146,1,
 52257,53147,1,
+52259,53149,2,MapMenu::ReleaseWorldMapClouds
 52260,53150,3,GetMapWorldSpace
+52261,53151,2,MapMenu::AttachWorldMapClouds
 52262,53154,1,
 52263,53155,1,
+52264,53157,2,MapMenu::LoadWorldMapClouds
 52292,53188,1,
+52370,53266,2,Journal_SystemTab::SetSaveDisabled
+52371,53267,2,Journal_SystemTab::SetVersionText
+52372,53268,2,Journal_SystemTab::PopulateHelpTopics
+52373,53269,2,Journal_SystemTab::RequestHelpText
 52374,53270,3,QuickLoot::
+52375,53271,2,Journal_SystemTab::SaveSettings
+52376,53272,2,Journal_SystemTab::ShouldShowKinectTunerOption
+52378,53274,2,Journal_SystemTab::QuickSave
+52379,53275,2,Journal_SystemTab::ModManager
+52380,53276,2,Journal_SystemTab::RequestIsOnPC
 52400,53299,3,QuickLoot::
+52410,53307,2,Journal_SystemTab::RequestGameplayOptions
+52411,53308,2,Journal_SystemTab::RequestDisplayOptions
+52412,53309,2,Journal_SystemTab::RequestAudioOptions
+52413,53310,2,Journal_SystemTab::OptionChange
 52419,53316,1,
 52420,53317,1,
 52421,53318,1,
@@ -12044,6 +12131,7 @@ sseid,aeid,confidence,name
 66385,67646,3,RE::BSSoundHandle::FadeOutAndRelease
 66391,67652,1,
 66392,67653,1,
+66397,67658,2,BSAudioManager::Shutdown
 66402,67664,1,
 66403,67665,3,RE::BSAudioManager::BuildSoundDataFromEditorID
 66404,67666,1,
@@ -12156,6 +12244,8 @@ sseid,aeid,confidence,name
 67490,68801,1,
 67492,68803,1,
 67494,68805,1,
+67736,69062,2,NiStaticDataManager::Shutdown
+67818,69160,2,BSStringPool::DestroyBucketTable
 67819,69161,3,RE::BSFixedString::Ctor8
 67834,69176,3,RE::BSFixedString::Ctor16
 67847,69192,3,RE::BSStringPool::Release8
@@ -12169,6 +12259,7 @@ sseid,aeid,confidence,name
 67992,69353,3,JobList::Finish
 67993,69354,3,TryFinishJobList
 67994,69355,3,JobList::CallClear
+67996,69358,2,JobList::SetBatchSize
 67997,69360,3,BSJobs::SubmitJobDesc
 68009,69377,3,JobList::Finish_impl
 68017,69359,3,FinishAllJobLists
@@ -12247,6 +12338,9 @@ sseid,aeid,confidence,name
 69178,70539,3,void NiAVObject::UpdateWorldData(NiUpdateData* a_data)
 69180,70544,1,
 69181,70545,2,
+69182,70546,2,FlushDeferredReleaseQueue
+69183,70547,2,IsDeferredReleaseQueueEmpty
+69184,70548,2,GetDeferredReleaseQueueCount
 69197,70560,1,
 69200,70563,1,
 69201,70564,1,
@@ -16131,6 +16225,7 @@ sseid,aeid,confidence,name
 99852,106497,1,
 99853,106498,1,
 99854,106499,1,
+99864,106509,2,BSLightingShaderProperty::SetLandscapeTextureLayer
 99868,106513,1,
 99871,106516,1,
 99892,106536,1,
@@ -16339,6 +16434,7 @@ sseid,aeid,confidence,name
 100860,107653,1,
 100862,107656,1,
 100864,107659,1,
+100868,107664,2,BSBatchRenderer::ClearPassIndexNodePool
 100872,107668,3,"void BSBatchRenderer::AppendPassToGeometryGroup(RE::BSRenderPass* a_pass, std::int32_t a_groupIndex, bool a_front)"
 100873,107669,3,"void BSBatchRenderer::AppendPassToAlphaGroup(RE::BSRenderPass* a_pass, BSBatchRenderer::GeometryGroup* a_group)"
 100874,107670,1,
@@ -27147,9 +27243,12 @@ sseid,aeid,confidence,name
 500623,358289,1,
 501008,359120,1,
 501603,360426,3,gLandDataFreeListTail
+501666,360520,2,gMultiBoundCheckPendingRefs
 501789,361120,1,
 501797,365650,1,
 502187,369210,1,
+502417,369960,2,gTopicInfoSpeakerMap
+508302,379909,2,BGSTerrainManager::enabled
 508412,380074,1,
 508414,380076,1,
 508607,380335,1,
@@ -27246,9 +27345,11 @@ sseid,aeid,confidence,name
 515948,402045,3,gNavMeshObstacleManagerLock
 516086,402199,1,
 516108,402259,1,
+516109,402260,2,BGSTerrainManager::cameraAboveMaxHeight
 516111,402262,1,
 516170,402321,1,
 516171,402322,1,
+516172,402323,2,BGSTerrainManager::lodRoot
 516173,402324,1,
 516174,402325,1,
 516179,402330,1,
