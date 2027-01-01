@@ -6717,7 +6717,7 @@ id,sse,vr,status,name
 49747,0x140845a10,0x140870cc0,3,StaminaNPC::apply_another_get_chance
 49748,0x140845b30,0x140870de0,4,"float Actor::GetAttackChance(Actor* a_targ, RE::BGSAttackData* a_atkData)"
 49749,0x140845c00,0x140870eb0,3,StaminaNPC::apply_get_CombatSpecialAttackChance
-49750,0x140845c30,0x1408705f0,3,StaminaNPC::apply_get_CombatBlockAttackChance
+49750,0x140845c30,0x140870ee0,3,StaminaNPC::apply_get_CombatBlockAttackChance
 49751,0x140845c60,0x140870f10,3,StaminaNPC::apply_get_CombatBlockChance
 49755,0x140845e20,0x1408710d0,3,StaminaNPC::apply_get_CombatBashChance
 49756,0x140845e80,0x140871130,3,StaminaNPC::apply_get_OffensiveBashChance
@@ -16844,7 +16844,7 @@ id,sse,vr,status,name
 270807,0x1416c31e0,0x14174a718,3,VTABLE_MapMoveHandler_0
 270808,0x1416c3218,0x14174a768,3,VTABLE_MapZoomHandler_0
 270809,0x1416c3250,0x14174a858,3,VTABLE_MapMenu_0
-270810,0x1416c32a0,0x14174a8f8,3,VTABLE_MapMenu_1
+270810,0x1416c32a0,0x14174a8e0,3,VTABLE_MapMenu_1
 270842,0x1416c3570,0x14174ade8,3,VTABLE___PlacePlayerMarkerCallbackFunctor_0
 270843,0x1416c3588,0x14174ae00,3,VTABLE___FadeThenFastTravelCallback_0
 270844,0x1416c35a0,0x14174ae18,3,VTABLE___FastTravelConfirmCallback_0
@@ -17029,8 +17029,8 @@ id,sse,vr,status,name
 272054,0x1416ce228,0x141756710,3,VTABLE_SkyrimVM_46
 272055,0x1416ce240,0x141756728,3,VTABLE_SkyrimVM_47
 272056,0x1416ce258,0x141756740,3,VTABLE_SkyrimVM_48
-272058,0x1416ce288,0x141756758,3,VTABLE_SkyrimVM_50
-272059,0x1416ce2a0,0x141756770,3,VTABLE_SkyrimVM_51
+272058,0x1416ce288,0x141756770,3,VTABLE_SkyrimVM_50
+272059,0x1416ce2a0,0x141756788,3,VTABLE_SkyrimVM_51
 272070,0x1416ce3d8,0x1417568c0,3,VTABLE___ScriptFoundCallback_0
 272071,0x1416ce3f0,0x1417568e0,3,VTABLE___SingleObjectRefrHandleArgument_0
 272072,0x1416ce408,0x1417568f8,3,VTABLE___SingleActorArgument_0
@@ -20126,8 +20126,8 @@ id,sse,vr,status,name
 502609,0x141dd8290,0x141e955C0,4,fSunBaseSize
 502611,0x141dd82a8,0x141e955d8,4,fSunGlareSize
 502619,0x141dd8308,0x141e95638,4,fSunAlphaTransTime
-505023,0x141de0b60,0x141e9bf40,3,fblock_gamesetting
-505721,0x141de34a0,0x141ea9ae8,4,fPlayerMaxResistanceAddress
+505023,0x141de0b60,0x141e9dce0,3,fblock_gamesetting
+505721,0x141de34a0,0x141ea0620,4,fPlayerMaxResistanceAddress
 506149,0x141de4b80,0x141EA1D00,4,fMagicTelekinesisMoveBase
 506151,0x141de4b98,0x141EA1D18,4,fMagicTelekinesisMoveAccelerate
 506153,0x141de4bb0,0x141EA1D30,4,fMagicTelekinesisMoveMax
@@ -20402,7 +20402,7 @@ id,sse,vr,status,name
 514049,0x141e3f998,0x141f06e68,3,RE::RTTI_AlarmPackage
 514050,0x141e44098,0x141f0bb28,3,RE::RTTI_SpectatorPackage
 514057,0x141eacbb8,0x141f74370,3,RE::RTTI_BSPlatform__BSAsyncRequestBase
-514058,0x141eacbf0,0x141f743b0,1,RE::RTTI_BSPlatform__BSAsyncRequest_std__function_void___cdecl_BSPlatform__BNetResult_unsigned___int64_char_const_____ptr64____
+514058,0x141eacbf0,0x141f76eb0,1,RE::RTTI_BSPlatform__BSAsyncRequest_std__function_void___cdecl_BSPlatform__BNetResult_unsigned___int64_char_const_____ptr64____
 514059,0x141eacc60,0x141f74420,1,RE::RTTI_BSPlatform__BSAsyncRequest_std__function_void___cdecl_BSPlatform__BNetResult_unsigned___int64____
 514060,0x141eaccd0,0x141f74490,1,RE::RTTI_BSPlatform__BSAsyncRequest_std__function_void___cdecl_BSPlatform__BNetResult_unsigned___int64_BSPlatform__BSUserContent_const_____ptr64____
 514061,0x141eacd50,0x141f74510,3,RE::RTTI_BSPlatform__BSUploadRequest
@@ -20442,7 +20442,7 @@ id,sse,vr,status,name
 514315,0x141ec3b78,0x141f889d8,3,RE::SkyrimVM::Singleton
 514316,0x141ec3b80,0x141f889e0,4,BGSStoryTeller* GetSingleton()
 514317,0x141ec3b88,0x141f889e8,4,PlayerRegionState* GetSingleton()
-514349,0x141ec3cb3,0x141ec3cb3,2,RE::FormFactory::FormFactoriesInitialized
+514349,0x141ec3cb3,0x141f88b13,2,RE::FormFactory::FormFactoriesInitialized
 514351,0x141ec3cb8,0x141f88b18,2,RE::TESForm::allForms
 514352,0x141ec3cc0,0x141f88b20,2,RE::TESForm::allFormsByEditorID
 514355,0x141ec3ce0,0x141f88b40,2,RE::FormFactory::FormFactories
